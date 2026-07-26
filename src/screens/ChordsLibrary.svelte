@@ -2,12 +2,10 @@
   import BackToGuide from '../components/BackToGuide.svelte'
   import { Chord, Note } from 'tonal'
   import GlossText from '../components/GlossText.svelte'
-  import MicButton from '../components/MicButton.svelte'
+  import InputPicker from '../components/InputPicker.svelte'
   import PianoKeyboard from '../components/PianoKeyboard.svelte'
   import SheetMusic from '../components/SheetMusic.svelte'
-  import { mic } from '../lib/audio/mic.svelte'
-  import { startMonoDetection, stopMonoDetection } from '../lib/audio/monoPitch.svelte'
-  import { onPolyEvent, startPolyDetection, stopPolyDetection } from '../lib/audio/polyPitch.svelte'
+  import { onInput, noteInput } from '../lib/input/noteInput.svelte'
   import { playChord, playNote } from '../lib/audio/playback'
   import { chordFingering } from '../lib/data/chordFingerings'
   import { lookupTerm } from '../lib/data/glossary'
@@ -75,16 +73,18 @@
 
   const INV_LABELS = ['Root', '1st inv', '2nd inv', '3rd inv']
 
-  // "Check my chord": collect chord-model onsets over a rolling window and
-  // compare against the selected chord.
+  // "Check my chord": collect onsets over a rolling window (MIDI / computer
+  // keyboard / mic-poly via the unified hub) and compare against the selection.
   let checkOnsets = $state<{ midi: number; t: number }[]>([])
 
   $effect(() => {
-    return onPolyEvent((ev) => {
+    return onInput((ev) => {
       if (ev.kind !== 'on') return
       checkOnsets = [...checkOnsets.filter((o) => ev.t - o.t < 1.2), { midi: ev.midi, t: ev.t }]
     })
   })
+
+  $effect(() => () => noteInput.stop())
 
   const heardMidis = $derived([...new Set(checkOnsets.map((o) => o.midi))].sort((a, b) => a - b))
   const heardNames = $derived(heardMidis.map((m) => Note.fromMidi(m)))
@@ -157,14 +157,11 @@
           return { say: '' }
         }
         if (intent.kind === 'mic' && intent.action === 'start') {
-          void startMonoDetection().then(() => {
-            if (mic.status === 'running') return startPolyDetection()
-          })
+          void noteInput.start('poly')
           return { say: 'Listening — play the chord and hold it.' }
         }
         if (intent.kind === 'mic' && intent.action === 'stop') {
-          stopPolyDetection()
-          stopMonoDetection()
+          noteInput.stop()
           return { say: 'Stopped.' }
         }
         return null
@@ -265,6 +262,7 @@
       to={shell ? 72 : hand === 'R' ? 89 : 77}
       expected={expected}
       fingers={fingerMap}
+      pressed={noteInput.activeNotes}
       onkeyclick={(m) => playNote(m)}
     />
   </div>
@@ -272,13 +270,14 @@
   <div class="card" style="margin-top: 16px">
     <div class="card-head">
       <h2>Check my chord</h2>
-      <MicButton poly={true} />
+      <InputPicker preferred="poly" />
     </div>
     <p class="hint">
-      Start listening, then play <strong>{chord.id}</strong> on your piano and hold it. Chord
-      detection runs about a second behind — give it a moment.
+      Start listening, then play <strong>{chord.id}</strong> on your piano, MIDI keyboard, or
+      computer keyboard (GarageBand layout: A = C, Z/X change octave). Microphone chord detection
+      runs about a second behind — give it a moment.
     </p>
-    {#if mic.status === 'running'}
+    {#if noteInput.listening}
       {#if verdict}
         <p class="verdict" class:ok={verdict.ok}>{verdict.text}</p>
         <p class="hint">

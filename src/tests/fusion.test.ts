@@ -66,6 +66,7 @@ describe('fused routing', () => {
     expect(chooseSource(false, 'poly', false)).toBe('mic-poly')
     expect(chooseSource(false, 'mono', true)).toBe('mic-mono')
     expect(chooseSource(true, 'poly', true)).toBe('midi') // MIDI always wins
+    expect(chooseSource(false, 'poly', true, true)).toBe('midi') // keyboard too
   })
 
   it('shouldForward passes both mic detectors in fused mode only', () => {

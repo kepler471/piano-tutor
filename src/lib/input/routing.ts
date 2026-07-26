@@ -4,18 +4,19 @@ import type { NoteSource } from '../audio/noteEvents'
 export type ActiveSource = 'midi' | 'mic-mono' | 'mic-poly' | 'mic-fused' | 'none'
 
 /**
- * Pick the input source for a practice session. MIDI always wins when a
- * device is connected — instant and polyphonic-accurate — otherwise the
- * caller's preferred mic detector decides. Chord practice defaults to
- * 'mic-fused' (instant mono onsets + poly for the rest of the chord, deduped
- * by MonoPolyFuser); the fusion setting toggles back to poly-only.
+ * Pick the input source for a practice session. A MIDI device always wins when
+ * connected; otherwise an enabled computer keyboard (GarageBand Musical Typing)
+ * is preferred over the mic — both are instant and polyphonic. Chord practice
+ * defaults to 'mic-fused' (instant mono onsets + poly for the rest of the
+ * chord, deduped by MonoPolyFuser); the fusion setting toggles back to poly-only.
  */
 export function chooseSource(
   midiAvailable: boolean,
   preferred: 'mono' | 'poly',
   fusionEnabled = true,
+  keyboardAvailable = false,
 ): ActiveSource {
-  if (midiAvailable) return 'midi'
+  if (midiAvailable || keyboardAvailable) return 'midi'
   if (preferred === 'poly') return fusionEnabled ? 'mic-fused' : 'mic-poly'
   return 'mic-mono'
 }
@@ -43,5 +44,5 @@ export function shouldForward(source: NoteSource, active: ActiveSource): boolean
 
 /** The mic source `preferred` should be running (for detector restarts). */
 export function expectedMicSource(preferred: 'mono' | 'poly', fusionEnabled: boolean): ActiveSource {
-  return chooseSource(false, preferred, fusionEnabled)
+  return chooseSource(false, preferred, fusionEnabled, false)
 }
