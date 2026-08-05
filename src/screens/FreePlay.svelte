@@ -1,12 +1,11 @@
 <script lang="ts">
   import { Chord, Note } from 'tonal'
-  import MicButton from '../components/MicButton.svelte'
+  import InputPicker from '../components/InputPicker.svelte'
   import PianoKeyboard from '../components/PianoKeyboard.svelte'
   import SheetMusic from '../components/SheetMusic.svelte'
   import { mic } from '../lib/audio/mic.svelte'
   import { startMetronome, stopMetronome } from '../lib/audio/metronome'
-  import { monoPitch, onNoteEvent, startMonoDetection, stopMonoDetection } from '../lib/audio/monoPitch.svelte'
-  import { onPolyEvent, polyPitch, startPolyDetection, stopPolyDetection } from '../lib/audio/polyPitch.svelte'
+  import { onInput, noteInput } from '../lib/input/noteInput.svelte'
   import { scoreFromSequence } from '../lib/notation/vexScore'
   import { clusterOnsets, type Onset } from '../lib/transcribe/cluster'
   import { quantizeToGrid, type QuantizedEvent } from '../lib/transcribe/quantize'
@@ -24,14 +23,15 @@
   let recStart = 0
 
   $effect(() => {
-    const handle = (ev: { kind: 'on' | 'off'; midi: number; t: number }) => {
+    const handle = (ev: { kind: 'on' | 'off'; midi: number; t: number; tMs?: number }) => {
       if (ev.kind !== 'on') return
       onsets = [...onsets, { midi: ev.midi, t: ev.t }]
-      if (recState === 'recording' && ev.t >= recStart) {
-        recOnsets = [...recOnsets, { midi: ev.midi, t: ev.t - recStart }]
+      const eventTime = noteInput.activeSource === 'midi' && ev.tMs !== undefined ? ev.tMs / 1000 : ev.t
+      if (recState === 'recording' && eventTime >= recStart) {
+        recOnsets = [...recOnsets, { midi: ev.midi, t: eventTime - recStart }]
       }
     }
-    return mode === 'melody' ? onNoteEvent(handle) : onPolyEvent(handle)
+    return onInput(handle)
   })
 
   async function startRecording() {
@@ -41,7 +41,7 @@
     await startMetronome(recBpm)
     // one bar of count-in
     await new Promise((r) => setTimeout(r, 4 * (60000 / recBpm)))
-    recStart = mic.audioContext?.currentTime ?? 0
+    recStart = noteInput.activeSource === 'midi' ? performance.now() / 1000 : mic.audioContext?.currentTime ?? 0
     recState = 'recording'
   }
 
@@ -57,10 +57,12 @@
       : null,
   )
 
-  // If the user switches to chord mode while already listening, spin up the model.
+  // If the user switches modes while already listening, adjust the mic detector.
   $effect(() => {
-    if (mode === 'chords' && mic.status === 'running') void startPolyDetection()
+    if (!noteInput.listening) return
+    noteInput.ensureDetector(mode === 'chords' ? 'poly' : 'mono')
   })
+  $effect(() => () => noteInput.stop())
 
   // Chord-model onsets of one strum land within ~100ms; use a wider window than mono.
   const clustered = $derived(clusterOnsets(onsets, mode === 'chords' ? 0.15 : 0.08))
@@ -69,8 +71,7 @@
 
   const pressed = $derived(
     new Set([
-      ...(monoPitch.midi !== null ? [monoPitch.midi] : []),
-      ...(mode === 'chords' ? polyPitch.activeNotes : []),
+      ...noteInput.activeNotes,
     ]),
   )
 
@@ -101,7 +102,7 @@
               return { say: mode === 'chords' ? 'Chord mode.' : 'Melody mode.' }
             case 'record':
               if (recState !== 'idle') return { say: 'Already recording.' }
-              if (mic.status !== 'running') return { say: "First say 'start listening', then 'record'." }
+              if (!noteInput.listening) return { say: "First say 'start listening', then 'record'." }
               if (intent.bpm !== undefined) recBpm = Math.max(40, Math.min(160, intent.bpm))
               void startRecording()
               return { say: `Recording at ${recBpm} — one bar of count-in.` }
@@ -123,14 +124,11 @@
           return { say: `${recBpm}.` }
         }
         if (intent.kind === 'mic' && intent.action === 'start') {
-          void startMonoDetection().then(() => {
-            if (mode === 'chords' && mic.status === 'running') return startPolyDetection()
-          })
+          void noteInput.start(mode === 'chords' ? 'poly' : 'mono', { mic: true })
           return { say: 'Listening.' }
         }
         if (intent.kind === 'mic' && intent.action === 'stop') {
-          if (mode === 'chords') stopPolyDetection()
-          stopMonoDetection()
+          noteInput.stop()
           return { say: 'Stopped.' }
         }
         return null
@@ -158,7 +156,7 @@
           Chords
         </button>
       </div>
-      <MicButton poly={mode === 'chords'} />
+      <InputPicker preferred={mode === 'chords' ? 'poly' : 'mono'} />
     </div>
     <PianoKeyboard from={36} to={96} {pressed} />
   </div>
@@ -199,7 +197,7 @@
           disabled={recState !== 'idle'}
         />
         {#if recState === 'idle'}
-          <button class="primary" onclick={startRecording} disabled={mic.status !== 'running'}>
+          <button class="primary" onclick={startRecording} disabled={!noteInput.listening}>
             ● Record
           </button>
         {:else}
@@ -210,7 +208,7 @@
       </div>
     </div>
     <p class="hint">
-      {#if mic.status !== 'running'}
+      {#if !noteInput.listening}
         Start listening first, then record: you get one bar of count-in clicks, then play in time.
         Your notes are written with proper rhythm — quarter and eighth notes, rests and barlines.
       {:else if recState === 'countin'}
