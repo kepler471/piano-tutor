@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Chord, Note } from 'tonal'
+  import { Note } from 'tonal'
   import InputPicker from '../components/InputPicker.svelte'
   import PianoKeyboard from '../components/PianoKeyboard.svelte'
   import SheetMusic from '../components/SheetMusic.svelte'
@@ -7,6 +7,7 @@
   import { startMetronome, stopMetronome } from '../lib/audio/metronome'
   import { onInput, noteInput } from '../lib/input/noteInput.svelte'
   import { scoreFromSequence } from '../lib/notation/vexScore'
+  import { nameChord } from '../lib/theory/chordNaming'
   import { clusterOnsets, type Onset } from '../lib/transcribe/cluster'
   import { quantizeToGrid, type QuantizedEvent } from '../lib/transcribe/quantize'
   import { SCOPE_PHRASES } from '../lib/voice/phrases'
@@ -77,9 +78,10 @@
 
   function describe(midis: number[]): string {
     const names = midis.map((m) => Note.fromMidi(m))
+    if (mode === 'chords') return nameChord(midis) ?? 'Unknown chord'
     if (midis.length >= 3) {
-      const chords = Chord.detect(names)
-      if (chords.length) return `${names.join('+')} (${chords[0]})`
+      const chord = nameChord(midis)
+      if (chord) return `${names.join('+')} (${chord})`
     }
     return names.join('+')
   }
