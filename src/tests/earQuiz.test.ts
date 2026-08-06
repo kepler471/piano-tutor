@@ -290,6 +290,21 @@ describe('makeCadenceQuestion', () => {
         expect(last).not.toEqual(tonicChord)
       }
       expect(q.explanation).toContain('minor')
+      // Minor-key roman numerals: tonic i, subdominant iv, deceptive VI.
+      expect(q.answer).toMatch(/Perfect \(V → i\)|Plagal \(iv → i\)|Half \(ends on V\)|Deceptive \(V → VI\)/)
+      for (const opt of q.options) {
+        expect(opt).not.toMatch(/→ I\)|→ vi\)|IV →/)
+      }
+    }
+  })
+
+  it('level 3 keeps major-key roman numerals', () => {
+    for (const seed of seeds) {
+      const q = makeCadenceQuestion(3, seededRng(seed))
+      expect(q.answer).toMatch(/Perfect \(V → I\)|Plagal \(IV → I\)|Half \(ends on V\)|Deceptive \(V → vi\)/)
+      for (const opt of q.options) {
+        expect(opt).not.toMatch(/→ i\)|→ VI\)|iv →/)
+      }
     }
   })
 

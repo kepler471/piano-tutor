@@ -395,39 +395,71 @@ export type CadenceId =
   | 'neapolitan'
   | 'augmented-sixth'
 
-const CADENCE_LABELS: Record<CadenceId, string> = {
+export type CadenceMode = 'major' | 'minor'
+
+/**
+ * Cadence answer labels use the same roman-numeral convention as the chord
+ * path and chord-function quiz: upper-case for major chords, lower-case for
+ * minor. In a minor key the tonic is i, the subdominant is iv, and the
+ * deceptive landing is the major VI — not "vi treated as tonic".
+ */
+const CADENCE_LABELS_MAJOR: Record<CadenceId, string> = {
   authentic: 'Perfect (V → I)',
   plagal: 'Plagal (IV → I)',
   half: 'Half (ends on V)',
   deceptive: 'Deceptive (V → vi)',
   phrygian: 'Phrygian half (iv⁶ → V)',
   backdoor: 'Backdoor (iv⁷ → I)',
-  picardy: 'Picardy (V → major I)',
+  picardy: 'Picardy (V → I)',
   neapolitan: 'Neapolitan (N⁶ → V → I)',
   'augmented-sixth': 'Augmented sixth (♭VI⁺⁶ → V)',
 }
 
-export const CADENCE_EXPLANATIONS: Record<CadenceId, string> = {
-  authentic:
-    'Perfect (V → I): the tension chord falls home to the tonic — music\'s full stop. The bass drops a 5th and everything settles.',
-  plagal:
-    'Plagal (IV → I): the gentle "Amen" ending of hymns — it relaxes home without the strong pull of a V chord.',
-  half: 'Half (ends on V): the phrase stops ON the tension chord — a question mark. It sounds unfinished because it is.',
-  deceptive:
-    'Deceptive (V → vi): sets up a full stop, then sidesteps to the minor vi chord — the "surprise" that keeps the music going.',
-  phrygian:
-    'Phrygian half (iv⁶ → V): a minor-key half cadence with a lowered sixth in the bass, giving the approach a dark, Spanish-coloured bite before it stops on V.',
-  backdoor:
-    'Backdoor (iv⁷ → I): the borrowed minor subdominant slips home from the side instead of using the leading-tone pull of V.',
-  picardy:
-    'Picardy (V → major I): a minor-key phrase turns its final tonic into a major chord — a sudden beam of light at the finish.',
-  neapolitan:
-    'Neapolitan (N⁶ → V → I): the lowered supertonic major chord makes a dramatic chromatic approach to the dominant before resolving home.',
-  'augmented-sixth':
-    'Augmented sixth (♭VI⁺⁶ → V): the outer notes expand to an octave and propel the harmony into the dominant, a theatrical pre-cadential colour.',
+const CADENCE_LABELS_MINOR: Record<CadenceId, string> = {
+  authentic: 'Perfect (V → i)',
+  plagal: 'Plagal (iv → i)',
+  half: 'Half (ends on V)',
+  deceptive: 'Deceptive (V → VI)',
+  phrygian: 'Phrygian half (iv⁶ → V)',
+  backdoor: 'Backdoor (iv⁷ → i)',
+  picardy: 'Picardy (V → I)',
+  neapolitan: 'Neapolitan (N⁶ → V → i)',
+  'augmented-sixth': 'Augmented sixth (♭VI⁺⁶ → V)',
 }
 
-export type CadenceMode = 'major' | 'minor'
+function cadenceLabel(id: CadenceId, mode: CadenceMode): string {
+  return (mode === 'minor' ? CADENCE_LABELS_MINOR : CADENCE_LABELS_MAJOR)[id]
+}
+
+/** Explanation bodies (after the mode-aware label). */
+const CADENCE_EXPLANATION_BODIES: Record<CadenceId, string> = {
+  authentic:
+    'the tension chord falls home to the tonic — music\'s full stop. The bass drops a 5th and everything settles.',
+  plagal: 'the gentle "Amen" ending of hymns — it relaxes home without the strong pull of a V chord.',
+  half: 'the phrase stops ON the tension chord — a question mark. It sounds unfinished because it is.',
+  deceptive: 'sets up a full stop, then sidesteps away from the tonic — the "surprise" that keeps the music going.',
+  phrygian:
+    'a minor-key half cadence with a lowered sixth in the bass, giving the approach a dark, Spanish-coloured bite before it stops on V.',
+  backdoor: 'the borrowed minor subdominant slips home from the side instead of using the leading-tone pull of V.',
+  picardy: 'a minor-key phrase turns its final tonic into a major chord — a sudden beam of light at the finish.',
+  neapolitan:
+    'the lowered supertonic major chord makes a dramatic chromatic approach to the dominant before resolving home.',
+  'augmented-sixth':
+    'the outer notes expand to an octave and propel the harmony into the dominant, a theatrical pre-cadential colour.',
+}
+
+/** Major-key explanations (label + body). Kept exported for callers/tests. */
+export const CADENCE_EXPLANATIONS: Record<CadenceId, string> = {
+  authentic: `${CADENCE_LABELS_MAJOR.authentic}: ${CADENCE_EXPLANATION_BODIES.authentic}`,
+  plagal: `${CADENCE_LABELS_MAJOR.plagal}: ${CADENCE_EXPLANATION_BODIES.plagal}`,
+  half: `${CADENCE_LABELS_MAJOR.half}: ${CADENCE_EXPLANATION_BODIES.half}`,
+  deceptive: `${CADENCE_LABELS_MAJOR.deceptive}: ${CADENCE_EXPLANATION_BODIES.deceptive}`,
+  phrygian: `${CADENCE_LABELS_MAJOR.phrygian}: ${CADENCE_EXPLANATION_BODIES.phrygian}`,
+  backdoor: `${CADENCE_LABELS_MAJOR.backdoor}: ${CADENCE_EXPLANATION_BODIES.backdoor}`,
+  picardy: `${CADENCE_LABELS_MAJOR.picardy}: ${CADENCE_EXPLANATION_BODIES.picardy}`,
+  neapolitan: `${CADENCE_LABELS_MAJOR.neapolitan}: ${CADENCE_EXPLANATION_BODIES.neapolitan}`,
+  'augmented-sixth': `${CADENCE_LABELS_MAJOR['augmented-sixth']}: ${CADENCE_EXPLANATION_BODIES['augmented-sixth']}`,
+}
 
 export interface CadenceLevelDef {
   cadences: CadenceId[]
@@ -656,14 +688,21 @@ export function makeCadenceQuestion(level: number, rng: Rng = Math.random): Cade
             : 'major'
           : pick(def.modes, rng)
   const tonic = def.varied ? 52 + Math.floor(rng() * 17) : 57 + Math.floor(rng() * 8) // E3–E4 or A3–E4
-  const answer = CADENCE_LABELS[cadence]
+  const answer = cadenceLabel(cadence, mode)
   const explanation =
-    mode === 'minor' ? `${CADENCE_EXPLANATIONS[cadence]} ${MINOR_CADENCE_NOTES[cadence]}` : CADENCE_EXPLANATIONS[cadence]
+    mode === 'minor'
+      ? `${answer}: ${CADENCE_EXPLANATION_BODIES[cadence]} ${MINOR_CADENCE_NOTES[cadence]}`
+      : `${answer}: ${CADENCE_EXPLANATION_BODIES[cadence]}`
   return {
     kind: 'cadence',
     chords: cadenceChords(tonic, cadence, mode, rng, def.varied === true),
     answer,
-    options: makeOptions(def.cadences.map((c) => CADENCE_LABELS[c]), answer, 4, rng),
+    options: makeOptions(
+      def.cadences.map((c) => cadenceLabel(c, mode)),
+      answer,
+      4,
+      rng,
+    ),
     explanation,
   }
 }
