@@ -384,13 +384,27 @@ export interface CadenceQuestion {
   explanation: string
 }
 
-export type CadenceId = 'authentic' | 'plagal' | 'half' | 'deceptive'
+export type CadenceId =
+  | 'authentic'
+  | 'plagal'
+  | 'half'
+  | 'deceptive'
+  | 'phrygian'
+  | 'backdoor'
+  | 'picardy'
+  | 'neapolitan'
+  | 'augmented-sixth'
 
 const CADENCE_LABELS: Record<CadenceId, string> = {
   authentic: 'Perfect (V → I)',
   plagal: 'Plagal (IV → I)',
   half: 'Half (ends on V)',
   deceptive: 'Deceptive (V → vi)',
+  phrygian: 'Phrygian half (iv⁶ → V)',
+  backdoor: 'Backdoor (iv⁷ → I)',
+  picardy: 'Picardy (V → major I)',
+  neapolitan: 'Neapolitan (N⁶ → V → I)',
+  'augmented-sixth': 'Augmented sixth (♭VI⁺⁶ → V)',
 }
 
 export const CADENCE_EXPLANATIONS: Record<CadenceId, string> = {
@@ -401,20 +415,77 @@ export const CADENCE_EXPLANATIONS: Record<CadenceId, string> = {
   half: 'Half (ends on V): the phrase stops ON the tension chord — a question mark. It sounds unfinished because it is.',
   deceptive:
     'Deceptive (V → vi): sets up a full stop, then sidesteps to the minor vi chord — the "surprise" that keeps the music going.',
+  phrygian:
+    'Phrygian half (iv⁶ → V): a minor-key half cadence with a lowered sixth in the bass, giving the approach a dark, Spanish-coloured bite before it stops on V.',
+  backdoor:
+    'Backdoor (iv⁷ → I): the borrowed minor subdominant slips home from the side instead of using the leading-tone pull of V.',
+  picardy:
+    'Picardy (V → major I): a minor-key phrase turns its final tonic into a major chord — a sudden beam of light at the finish.',
+  neapolitan:
+    'Neapolitan (N⁶ → V → I): the lowered supertonic major chord makes a dramatic chromatic approach to the dominant before resolving home.',
+  'augmented-sixth':
+    'Augmented sixth (♭VI⁺⁶ → V): the outer notes expand to an octave and propel the harmony into the dominant, a theatrical pre-cadential colour.',
 }
 
 export type CadenceMode = 'major' | 'minor'
 
+export interface CadenceLevelDef {
+  cadences: CadenceId[]
+  modes: CadenceMode[]
+  /** Advanced levels add varied harmonic lead-ins instead of a fixed I → IV setup. */
+  varied?: boolean
+  /** Optional minor-key weighting for mixed levels. */
+  minorChance?: number
+}
+
 /**
  * Cadence ladder: levels 1–3 grow the cadence set in major (unchanged);
  * level 4 hears the same four cadences in minor keys; level 5 mixes modes.
+ * Levels 6–8 add borrowed/chromatic cadences, less predictable lead-ins, and
+ * a deliberate bias toward minor keys.
  */
-export const CADENCE_LEVEL_DEFS: { cadences: CadenceId[]; modes: CadenceMode[] }[] = [
+export const CADENCE_LEVEL_DEFS: CadenceLevelDef[] = [
   { cadences: ['authentic', 'plagal'], modes: ['major'] },
   { cadences: ['authentic', 'plagal', 'half'], modes: ['major'] },
   { cadences: ['authentic', 'plagal', 'half', 'deceptive'], modes: ['major'] },
   { cadences: ['authentic', 'plagal', 'half', 'deceptive'], modes: ['minor'] },
   { cadences: ['authentic', 'plagal', 'half', 'deceptive'], modes: ['major', 'minor'] },
+  {
+    cadences: ['authentic', 'plagal', 'half', 'deceptive', 'phrygian', 'backdoor'],
+    modes: ['major', 'minor'],
+    varied: true,
+    minorChance: 0.6,
+  },
+  {
+    cadences: [
+      'authentic',
+      'plagal',
+      'half',
+      'deceptive',
+      'phrygian',
+      'backdoor',
+      'picardy',
+      'neapolitan',
+    ],
+    modes: ['minor'],
+    varied: true,
+  },
+  {
+    cadences: [
+      'authentic',
+      'plagal',
+      'half',
+      'deceptive',
+      'phrygian',
+      'backdoor',
+      'picardy',
+      'neapolitan',
+      'augmented-sixth',
+    ],
+    modes: ['major', 'minor'],
+    varied: true,
+    minorChance: 0.7,
+  },
 ]
 
 export const CADENCE_LEVELS: CadenceId[][] = CADENCE_LEVEL_DEFS.map((d) => d.cadences)
@@ -427,6 +498,15 @@ const MINOR_CADENCE_NOTES: Record<CadenceId, string> = {
   half: 'Heard here in minor: the phrase parks on the major V — the raised leading tone leaves it hanging even harder.',
   deceptive:
     'Heard here in minor: the sidestep lands on the MAJOR VI chord — a sudden brightening instead of a darkening.',
+  phrygian:
+    'Heard here in minor: the iv⁶ borrows the lowered sixth for its bass, then the major V leaves the phrase suspended.',
+  backdoor:
+    'Heard here in minor: iv⁷ slips into the minor tonic from the side — a darker backdoor than the major-key version.',
+  picardy: 'The minor setting is essential here: the final tonic unexpectedly changes from minor to major.',
+  neapolitan:
+    'Heard here in minor: the major N⁶ chord is borrowed from outside the key and pushes chromatically toward V.',
+  'augmented-sixth':
+    'Heard here in minor: the augmented-sixth sonority is a chromatic dominant preparation, not a normal diatonic chord.',
 }
 
 /**
@@ -436,36 +516,152 @@ const MINOR_CADENCE_NOTES: Record<CadenceId, string> = {
  * harmony changes. In minor, V keeps its major third (harmonic minor's
  * raised leading tone) and the deceptive cadence lands on the major VI.
  */
-function cadenceChords(tonicMidi: number, cadence: CadenceId, mode: CadenceMode): number[][] {
+type CadenceChordQuality = 'major' | 'minor' | 'diminished' | 'dominant7' | 'minor7'
+
+function fitCadenceRegister(notes: number[]): number[] {
+  while (Math.min(...notes) < 48) for (let i = 0; i < notes.length; i++) notes[i] += 12
+  while (Math.max(...notes) > 84) for (let i = 0; i < notes.length; i++) notes[i] -= 12
+  return notes.sort((a, b) => a - b)
+}
+
+function chordAt(tonicMidi: number, rootOffset: number, quality: CadenceChordQuality, inversion = 0): number[] {
+  const intervals: Record<CadenceChordQuality, number[]> = {
+    major: [0, 4, 7],
+    minor: [0, 3, 7],
+    diminished: [0, 3, 6],
+    dominant7: [0, 4, 7, 10],
+    minor7: [0, 3, 7, 10],
+  }
+  const notes = intervals[quality].map((interval) => tonicMidi + rootOffset + interval)
+  for (let i = 0; i < inversion; i++) notes[i] += 12
+  notes.sort((a, b) => a - b)
+
+  // Keep every voicing close to the tonic register even when a root is a
+  // chromatic borrowed chord. This preserves the old comfortable A3–E4 feel.
+  const target = tonicMidi + 3
+  while (notes.reduce((a, b) => a + b, 0) / notes.length > target + 6) {
+    for (let i = notes.length - 1; i >= 0; i--) notes[i] -= 12
+  }
+  while (notes.reduce((a, b) => a + b, 0) / notes.length < target - 6) {
+    for (let i = 0; i < notes.length; i++) notes[i] += 12
+  }
+  return fitCadenceRegister(notes)
+}
+
+function customChord(tonicMidi: number, offsets: number[]): number[] {
+  const notes = offsets.map((offset) => tonicMidi + offset)
+  const target = tonicMidi + 3
+  while (notes.reduce((a, b) => a + b, 0) / notes.length > target + 6) {
+    for (let i = notes.length - 1; i >= 0; i--) notes[i] -= 12
+  }
+  while (notes.reduce((a, b) => a + b, 0) / notes.length < target - 6) {
+    for (let i = 0; i < notes.length; i++) notes[i] += 12
+  }
+  return fitCadenceRegister(notes)
+}
+
+function cadenceChords(
+  tonicMidi: number,
+  cadence: CadenceId,
+  mode: CadenceMode,
+  rng: Rng,
+  varied: boolean,
+): number[][] {
   const t = tonicMidi
   const minor = mode === 'minor'
-  const tonic = minor ? [t, t + 3, t + 7] : [t, t + 4, t + 7]
-  const sub = minor ? [t, t + 5, t + 8] : [t, t + 5, t + 9]
-  const V = [t - 1, t + 2, t + 7]
-  const six = minor ? [t, t + 3, t + 8] : [t, t + 4, t + 9]
-  switch (cadence) {
-    case 'authentic':
-      return [tonic, sub, V, tonic]
-    case 'plagal':
-      return [tonic, sub, tonic] // the "Amen" cadence
-    case 'half':
-      return [tonic, sub, V]
-    case 'deceptive':
-      return [tonic, sub, V, six]
+  const tonic = chordAt(t, 0, minor ? 'minor' : 'major')
+  const tonicMajor = chordAt(t, 0, 'major')
+  const sub = chordAt(t, 5, minor ? 'minor' : 'major', 2)
+  const V = chordAt(t, 7, 'major', 1)
+  const six = chordAt(t, minor ? 8 : 9, minor ? 'major' : 'minor', 1)
+  const ii = chordAt(t, 2, minor ? 'diminished' : 'minor', 1)
+  const vi = chordAt(t, minor ? 8 : 9, minor ? 'major' : 'minor', 1)
+  const secondaryDominant = chordAt(t, 2, 'dominant7', 1) // V/V
+  const borrowedSeven = chordAt(t, 10, 'major', 1) // ♭VII, a borrowed colour
+  const phrygianSub = chordAt(t, 5, 'minor', 1) // iv⁶ → V
+  const backdoorSub = chordAt(t, 5, 'minor7', 1) // iv⁷ → I
+  const neapolitan = chordAt(t, 1, 'major', 1) // N⁶
+  const augmentedSixth = customChord(t, [0, 3, 6, 8]) // German-style +6
+
+  const ending: number[][] = (() => {
+    switch (cadence) {
+      case 'authentic':
+        return [V, tonic]
+      case 'plagal':
+        return [sub, tonic]
+      case 'half':
+        return [sub, V]
+      case 'deceptive':
+        return [V, six]
+      case 'phrygian':
+        return [phrygianSub, V]
+      case 'backdoor':
+        return [backdoorSub, tonic]
+      case 'picardy':
+        return [V, tonicMajor]
+      case 'neapolitan':
+        return [neapolitan, V, tonic]
+      case 'augmented-sixth':
+        return [augmentedSixth, V, tonic]
+    }
+  })()
+
+  if (!varied) {
+    switch (cadence) {
+      case 'authentic':
+        return [tonic, sub, V, tonic]
+      case 'plagal':
+        return [tonic, sub, tonic]
+      case 'half':
+        return [tonic, sub, V]
+      case 'deceptive':
+        return [tonic, sub, V, six]
+      default:
+        return [tonic, ...ending]
+    }
   }
+
+  // Advanced questions hide the final move inside a different harmonic
+  // journey: a deceptive turn, a ii chord, a secondary dominant, or borrowed
+  // ♭VII. The cadence remains the last two or three chords, but the setup no
+  // longer gives away the answer with the same I → IV opening every time.
+  const leadIns = [
+    [tonic, sub],
+    [tonic, vi, sub],
+    [tonic, ii],
+    [tonic, vi, ii],
+    [tonic, secondaryDominant],
+    [tonic, borrowedSeven],
+  ]
+  const firstEnding = ending[0]
+  const eligible = leadIns.filter((lead) => JSON.stringify(lead[lead.length - 1]) !== JSON.stringify(firstEnding))
+  const lead = pick(eligible.length ? eligible : leadIns, rng)
+  return [...lead, ...ending]
 }
 
 export function makeCadenceQuestion(level: number, rng: Rng = Math.random): CadenceQuestion {
   const def = CADENCE_LEVEL_DEFS[clampLevel(level, CADENCE_LEVEL_DEFS.length) - 1]
   const cadence = pick(def.cadences, rng)
-  const mode = def.modes.length === 1 ? def.modes[0] : pick(def.modes, rng)
-  const tonic = 57 + Math.floor(rng() * 8) // A3–E4: chords sit around middle C
+  // Phrygian halves are minor-key cadences, and Picardy cadences are
+  // minor-key phrases that turn major at the last chord. Advanced mixed
+  // levels otherwise lean minor on purpose.
+  const mode =
+    cadence === 'picardy' || cadence === 'phrygian'
+      ? 'minor'
+      : def.modes.length === 1
+        ? def.modes[0]
+        : def.minorChance !== undefined
+          ? rng() < def.minorChance
+            ? 'minor'
+            : 'major'
+          : pick(def.modes, rng)
+  const tonic = def.varied ? 52 + Math.floor(rng() * 17) : 57 + Math.floor(rng() * 8) // E3–E4 or A3–E4
   const answer = CADENCE_LABELS[cadence]
   const explanation =
     mode === 'minor' ? `${CADENCE_EXPLANATIONS[cadence]} ${MINOR_CADENCE_NOTES[cadence]}` : CADENCE_EXPLANATIONS[cadence]
   return {
     kind: 'cadence',
-    chords: cadenceChords(tonic, cadence, mode),
+    chords: cadenceChords(tonic, cadence, mode, rng, def.varied === true),
     answer,
     options: makeOptions(def.cadences.map((c) => CADENCE_LABELS[c]), answer, 4, rng),
     explanation,
