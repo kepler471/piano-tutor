@@ -2,22 +2,28 @@
   import { mic } from '../lib/audio/mic.svelte'
   import { monoPitch } from '../lib/audio/monoPitch.svelte'
   import { polyPitch } from '../lib/audio/polyPitch.svelte'
+  import { computerKeyboard } from '../lib/input/keyboard.svelte'
   import { midi } from '../lib/input/midi.svelte'
   import { noteInput } from '../lib/input/noteInput.svelte'
 
-  /** Mic detector to use when no MIDI keyboard is connected. */
+  /** Mic detector to use when no MIDI keyboard / computer keyboard is used. */
   let { preferred = 'mono' }: { preferred?: 'mono' | 'poly' } = $props()
 
   const levelPct = $derived(Math.min(100, monoPitch.level * 800))
   const selectedName = $derived(midi.inputs.find((i) => i.id === midi.selectedId)?.name ?? '')
+  const octaveLabel = $derived(`C${3 + computerKeyboard.octaveOffset}`)
 
   // Silently restore MIDI access for returning MIDI users.
   $effect(() => {
     void midi.autoEnable()
   })
 
-  function start() {
+  function startKeyboard() {
     void noteInput.start(preferred)
+  }
+
+  function startMic() {
+    void noteInput.start(preferred, { mic: true })
   }
 </script>
 
@@ -25,7 +31,10 @@
   {#if noteInput.listening}
     <button class="primary listening" onclick={() => noteInput.stop()}>■ Stop listening</button>
     {#if noteInput.activeSource === 'midi'}
-      {#if midi.inputs.length > 1}
+      {#if noteInput.viaKeyboard}
+        <span class="badge ready">⌨️ Computer keyboard · {octaveLabel}</span>
+        <span class="hint-inline">A–' white · W E T Y U O P black · Z/X octave · Tab sustain</span>
+      {:else if midi.inputs.length > 1}
         <select bind:value={midi.selectedId}>
           {#each midi.inputs as input (input.id)}
             <option value={input.id}>{input.name}</option>
@@ -51,15 +60,14 @@
       {/if}
     {/if}
   {:else}
-    <button class="primary" onclick={start}>
-      {#if midi.hasInput}
-        🎹 Start ({selectedName})
-      {:else if mic.status === 'requesting'}
-        Requesting microphone…
-      {:else}
-        🎤 Start listening
-      {/if}
-    </button>
+    {#if midi.hasInput}
+      <button class="primary" onclick={startKeyboard}>🎹 Start ({selectedName})</button>
+    {:else}
+      <button class="primary" onclick={startKeyboard}>⌨️ Start (computer keyboard)</button>
+      <button class="ghost" onclick={startMic}>
+        {mic.status === 'requesting' ? 'Requesting microphone…' : '🎤 Use microphone'}
+      </button>
+    {/if}
     {#if midi.supported && !midi.hasInput && midi.status !== 'requesting'}
       <button class="ghost" onclick={() => void midi.enable()}>
         {midi.status === 'ready' ? 'No MIDI keyboard found — plug one in' : 'Connect MIDI keyboard'}
@@ -128,5 +136,9 @@
   .badge.ready {
     background: #dcfce7;
     color: #166534;
+  }
+  .hint-inline {
+    font-size: 12px;
+    color: #64748b;
   }
 </style>

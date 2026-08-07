@@ -90,6 +90,17 @@ export async function playNote(midi: number, duration = 0.6): Promise<void> {
   void withPlayingFlag(duration)
 }
 
+/** Live note-on for computer-keyboard / on-screen playing (no audio gate). */
+export async function noteOn(midi: number, velocity = 0.8): Promise<void> {
+  await ensurePiano()
+  sampler!.triggerAttack(midiToName(midi), undefined, velocity)
+}
+
+/** Live note-off matching a prior `noteOn`. */
+export function noteOff(midi: number): void {
+  sampler?.triggerRelease(midiToName(midi))
+}
+
 export async function playChord(
   midis: number[],
   opts: { arpeggiate?: boolean; duration?: number } = {},
