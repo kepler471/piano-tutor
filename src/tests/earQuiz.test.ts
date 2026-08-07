@@ -262,7 +262,7 @@ describe('makeCadenceQuestion', () => {
         const q = makeCadenceQuestion(level, seededRng(seed))
         expect(q.options.filter((o) => o === q.answer)).toHaveLength(1)
         expect(new Set(q.options).size).toBe(q.options.length)
-        expect(q.options.length).toBe(CADENCE_LEVELS[level - 1].length)
+        expect(q.options.length).toBe(Math.min(CADENCE_LEVELS[level - 1].length, 4))
       }
     }
   })
@@ -290,6 +290,21 @@ describe('makeCadenceQuestion', () => {
         expect(last).not.toEqual(tonicChord)
       }
       expect(q.explanation).toContain('minor')
+      // Minor-key roman numerals: tonic i, subdominant iv, deceptive VI.
+      expect(q.answer).toMatch(/Perfect \(V → i\)|Plagal \(iv → i\)|Half \(ends on V\)|Deceptive \(V → VI\)/)
+      for (const opt of q.options) {
+        expect(opt).not.toMatch(/→ I\)|→ vi\)|IV →/)
+      }
+    }
+  })
+
+  it('level 3 keeps major-key roman numerals', () => {
+    for (const seed of seeds) {
+      const q = makeCadenceQuestion(3, seededRng(seed))
+      expect(q.answer).toMatch(/Perfect \(V → I\)|Plagal \(IV → I\)|Half \(ends on V\)|Deceptive \(V → vi\)/)
+      for (const opt of q.options) {
+        expect(opt).not.toMatch(/→ i\)|→ VI\)|iv →/)
+      }
     }
   })
 
@@ -301,6 +316,45 @@ describe('makeCadenceQuestion', () => {
       }),
     )
     expect(thirds).toEqual(new Set([3, 4]))
+  })
+
+  it('levels 6–8 add spicy cadence types and stay minor-heavy', () => {
+    expect(CADENCE_LEVELS[5]).toContain('phrygian')
+    expect(CADENCE_LEVELS[5]).toContain('backdoor')
+    expect(CADENCE_LEVELS[6]).toContain('picardy')
+    expect(CADENCE_LEVELS[6]).toContain('neapolitan')
+    expect(CADENCE_LEVELS[7]).toContain('augmented-sixth')
+
+    const level7Thirds = new Set(
+      seeds.map((seed) => {
+        const q = makeCadenceQuestion(7, seededRng(seed))
+        return q.chords[0][1] - q.chords[0][0]
+      }),
+    )
+    expect(level7Thirds).toEqual(new Set([3]))
+
+    const level8MinorCount = seeds.filter((seed) => {
+      const q = makeCadenceQuestion(8, seededRng(seed))
+      return q.chords[0][1] - q.chords[0][0] === 3
+    }).length
+    expect(level8MinorCount).toBeGreaterThan(level8MinorCount === 0 ? 0 : seeds.length / 2)
+  })
+
+  it('advanced levels vary the lead-in length and keep every chord playable', () => {
+    const lengths = new Set(seeds.map((seed) => makeCadenceQuestion(8, seededRng(seed)).chords.length))
+    expect(lengths.size).toBeGreaterThan(1)
+    for (const level of [6, 7, 8]) {
+      for (const seed of seeds) {
+        const q = makeCadenceQuestion(level, seededRng(seed))
+        for (const chord of q.chords) {
+          expect(chord.length).toBeGreaterThanOrEqual(3)
+          for (const midi of chord) {
+            expect(midi).toBeGreaterThanOrEqual(48)
+            expect(midi).toBeLessThanOrEqual(84)
+          }
+        }
+      }
+    }
   })
 
   it('every progression starts on the tonic and matches its label', () => {

@@ -25,7 +25,7 @@ export const QUIZ_LEVEL_COUNTS: Record<QuizModeId, number> = {
   intervals: 6,
   chords: 6,
   'scale-type': 6,
-  cadence: 5,
+  cadence: 8,
   echo: 5,
   'rhythm-dictation': 5,
   'note-naming': 6,
