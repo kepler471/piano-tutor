@@ -55,6 +55,7 @@ The `#/...` paths are in-app links — open the app and paste one after its URL,
 Music is written on a five-line staff. The treble clef (𝄞) marks the staff your right hand usually reads; the bass clef (𝄢) the left. Middle C sits between them on its own small ledger line. Notes climb line-space-line-space; every eighth note the letter names repeat. Learn a few anchor notes (middle C, treble G, bass F) and count neighbours from them rather than memorizing every line at once.
 
 - Quiz: name the note on the staff — `#/quizzes?mode=note-naming&level=1&from=guide`
+- Quiz: staff flash — name notes against the clock — `#/quizzes?mode=staff-flash&level=1&from=guide`
 - Note Detector — play a key, see its name and notation — `#/tuner?from=guide`
 - Practice reading single notes in C position — `#/practice?sight=1&from=guide`
 

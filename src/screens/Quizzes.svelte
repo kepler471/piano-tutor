@@ -7,6 +7,7 @@
   import RhythmQuizCard from '../components/RhythmQuizCard.svelte'
   import SheetMusic from '../components/SheetMusic.svelte'
   import SightReadPlayer from '../components/SightReadPlayer.svelte'
+  import StaffFlashCard from '../components/StaffFlashCard.svelte'
   import { playChord, playChordSequence, playSequence, playSong } from '../lib/audio/playback'
   import {
     makeCadenceQuestion,
@@ -28,6 +29,7 @@
     makeKeySignatureQuestion,
     makeNoteNamingQuestion,
     makeReadMelodyQuestion,
+    makeStaffFlashQuestion,
     type ChordFunctionQuestion,
     type ChordSpellingQuestion,
     type CircleQuestion,
@@ -35,6 +37,7 @@
     type KeySignatureQuestion,
     type NoteNamingQuestion,
     type ReadMelodyQuestion,
+    type StaffFlashQuestion,
   } from '../lib/theory/quiz'
   import { makeRhythmDictationQuestion, type RhythmDictationQuestion } from '../lib/quiz/rhythmQuiz'
   import { makeSightReadQuestion, type SightReadQuestion } from '../lib/quiz/sightReadQuiz'
@@ -53,6 +56,7 @@
     | ScaleTypeQuestion
     | CadenceQuestion
     | NoteNamingQuestion
+    | StaffFlashQuestion
     | KeySignatureQuestion
     | CircleQuestion
     | IntervalStaffQuestion
@@ -86,6 +90,7 @@
       label: 'Reading & theory',
       modes: [
         { id: 'note-naming', label: 'Name the note', desc: 'A note on the staff — what is it called?', audio: false },
+        { id: 'staff-flash', label: 'Staff flash', desc: 'One note flashes on the staff — name it before the clock runs out, or play it on your piano.', audio: false },
         { id: 'read-melody', label: 'Read a melody', desc: 'A short phrase on the staff — name the notes left to right.', audio: false },
         { id: 'sight-read', label: 'Play what you read', desc: 'A short phrase on the staff — play it on your piano and the mic checks each note.', audio: false },
         { id: 'key-signature', label: 'Key signatures', desc: 'Read the sharps and flats — which key are you in?', audio: false },
@@ -173,6 +178,7 @@
       case 'cadence': return makeCadenceQuestion(level)
       case 'rhythm-dictation': return makeRhythmDictationQuestion(level)
       case 'note-naming': return makeNoteNamingQuestion(level)
+      case 'staff-flash': return makeStaffFlashQuestion(level)
       case 'read-melody': return makeReadMelodyQuestion(level)
       case 'sight-read': return makeSightReadQuestion(level)
       case 'key-signature': return makeKeySignatureQuestion(level)
@@ -297,6 +303,27 @@
     answered++
     const answer = question.kind === 'rhythm-dictation' ? question.answer.id : question.answer
     if (opt === answer) correct++
+    maybeRecord()
+  }
+
+  // Staff-flash answer modality. Session-only by design: one tap restores it,
+  // and it stays out of the URL and settings schema.
+  let flashModality = $state<'name' | 'play'>('name')
+
+  function setFlashModality(m: 'name' | 'play') {
+    if (m === flashModality) return
+    flashModality = m
+    // Regenerate an unanswered question so a half-run timer can't be gamed.
+    if (selected === null) question = makeQuestion()
+  }
+
+  // The card grades itself (only it knows tapped letter vs played midi vs
+  // timeout); this just latches the reveal and books the score.
+  function onFlashAnswer(res: { correct: boolean; label: string }) {
+    if (!question || question.kind !== 'staff-flash' || selected !== null) return
+    selected = res.label // '' on timeout still latches the reveal
+    answered++
+    if (res.correct) correct++
     maybeRecord()
   }
 
@@ -460,6 +487,31 @@
             {phraseResult === 0 ? '✨ Played it clean!' : `Played it with ${phraseResult} wrong note${phraseResult === 1 ? '' : 's'}.`}
             <button class="primary" onclick={next}>Next phrase →</button>
           </div>
+        {/if}
+      {:else if question.kind === 'staff-flash'}
+        <div class="mode-row">
+          <button class="seg" class:active={flashModality === 'name'} onclick={() => setFlashModality('name')}>
+            ⏱ Tap the name
+          </button>
+          <button class="seg" class:active={flashModality === 'play'} onclick={() => setFlashModality('play')}>
+            🎹 Play it
+          </button>
+        </div>
+        {#key question}
+          <StaffFlashCard
+            midi={question.midi}
+            clef={question.clef}
+            answer={question.answer}
+            options={question.options}
+            timeLimitMs={question.timeLimitMs}
+            explanation={question.explanation}
+            modality={flashModality}
+            {selected}
+            onanswer={onFlashAnswer}
+          />
+        {/key}
+        {#if selected !== null}
+          <button class="primary next" onclick={next}>Next →</button>
         {/if}
       {:else if question.kind === 'rhythm-dictation'}
         {#if !heard}

@@ -12,6 +12,8 @@ import {
   NOTE_NAMING_LEVELS,
   READ_MELODY_LEVELS,
   SEAM_PAIRS,
+  STAFF_FLASH_LEVELS,
+  describeStaffPosition,
   makeChordFunctionQuestion,
   makeChordSpellingQuestion,
   makeCircleQuestion,
@@ -19,6 +21,7 @@ import {
   makeKeySignatureQuestion,
   makeNoteNamingQuestion,
   makeReadMelodyQuestion,
+  makeStaffFlashQuestion,
   sigAccidentals,
 } from '../lib/theory/quiz'
 import { CIRCLE_KEYS } from '../lib/theory/circle'
@@ -577,11 +580,13 @@ describe('question explanations', () => {
     }
   })
 
-  it('note-naming explanation names the answer and the right clef mnemonic', () => {
-    for (const seed of seeds) {
+  it('note-naming explanation names the answer and a staff landmark, never a mnemonic', () => {
+    for (const seed of [...seeds, ...spreadSeeds]) {
       const q = makeNoteNamingQuestion(2, seededRng(seed))
       expect(q.explanation).toContain(q.answer)
-      expect(q.explanation).toContain(q.clef === 'treble' ? 'Every Good Boy' : 'All Cows Eat Grass')
+      expect(q.explanation).toMatch(/middle C|G line|F line|top line|bottom line/)
+      expect(q.explanation).not.toContain('Every Good Boy')
+      expect(q.explanation).not.toContain('Cows')
     }
   })
 
@@ -601,8 +606,92 @@ describe('question explanations', () => {
   })
 })
 
+describe('describeStaffPosition', () => {
+  it('describes landmark notes as sitting right on their landmark', () => {
+    expect(describeStaffPosition(67, 'treble')).toBe('It sits right on the G line the treble clef curls around.')
+    expect(describeStaffPosition(53, 'bass')).toBe('It sits right on the F line between the two dots of the bass clef.')
+    expect(describeStaffPosition(60, 'treble')).toBe('It sits right on middle C (the ledger line just below the treble staff).')
+    expect(describeStaffPosition(60, 'bass')).toBe('It sits right on middle C (the ledger line just above the bass staff).')
+  })
+
+  it('counts line-or-space steps from the nearest landmark, ties going to middle C', () => {
+    // E4 is 2 steps from both middle C and the G line — middle C wins the tie.
+    expect(describeStaffPosition(64, 'treble')).toBe(
+      'It sits 2 steps above middle C (the ledger line just below the treble staff).',
+    )
+    expect(describeStaffPosition(43, 'bass')).toBe('It sits right on the G on the bottom line.')
+    expect(describeStaffPosition(41, 'bass')).toBe('It sits 1 step below the G on the bottom line.')
+  })
+
+  it('anchors ledger-line notes to the outer landmarks', () => {
+    expect(describeStaffPosition(84, 'treble')).toBe('It sits 4 steps above the F on the top line.')
+  })
+
+  it('describes an accidental by its base letter position', () => {
+    // tonal spells midi 66 as G♭4, which sits where G4 sits: on the G line.
+    expect(describeStaffPosition(66, 'treble')).toBe('It sits right on the G line the treble clef curls around.')
+  })
+})
+
+describe('makeStaffFlashQuestion', () => {
+  const LETTER_ROW = ['C', 'D', 'E', 'F', 'G', 'A', 'B']
+
+  it('stays in range, naturals only, with the level clefs and time limit', () => {
+    for (const [i, def] of STAFF_FLASH_LEVELS.entries()) {
+      for (const seed of [...seeds, ...spreadSeeds]) {
+        const q = makeStaffFlashQuestion(i + 1, seededRng(seed))
+        expect(q.midi).toBeGreaterThanOrEqual(def.range[0])
+        expect(q.midi).toBeLessThanOrEqual(def.range[1])
+        expect([0, 2, 4, 5, 7, 9, 11]).toContain(q.midi % 12)
+        expect(def.clefs).toContain(q.clef)
+        expect(q.timeLimitMs).toBe(def.timeLimitMs)
+        expect(q.answer).toBe(Note.pitchClass(Note.fromMidi(q.midi)))
+        expect(q.explanation).toContain(q.answer)
+      }
+    }
+  })
+
+  it('always offers all seven letters in fixed C-to-B order', () => {
+    // The fixed row is the design guarantee: recognition, not elimination.
+    for (const level of [1, 2, 3, 4, 5, 6]) {
+      for (const seed of seeds) {
+        expect(makeStaffFlashQuestion(level, seededRng(seed)).options).toEqual(LETTER_ROW)
+      }
+    }
+  })
+
+  it('runs one clef at a time before mixing them', () => {
+    for (const seed of [...seeds, ...spreadSeeds]) {
+      expect(makeStaffFlashQuestion(1, seededRng(seed)).clef).toBe('treble')
+      expect(makeStaffFlashQuestion(2, seededRng(seed)).clef).toBe('treble')
+      expect(makeStaffFlashQuestion(3, seededRng(seed)).clef).toBe('bass')
+    }
+  })
+
+  it('mixed-clef levels use both clefs and respect the staff break', () => {
+    for (const level of [4, 5, 6]) {
+      const clefsSeen = new Set<string>()
+      // The clef is the generator's first draw — spreadSeeds, or `seeds` would
+      // only ever exercise one branch (see the LCG note above).
+      for (const seed of spreadSeeds) {
+        const q = makeStaffFlashQuestion(level, seededRng(seed))
+        clefsSeen.add(q.clef)
+        if (q.clef === 'treble') expect(q.midi).toBeGreaterThanOrEqual(57)
+        else expect(q.midi).toBeLessThanOrEqual(64)
+      }
+      expect(clefsSeen).toEqual(new Set(['treble', 'bass']))
+    }
+  })
+
+  it('is deterministic for a fixed seed', () => {
+    for (const level of [1, 4, 6]) {
+      expect(makeStaffFlashQuestion(level, seededRng(7))).toEqual(makeStaffFlashQuestion(level, seededRng(7)))
+    }
+  })
+})
+
 describe('quiz mode registry', () => {
-  it('level counts match the generator level tables for all 14 modes', () => {
+  it('level counts match the generator level tables for all 15 modes', () => {
     expect(QUIZ_LEVEL_COUNTS['intervals']).toBe(INTERVAL_LEVEL_DEFS.length)
     expect(QUIZ_LEVEL_COUNTS['chords']).toBe(CHORD_LEVELS.length)
     expect(QUIZ_LEVEL_COUNTS['scale-type']).toBe(SCALE_TYPE_LEVELS.length)
@@ -610,6 +699,7 @@ describe('quiz mode registry', () => {
     expect(QUIZ_LEVEL_COUNTS['echo']).toBe(ECHO_LEVELS.length)
     expect(QUIZ_LEVEL_COUNTS['rhythm-dictation']).toBe(RHYTHM_DICTATION_LEVELS.length)
     expect(QUIZ_LEVEL_COUNTS['note-naming']).toBe(NOTE_NAMING_LEVELS.length)
+    expect(QUIZ_LEVEL_COUNTS['staff-flash']).toBe(STAFF_FLASH_LEVELS.length)
     expect(QUIZ_LEVEL_COUNTS['read-melody']).toBe(READ_MELODY_LEVELS.length)
     expect(QUIZ_LEVEL_COUNTS['sight-read']).toBe(SIGHT_READ_QUIZ_MAX_LEVEL)
     expect(QUIZ_LEVEL_COUNTS['key-signature']).toBe(KEY_SIGNATURE_LEVELS.length)

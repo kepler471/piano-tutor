@@ -12,6 +12,7 @@ export type QuizModeId =
   | 'rhythm-dictation'
   // reading & theory
   | 'note-naming'
+  | 'staff-flash'
   | 'read-melody'
   | 'sight-read'
   | 'key-signature'
@@ -29,6 +30,7 @@ export const QUIZ_LEVEL_COUNTS: Record<QuizModeId, number> = {
   echo: 5,
   'rhythm-dictation': 5,
   'note-naming': 6,
+  'staff-flash': 6,
   'read-melody': 6,
   'sight-read': 4,
   'key-signature': 6,
