@@ -227,6 +227,7 @@ export const GUIDE_STAGES: GuideStage[] = [
           'memorizing every line at once.',
         links: [
           quiz('note-naming', 1, 'Quiz: name the note on the staff'),
+          quiz('staff-flash', 1, 'Quiz: staff flash — name notes against the clock'),
           { kind: 'route', route: '/tuner', label: 'Note Detector — play a key, see its name and notation' },
           sight(1, 'Practice reading single notes in C position'),
         ],

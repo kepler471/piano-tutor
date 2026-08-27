@@ -50,12 +50,6 @@ export interface NoteNamingQuestion {
   explanation: string
 }
 
-const CLEF_MNEMONICS: Record<'treble' | 'bass', string> = {
-  treble:
-    'Treble staff, bottom to top: the lines are E-G-B-D-F ("Every Good Boy Does Fine") and the spaces spell F-A-C-E.',
-  bass: 'Bass staff, bottom to top: the lines are G-B-D-F-A ("Good Boys Do Fine Always") and the spaces are A-C-E-G ("All Cows Eat Grass").',
-}
-
 /** [clef, low midi, high midi, accidentals allowed] per level. */
 export const NOTE_NAMING_LEVELS: {
   clefs: ('treble' | 'bass')[]
@@ -74,6 +68,50 @@ export const NOTE_NAMING_LEVELS: {
 
 const NATURAL_PCS = new Set([0, 2, 4, 5, 7, 9, 11])
 const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B']
+
+/**
+ * Staff-position landmarks used in explanations — the anchors a reader is
+ * meant to internalise instead of line/space mnemonics. Middle C first: ties
+ * resolve to it, because it is the anchor a beginner weans onto.
+ */
+const STAFF_LANDMARKS: Record<'treble' | 'bass', { midi: number; label: string }[]> = {
+  treble: [
+    { midi: 60, label: 'middle C (the ledger line just below the treble staff)' },
+    { midi: 67, label: 'the G line the treble clef curls around' },
+    { midi: 77, label: 'the F on the top line' },
+  ],
+  bass: [
+    { midi: 60, label: 'middle C (the ledger line just above the bass staff)' },
+    { midi: 53, label: 'the F line between the two dots of the bass clef' },
+    { midi: 43, label: 'the G on the bottom line' },
+  ],
+}
+
+/** Diatonic staff-position index (one unit = the next line-or-space up). */
+function staffIndex(midi: number): number {
+  const n = Note.get(Note.fromMidi(midi))
+  return (n.oct ?? 0) * 7 + LETTERS.indexOf(n.letter)
+}
+
+/**
+ * Describe where a note sits relative to its nearest landmark, counted in
+ * line-or-space steps. Accidentals describe their base letter's position.
+ */
+export function describeStaffPosition(midi: number, clef: 'treble' | 'bass'): string {
+  const idx = staffIndex(midi)
+  let best = STAFF_LANDMARKS[clef][0]
+  let bestDist = idx - staffIndex(best.midi)
+  for (const lm of STAFF_LANDMARKS[clef].slice(1)) {
+    const dist = idx - staffIndex(lm.midi)
+    if (Math.abs(dist) < Math.abs(bestDist)) {
+      best = lm
+      bestDist = dist
+    }
+  }
+  if (bestDist === 0) return `It sits right on ${best.label}.`
+  const steps = Math.abs(bestDist)
+  return `It sits ${steps} step${steps === 1 ? '' : 's'} ${bestDist > 0 ? 'above' : 'below'} ${best.label}.`
+}
 
 export function makeNoteNamingQuestion(level: number, rng: Rng = Math.random): NoteNamingQuestion {
   const def = NOTE_NAMING_LEVELS[clampLevel(level, NOTE_NAMING_LEVELS.length) - 1]
@@ -106,7 +144,7 @@ export function makeNoteNamingQuestion(level: number, rng: Rng = Math.random): N
       clef,
       answer,
       options: makeOptions([answer, ...pool], answer, 4, rng),
-      explanation: `This is ${answer}. Middle C is C4, and the octave number steps up at every new C. ${CLEF_MNEMONICS[clef]}`,
+      explanation: `This is ${answer}. Middle C is C4, and the octave number steps up at every new C. ${describeStaffPosition(midi, clef)}`,
     }
   }
   const answer = name.replace('#', '♯').replace('b', '♭')
@@ -119,7 +157,56 @@ export function makeNoteNamingQuestion(level: number, rng: Rng = Math.random): N
     clef,
     answer,
     options: makeOptions(pool, answer, 4, rng),
-    explanation: `This is ${answer}. ${CLEF_MNEMONICS[clef]}`,
+    explanation: `This is ${answer}. ${describeStaffPosition(midi, clef)}`,
+  }
+}
+
+// --- staff flash (timed note-reading fluency drill) ---
+
+export interface StaffFlashQuestion {
+  kind: 'staff-flash'
+  midi: number
+  clef: 'treble' | 'bass'
+  /** Bare letter, naturals only — the drill trains position→letter, not accidentals. */
+  answer: string
+  /** Always all seven letters in fixed C–B order: recognition, not elimination. */
+  options: string[]
+  /** Countdown for the tap modality; the play modality is untimed. */
+  timeLimitMs: number
+  /** Why: shown after the reveal so a wrong answer still teaches. */
+  explanation: string
+}
+
+/** Landmark-first progression: one clef at a time, then clef switching and ledger lines. */
+export const STAFF_FLASH_LEVELS: {
+  clefs: ('treble' | 'bass')[]
+  range: [number, number]
+  timeLimitMs: number
+}[] = [
+  { clefs: ['treble'], range: [60, 72], timeLimitMs: 6000 }, // middle C + bottom of treble staff
+  { clefs: ['treble'], range: [60, 81], timeLimitMs: 5000 }, // full treble staff + first ledger above
+  { clefs: ['bass'], range: [40, 60], timeLimitMs: 5000 }, // full bass staff + middle C
+  { clefs: ['treble', 'bass'], range: [41, 79], timeLimitMs: 4500 }, // clef switching, in-staff
+  { clefs: ['treble', 'bass'], range: [33, 88], timeLimitMs: 4000 }, // ledger lines both sides
+  { clefs: ['treble', 'bass'], range: [33, 88], timeLimitMs: 2500 }, // pure speed round
+]
+
+export function makeStaffFlashQuestion(level: number, rng: Rng = Math.random): StaffFlashQuestion {
+  const def = STAFF_FLASH_LEVELS[clampLevel(level, STAFF_FLASH_LEVELS.length) - 1]
+  const clef = pick(def.clefs, rng)
+  // Keep the note on the right side of middle C for the chosen clef.
+  const [lo, hi] = clef === 'treble' ? [Math.max(def.range[0], 57), def.range[1]] : [def.range[0], Math.min(def.range[1], 64)]
+  let midi = lo + Math.floor(rng() * (hi - lo + 1))
+  while (!NATURAL_PCS.has(midi % 12)) midi = lo + Math.floor(rng() * (hi - lo + 1))
+  const answer = Note.pitchClass(Note.fromMidi(midi))
+  return {
+    kind: 'staff-flash',
+    midi,
+    clef,
+    answer,
+    options: [...LETTERS],
+    timeLimitMs: def.timeLimitMs,
+    explanation: `This is ${answer}. ${describeStaffPosition(midi, clef)}`,
   }
 }
 

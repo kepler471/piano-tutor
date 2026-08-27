@@ -154,7 +154,7 @@ WASM — dynamically imported, fully offline against vendored model files).
   via `theory/progressions.ts` (`diatonicTriad`, minimal-movement `closestInversion`);
   `METHOD_CHORD_UNIT` drives the Practice screen's "Chord path →" chips.
 - `src/lib/quiz/` + `src/lib/theory/quiz.ts` + `src/lib/ear/quiz.ts` — pure quiz generators
-  (11 modes) behind `/quizzes` (`/ear` is an alias route).
+  (15 modes) behind `/quizzes` (`/ear` is an alias route).
 - `src/lib/transcribe/` — `cluster.ts` (Tier A: onsets → chords, no rhythm) and `quantize.ts`
   (Tier B: metronome-locked 8th-note grid with rests/barlines). Both pure and unit-tested.
 
