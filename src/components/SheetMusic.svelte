@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { musicFont } from '../lib/notation/musicFont.svelte'
   import {
     isGrandScore,
     renderGrandScore,
@@ -21,6 +22,7 @@
   let container: HTMLDivElement | undefined = $state()
 
   $effect(() => {
+    void musicFont.ready
     if (container && score) {
       try {
         if (isGrandScore(score)) renderGrandScore(container, score, highlights, { minWidth })

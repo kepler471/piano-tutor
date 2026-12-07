@@ -49,6 +49,9 @@ WASM — dynamically imported, fully offline against vendored model files).
 - `src/lib/notation/vexScore.ts` — the only file touching VexFlow. Builds `ScoreModel` from
   scales/chords/lesson steps/transcriptions; supports fingering annotations, rests, barlines,
   per-note highlight colors. `SheetMusic.svelte` re-renders fully on any change (scores are small).
+  `accidentals.ts` (pure) decides which sharps/flats/naturals to print, because VexFlow's own
+  `applyAccidentals` ignores barlines. `musicFont.svelte.ts` triggers a redraw once the music font
+  has loaded; any new score component must read `musicFont.ready` in its drawing effect.
 - `src/lib/audio/`
   - `mic.svelte.ts` — getUserMedia with echoCancellation/noiseSuppression/autoGainControl **off**
     (voice processing destroys piano transients). Instead a 20 Hz high-pass BiquadFilterNode on
@@ -171,6 +174,16 @@ WASM — dynamically imported, fully offline against vendored model files).
   player's own rating (`PathBar`, shown when `from=path`) can lower an item; mic results never
   grade or block; nothing is locked. Practice logged by other screens is credited as "Getting
   there" (`creditHistory`), except for the active item.
+- `src/lib/data/theoryLessons/` — in-depth theory lessons, one file per guide stage. A `TheorySection`
+  with a `lesson` opens as a full page at `/path?read=<id>` (`TheoryLessonView.svelte`, parts in
+  `components/theory/`): long-form reading with diagrams, notated examples and play-along exercises
+  in between, then questions and sources. Nothing on the page is locked or graded. Unlike plain
+  theory texts these are `reviewable`; a review shows the questions first. Music is one string in the
+  notation defined in `music.ts`, which yields the score, the playback and the notes to play
+  (repeats and endings are followed; `left` adds a second hand, for listening only).
+  Authoring rules (`src/tests/theoryLessons.test.ts`): 800+ words of reading, `[1]` references must
+  match `sources`, and `sources` lists only pages actually read while writing. Never rename a section
+  title: its path id is persisted.
 - `src/lib/data/chordPath.ts` — the chord path (`/chord-path`): a 7-unit topic curriculum on
   chords (triads → inversions → diatonic/roman numerals → cadences → progressions → sevenths
   → accompaniment/lead sheets) that reuses the guide's types, `guideHref(link, source)` and

@@ -90,6 +90,46 @@ Rhythm is arithmetic you can feel: a whole note lasts four beats, a half note tw
 - Tap level-1 rhythms against the metronome — `#/rhythm?level=1&from=guide`
 - Quiz: hear a rhythm, pick its notation — `#/quizzes?mode=rhythm-dictation&level=1&from=guide`
 
+### Half steps, whole steps, sharps and flats
+
+A half step is the distance from any key to the very next key, black or white. Two half steps make a whole step. A sharp moves a note up a half step, a flat moves it down, and a natural sign cancels either one.
+
+- Open the full lesson (about 12 min) — `#/path?from=guide&read=theory%3Astage-1%3Ahalf-steps-whole-steps-sharps-and-flats`
+
+Sources for the full lesson:
+
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 2.1 Half Steps and Whole Steps](https://musictheory.pugetsound.edu/mt21c/HalfStepsAndWholeSteps.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 1.4 Accidentals](https://musictheory.pugetsound.edu/mt21c/Accidentals.html) (Free online, GNU Free Documentation License)
+- Catherine Schmidt-Jones, [Understanding Basic Music Theory: 1.1 Pitch (on EarMaster)](https://www.earmaster.com/music-theory-online/ch01/chapter-1-1.html) (Free online, Creative Commons Attribution 2.0)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 1.5 Enharmonic Notes](https://musictheory.pugetsound.edu/mt21c/EnharmonicNotes.html) (Free online, GNU Free Documentation License)
+
+Further reading:
+
+- [musictheory.net: Steps and Accidentals](https://www.musictheory.net/lessons/20) — A short animated lesson on the same topic, good as a second explanation.
+- [musictheory.net: The Staff, Clefs, and Ledger Lines](https://www.musictheory.net/lessons/10) — Go back to this if finding the notes on the staff still feels slow.
+
+- Note Detector: play any key and see its name — `#/tuner?from=guide`
+- Quiz: name the note on the staff — `#/quizzes?mode=note-naming&level=1&from=guide`
+
+### Loud and soft, joined and detached
+
+Notes tell you which keys to play. Two other sets of marks tell you how: dynamics say how loud, and articulation says whether notes are joined together (legato) or separated (staccato).
+
+- Open the full lesson (about 12 min) — `#/path?from=guide&read=theory%3Astage-1%3Aloud-and-soft-joined-and-detached`
+
+Sources for the full lesson:
+
+- Catherine Schmidt-Jones, [Understanding Basic Music Theory: 1.3 Style (on EarMaster)](https://www.earmaster.com/music-theory-online/ch01/chapter-1-3.html) (Free online, Creative Commons Attribution 2.0)
+- Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood and John Peterson (editors), [Open Music Theory: Other Aspects of Notation](https://viva.pressbooks.pub/openmusictheory/chapter/other-aspects-of-notation/) (Free online, Creative Commons Attribution-ShareAlike 4.0)
+
+Further reading:
+
+- [Open Music Theory: Other Aspects of Notation](https://viva.pressbooks.pub/openmusictheory/chapter/other-aspects-of-notation/) — Dynamics, articulation, tempo words and repeat signs in one free textbook chapter.
+- [Dolmetsch Music Theory Online: Phrasing and Articulation](https://www.dolmetsch.com/musictheory21.htm) — A long reference page on touch marks. Look things up in it rather than reading it through.
+
+- Hot Cross Buns: play it once legato, once staccato — `#/songs?song=hot-cross-buns&from=guide`
+- Mary Had a Little Lamb: try it p, then f — `#/songs?song=mary-had-a-little-lamb&from=guide`
+
 ### A week at this stage (~20 min/day)
 
 - 5 min — five-finger positions (rotate C, G, F; hands separately)
@@ -189,6 +229,26 @@ The `#/...` paths are in-app links — open the app and paste one after its URL,
 - Chord library — A minor next to C major — `#/chords?root=A&quality=minor&from=guide`
 - Song import — bring your own MusicXML or MIDI file — `#/songs?from=guide&import=1`
 
+### How a major scale is built
+
+Every major scale is the same pattern of steps started on a different key: whole, whole, half, whole, whole, whole, half. Sharps and flats are simply what it takes to keep that pattern in place.
+
+- Open the full lesson (about 14 min) — `#/path?from=guide&read=theory%3Astage-2%3Ahow-a-major-scale-is-built`
+
+Sources for the full lesson:
+
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 2.2 The Major Scale](https://musictheory.pugetsound.edu/mt21c/TheMajorScale.html) (Free online, GNU Free Documentation License)
+- Catherine Schmidt-Jones, [Understanding Basic Music Theory: 1.1 Pitch (on EarMaster)](https://www.earmaster.com/music-theory-online/ch01/chapter-1-1.html) (Free online, Creative Commons Attribution 2.0)
+
+Further reading:
+
+- [musictheory.net: The Major Scale](https://www.musictheory.net/lessons/21) — Builds two more scales step by step with animation.
+- [Hutchinson: Major Key Signatures](https://musictheory.pugetsound.edu/mt21c/MajorKeySignatures.html) — All fifteen major key signatures and how the circle of fifths organises them.
+
+- Practise the C major scale — `#/practice?lesson=scale-C-major&from=guide`
+- Practise the G major scale — `#/practice?lesson=scale-G-major&from=guide`
+- D major in the scale library — `#/scales?root=D&type=major&from=guide`
+
 ### Key signatures: your first sharps and flats
 
 A key signature at the start of each line tells you which notes are always sharp or flat. G major has one sharp (F♯); F major one flat (B♭); D major two sharps (F♯, C♯). Rather than reading each accidental, think "I am in G, so every F is sharp". Scales make key signatures physical: your fingers learn where the black keys live in each key. Learn them in this order: C first (all white keys), then one sharp at a time around the circle of fifths — G, D, A and E even share C major's finger numbers, so they come as a family. Flat keys and black-key scales can wait until a piece needs them. The sharps themselves always arrive in a fixed order (F, C, G, D, A, E, B), so a signature is really just a count: the last sharp sits one semitone below the key name, and for flats (the mirror order B, E, A, D, G, C, F) the second-to-last flat names the key.
@@ -205,6 +265,63 @@ An interval is the distance between two notes, counted in letter names: C to E i
 - Interval ear quiz — `#/quizzes?mode=intervals&level=2&from=guide`
 - Quiz: intervals on the staff — `#/quizzes?mode=interval-staff&level=1&from=guide`
 - Read by interval in sight-reading — `#/practice?sight=2&from=guide`
+
+### Eighth notes, rests and ties
+
+An eighth note lasts half a beat, so two of them share one count: "1 and". Rests are silences you count just as carefully as notes, and a tie joins two notes into one longer sound.
+
+- Open the full lesson (about 12 min) — `#/path?from=guide&read=theory%3Astage-2%3Aeighth-notes-rests-and-ties`
+
+Sources for the full lesson:
+
+- Catherine Schmidt-Jones, [Understanding Basic Music Theory: 1.2 Time (on EarMaster)](https://www.earmaster.com/music-theory-online/ch01/chapter-1-2.html) (Free online, Creative Commons Attribution 2.0)
+
+Further reading:
+
+- [musictheory.net: Note Duration](https://www.musictheory.net/lessons/11) — Shows how each kind of note divides into the next, with animation.
+- [musictheory.net: Rest Duration](https://www.musictheory.net/lessons/13) — The matching rests, side by side with the notes.
+- [musictheory.net: Dots and Ties](https://www.musictheory.net/lessons/14) — Covers ties again and gives a preview of dotted notes in stage 3.
+
+- Rhythm trainer, level 2 — `#/rhythm?level=2&from=guide`
+- Quiz: hear a rhythm, pick its notation — `#/quizzes?mode=rhythm-dictation&level=2&from=guide`
+
+### Tempo words and the road map of a score
+
+Italian words at the top of a piece tell you its speed and mood. Repeat signs, numbered endings and letters such as D.C. tell you what order to play it in. Read both before you play the first note.
+
+- Open the full lesson (about 13 min) — `#/path?from=guide&read=theory%3Astage-2%3Atempo-words-and-the-road-map-of-a-score`
+
+Sources for the full lesson:
+
+- Catherine Schmidt-Jones, [Understanding Basic Music Theory: 1.2 Time (on EarMaster)](https://www.earmaster.com/music-theory-online/ch01/chapter-1-2.html) (Free online, Creative Commons Attribution 2.0)
+- Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood and John Peterson (editors), [Open Music Theory: Other Aspects of Notation](https://viva.pressbooks.pub/openmusictheory/chapter/other-aspects-of-notation/) (Free online, Creative Commons Attribution-ShareAlike 4.0)
+
+Further reading:
+
+- [Wikipedia: Tempo](https://en.wikipedia.org/wiki/Tempo) — A long list of tempo words, including the German and French ones that you will meet in Schumann and Debussy.
+- [musictheory.net: Measures and Time Signature](https://www.musictheory.net/lessons/12) — A refresher on bars and beats, if the barlines still feel uncertain.
+
+- Minuet in G: choose a tempo word for it — `#/songs?song=minuet-in-g&from=guide`
+- Silent Night: try a ritardando at the end — `#/songs?song=silent-night&from=guide`
+
+### Slurs, accents and phrase marks
+
+A slur joins different notes into one smooth gesture, and a long one marks a whole musical sentence. Accents and tenuto lines pick out single notes. Together they show where the music breathes.
+
+- Open the full lesson (about 12 min) — `#/path?from=guide&read=theory%3Astage-2%3Aslurs-accents-and-phrase-marks`
+
+Sources for the full lesson:
+
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 4.3 Dots and Ties](https://musictheory.pugetsound.edu/mt21c/DotsAndTies.html) (Free online, GNU Free Documentation License)
+- Catherine Schmidt-Jones, [Understanding Basic Music Theory: 1.3 Style (on EarMaster)](https://www.earmaster.com/music-theory-online/ch01/chapter-1-3.html) (Free online, Creative Commons Attribution 2.0)
+
+Further reading:
+
+- [Open Music Theory: Other Aspects of Notation](https://viva.pressbooks.pub/openmusictheory/chapter/other-aspects-of-notation/) — Dynamics, articulation, tempo words and repeat signs in one free textbook chapter.
+- [Dolmetsch Music Theory Online: Phrasing and Articulation](https://www.dolmetsch.com/musictheory21.htm) — Useful for looking up an unusual mark that you meet in a score.
+
+- Ode to Joy: shape each four-bar phrase — `#/songs?song=ode-to-joy&from=guide`
+- Jingle Bells: try gentle accents on beat 1 — `#/songs?song=jingle-bells&from=guide`
 
 ### A week at this stage (~30 min/day)
 
@@ -343,6 +460,27 @@ The `#/...` paths are in-app links — open the app and paste one after its URL,
 - Chord library — B diminished — `#/chords?root=B&quality=diminished&from=guide`
 - Chord library — C augmented — `#/chords?root=C&quality=augmented&from=guide`
 
+### Major, minor and perfect intervals
+
+Counting letter names tells you an interval is a 3rd. Counting half steps tells you which kind: four for a major 3rd, three for a minor 3rd. That one half step is the difference between major and minor music.
+
+- Open the full lesson (about 14 min) — `#/path?from=guide&read=theory%3Astage-3%3Amajor-minor-and-perfect-intervals`
+
+Sources for the full lesson:
+
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 5.2 How to Identify Perfect, Major, and Minor Intervals](https://musictheory.pugetsound.edu/mt21c/HowToIdentifyIntervals.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 5.5 Augmented and Diminished Intervals](https://musictheory.pugetsound.edu/mt21c/AugmentedAndDiminishedIntervals.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 5.4 Inversion of Intervals Explained](https://musictheory.pugetsound.edu/mt21c/InversionOfIntervals.html) (Free online, GNU Free Documentation License)
+
+Further reading:
+
+- [musictheory.net: Specific Intervals](https://www.musictheory.net/lessons/31) — The same method with animated examples.
+- [musictheory.net: Interval Inversion](https://www.musictheory.net/lessons/33) — A short visual explanation of turning intervals over.
+- [Hutchinson: Interval practice exercises](https://musictheory.pugetsound.edu/mt21c/IntervalsPracticeExercises.html) — Written exercises if you enjoy working on paper.
+
+- Ear quiz: recognise intervals — `#/quizzes?mode=intervals&level=2&from=guide`
+- Quiz: intervals on the staff — `#/quizzes?mode=interval-staff&level=1&from=guide`
+
 ### Relative minors: two keys, one signature
 
 Every key signature serves two keys: a major and its relative minor, three semitones below (C major / A minor share no sharps or flats). That is also how to find any natural minor scale: play a major scale starting from its 6th note. Start with A minor (all white keys), then C minor — the three notes flattened from C major are all black keys, so they stand out under your fingers. Minor pieces usually raise the 7th note as an accidental in the score — that raised note is why the harmonic minor scale sounds the way it does, and why you practice it.
@@ -360,6 +498,65 @@ Almost every simple piece is built from three chords: the tonic (I), subdominant
 - Quiz: spell the chord — `#/quizzes?mode=chord-spelling&level=1&from=guide`
 - Hear I–IV–V in the 12-bar blues — `#/songs?song=twelve-bar-blues-c&from=guide`
 - Go deeper: the Chord Path course — `#/chord-path?from=guide`
+
+### Dotted notes and syncopation
+
+A dot makes a note half as long again, which pushes the next note off the beat. Syncopation goes further and puts the emphasis where you do not expect it. Both work only if you keep feeling the steady beat underneath.
+
+- Open the full lesson (about 13 min) — `#/path?from=guide&read=theory%3Astage-3%3Adotted-notes-and-syncopation`
+
+Sources for the full lesson:
+
+- Catherine Schmidt-Jones, [Understanding Basic Music Theory: 1.2 Time (on EarMaster)](https://www.earmaster.com/music-theory-online/ch01/chapter-1-2.html) (Free online, Creative Commons Attribution 2.0)
+- Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood and John Peterson (editors), [Open Music Theory: Swing Rhythms](https://viva.pressbooks.pub/openmusictheory/chapter/swing-rhythms/) (Free online, Creative Commons Attribution-ShareAlike 4.0)
+
+Further reading:
+
+- [musictheory.net: Dots and Ties](https://www.musictheory.net/lessons/14) — A brief animated lesson, including double dots.
+- [Hutchinson: Dots and Ties](https://musictheory.pugetsound.edu/mt21c/DotsAndTies.html) — One page that sets the dot and the tie side by side.
+
+- Rhythm trainer, level 3: dotted rhythms and syncopation — `#/rhythm?level=3&from=guide`
+- Ode to Joy: listen for a dotted rhythm at the end of the phrases — `#/songs?song=ode-to-joy&from=guide`
+
+### Musical questions and answers
+
+Melodies come in phrases, like spoken sentences. Very often the first phrase ends in the air, like a question, and the second starts the same way but comes home, like an answer.
+
+- Open the full lesson (about 12 min) — `#/path?from=guide&read=theory%3Astage-3%3Amusical-questions-and-answers`
+
+Sources for the full lesson:
+
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 11.4 Phrase](https://musictheory.pugetsound.edu/mt21c/PhraseSection.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 7.4 Cadences](https://musictheory.pugetsound.edu/mt21c/cadences.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 13.3 The Period](https://musictheory.pugetsound.edu/mt21c/PeriodForm.html) (Free online, GNU Free Documentation License)
+- Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood and John Peterson (editors), [Open Music Theory: The Phrase, Archetypes, and Unique Forms](https://viva.pressbooks.pub/openmusictheory/chapter/phrase-archetypes-unique-forms/) (Free online, Creative Commons Attribution-ShareAlike 4.0)
+
+Further reading:
+
+- [musictheory.net: Phrases and Cadences](https://www.musictheory.net/lessons/55) — Plays each kind of cadence so that you can compare them.
+- [Open Music Theory: Form](https://viva.pressbooks.pub/openmusictheory/part/form/) — A free textbook unit that goes from single phrases up to rondo and sonata form.
+
+- Ode to Joy: find the question and the answer — `#/songs?song=ode-to-joy&from=guide`
+- Ear quiz: how did the phrase end? — `#/quizzes?mode=cadence&level=1&from=guide`
+
+### The sustain pedal
+
+The right pedal lifts the dampers so that notes keep ringing after you let go. The skill is in the change: play the new chord first, then let the pedal up and straight down again, so that harmonies connect without blurring.
+
+- Open the full lesson (about 13 min) — `#/path?from=guide&read=theory%3Astage-3%3Athe-sustain-pedal`
+
+Sources for the full lesson:
+
+- Wikipedia contributors, [Sustain pedal](https://en.wikipedia.org/wiki/Sustain_pedal) (Creative Commons Attribution-ShareAlike 4.0)
+- Hannah Creviston, [Piano Pedaling Teaching Tips (Yamaha Educators, 2021)](https://hub.yamaha.com/music-educators/instruments/piano/piano-pedagogy-pedaling/) (Free to read, all rights reserved)
+
+Further reading:
+
+- [Wikipedia: Piano pedals](https://en.wikipedia.org/wiki/Piano_pedals) — Also covers the middle and left pedals, which this lesson leaves out, and their history.
+- [Yamaha: How to Use Keyboard Pedals](https://hub.yamaha.com/keyboards/k-how-to/how-to-use-keyboard-pedals/) — About pedals on digital instruments, which is useful if you play an electric piano.
+
+- Use the C major cadence for pedal practice — `#/practice?lesson=cadence-C&from=guide`
+- Hear it in action: Satie, Gymnopédie No. 1 — `#/songs?song=gymnopedie-1&from=guide`
 
 ### A week at this stage (~40 min/day)
 
@@ -541,6 +738,82 @@ Drop the 4th and 7th from a major scale and you get the major pentatonic; drop t
 
 - C major pentatonic in the scale library — `#/scales?root=C&type=major%20pentatonic&from=guide`
 - A minor pentatonic in the scale library — `#/scales?root=A&type=minor%20pentatonic&from=guide`
+
+### 6/8 time
+
+A bar of 6/8 has six eighth notes but usually only two beats. Each beat divides into three, which gives the music a rolling, rocking feel. It holds the same number of eighths as 3/4 and sounds quite different.
+
+- Open the full lesson (about 12 min) — `#/path?from=guide&read=theory%3Astage-4%3A6-8-time`
+
+Sources for the full lesson:
+
+- Catherine Schmidt-Jones, [Understanding Basic Music Theory: 1.2 Time (on EarMaster)](https://www.earmaster.com/music-theory-online/ch01/chapter-1-2.html) (Free online, Creative Commons Attribution 2.0)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 4.4 Meter](https://musictheory.pugetsound.edu/mt21c/meter.html) (Free online, GNU Free Documentation License)
+
+Further reading:
+
+- [musictheory.net: Simple and Compound Meter](https://www.musictheory.net/lessons/15) — An animated comparison of all the common time signatures.
+- [musictheory.net: Odd Meter](https://www.musictheory.net/lessons/16) — The next step: 5/8 and 7/8, where beats of two and three are mixed.
+
+- Schumann: The Wild Horseman, in 6/8 — `#/songs?song=schumann-wild-rider&from=guide`
+- Burgmüller: La Pastorale, in 6/8 — `#/songs?song=burgmuller-la-pastorale-opening&from=guide`
+
+### Notes that don't belong to the chord
+
+Melodies constantly use notes that are not in the chord beneath them. Most simply step between chord notes or around them. A few lean on the beat and then resolve, and those are often the most expressive notes in the tune.
+
+- Open the full lesson (about 13 min) — `#/path?from=guide&read=theory%3Astage-4%3Anotes-that-don-t-belong-to-the-chord`
+
+Sources for the full lesson:
+
+- Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood and John Peterson (editors), [Open Music Theory: Embellishing Tones](https://viva.pressbooks.pub/openmusictheory/chapter/embellishing-tones/) (Free online, Creative Commons Attribution-ShareAlike 4.0)
+
+Further reading:
+
+- [musictheory.net: Nonharmonic Tones](https://www.musictheory.net/lessons/53) — An animated tour of the same notes, including the rarer escape tone.
+- [Hutchinson: Suspension](https://musictheory.pugetsound.edu/mt21c/Suspension.html) — A closer look at the held kind of leaning note, with examples.
+
+- Broken chords in C: hear the chord notes alone — `#/practice?lesson=broken-C-major&from=guide`
+- Ode to Joy: find the passing notes — `#/songs?song=ode-to-joy&from=guide`
+
+### Texture: who has the tune?
+
+Texture describes how many lines are sounding and how they relate: one alone, a tune with support, chords moving together, or several tunes at once. Knowing which it is tells you what to bring out.
+
+- Open the full lesson (about 12 min) — `#/path?from=guide&read=theory%3Astage-4%3Atexture-who-has-the-tune`
+
+Sources for the full lesson:
+
+- Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood and John Peterson (editors), [Open Music Theory: Texture](https://viva.pressbooks.pub/openmusictheory/chapter/texture/) (Free online, Creative Commons Attribution-ShareAlike 4.0)
+
+Further reading:
+
+- [Wikipedia: Texture (music)](https://en.wikipedia.org/wiki/Texture_(music)) — More kinds of texture, with short score examples.
+- [IMSLP: free scores](https://imslp.org/) — Look up Schumann's Album for the Young and name the texture of each piece.
+
+- Frère Jacques: one line alone — `#/songs?song=frere-jacques&from=guide`
+- Practise an Alberti bass accompaniment — `#/practice?lesson=accomp-alberti-C&from=guide`
+- Bach: Invention No. 1, two equal voices — `#/songs?song=j-s-bach-invention-no-1-in-c-major-bwv-772&from=guide`
+
+### Two-part and three-part form
+
+Most short pieces are built in two parts (AB) or three (ABA). Labelling the sections shows you what repeats, and what repeats does not need to be learned twice.
+
+- Open the full lesson (about 12 min) — `#/path?from=guide&read=theory%3Astage-4%3Atwo-part-and-three-part-form`
+
+Sources for the full lesson:
+
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 24.6 Binary Principle](https://musictheory.pugetsound.edu/mt21c/BinaryPrinciple.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 24.7 Ternary Form](https://musictheory.pugetsound.edu/mt21c/TernaryForm.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 24.4 Rounded Binary](https://musictheory.pugetsound.edu/mt21c/RoundedBinary.html) (Free online, GNU Free Documentation License)
+
+Further reading:
+
+- [Hutchinson: Distinguishing between Rounded Binary and Ternary](https://musictheory.pugetsound.edu/mt21c/DistinguishingBetweenRoundedBinaryAndTernary.html) — A worked example using a short Beethoven piece.
+- [Open Music Theory: Form](https://viva.pressbooks.pub/openmusictheory/part/form/) — A free textbook unit that goes from single phrases up to rondo and sonata form.
+
+- Twinkle, Twinkle: a clear ABA — `#/songs?song=twinkle-twinkle&from=guide`
+- Minuet in G: look for the sections — `#/songs?song=minuet-in-g&from=guide`
 
 ### A week at this stage (~45 min/day)
 
@@ -741,6 +1014,87 @@ Play the white keys from D to D and you get Dorian — a minor scale with a brig
 - B Locrian — all white keys from B — `#/scales?root=B&type=locrian&from=guide`
 - Quiz: name the scale type by ear — all eleven — `#/quizzes?mode=scale-type&level=6&from=guide`
 
+### Swing and the backbeat
+
+In swing, pairs of eighth notes are written evenly and played long-short. Add a gentle accent on beats 2 and 4, the backbeat, and a plain tune starts to sound like jazz.
+
+- Open the full lesson (about 12 min) — `#/path?from=guide&read=theory%3Astage-5%3Aswing-and-the-backbeat`
+
+Sources for the full lesson:
+
+- Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood and John Peterson (editors), [Open Music Theory: Swing Rhythms](https://viva.pressbooks.pub/openmusictheory/chapter/swing-rhythms/) (Free online, Creative Commons Attribution-ShareAlike 4.0)
+
+Further reading:
+
+- [Wikipedia: Swing (jazz performance style)](https://en.wikipedia.org/wiki/Swing_(jazz_performance_style)) — Covers the history of the feel and the research into how uneven swing really is.
+- [Open Music Theory: Blues Harmony](https://viva.pressbooks.pub/openmusictheory/chapter/blues-harmony/) — What to play underneath once your right hand is swinging.
+
+- Practise the C blues scale with a swing feel — `#/practice?lesson=jazz-blues-scale-C&from=guide`
+- 12-bar blues in C — `#/songs?song=twelve-bar-blues-c&from=guide`
+- When the Saints, in stride style — `#/songs?song=when-the-saints-stride&from=guide`
+
+### Suspended chords
+
+Replace the 3rd of a chord with the note above or below it and you get a sus4 or a sus2. The chord is neither major nor minor. It hangs in the air until the 3rd comes back.
+
+- Open the full lesson (about 11 min) — `#/path?from=guide&read=theory%3Astage-5%3Asuspended-chords`
+
+Sources for the full lesson:
+
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 6.5 Simple "Sus" Chords](https://musictheory.pugetsound.edu/mt21c/SimpleSusChords.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 10.9 Suspension](https://musictheory.pugetsound.edu/mt21c/Suspension.html) (Free online, GNU Free Documentation License)
+
+Further reading:
+
+- [musictheory.net: Nonharmonic Tones](https://www.musictheory.net/lessons/53) — Puts suspensions alongside passing notes and other notes that do not belong to the chord.
+- [Hutchinson: The IV over 5 sus chord](https://musictheory.pugetsound.edu/mt21c/IVover5SusChord.html) — A richer gospel and pop version of the same idea.
+
+- C major in the chord library: find the 3rd — `#/chords?root=C&quality=major&from=guide`
+- Try adding sus chords to the pop progression — `#/practice?lesson=prog-pop-C&from=guide`
+
+### Secondary dominants
+
+Any major or minor chord in a key can be approached by its own V7, as if it were home for a moment. In C major, D7 leads to G and E7 leads to A minor. It explains many of the sharps and flats that seem to come from nowhere.
+
+- Open the full lesson (about 13 min) — `#/path?from=guide&read=theory%3Astage-5%3Asecondary-dominants`
+
+Sources for the full lesson:
+
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 17.2 Tonicization](https://musictheory.pugetsound.edu/mt21c/Tonicization.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 17.3 Secondary Dominants in Major and Minor](https://musictheory.pugetsound.edu/mt21c/SecondaryDominantsInMajorAndMinor.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 17.5 Writing Secondary Dominants](https://musictheory.pugetsound.edu/mt21c/WritingSecondaryDominants.html) (Free online, GNU Free Documentation License)
+
+Further reading:
+
+- [Hutchinson: Examples with Secondary Dominants](https://musictheory.pugetsound.edu/mt21c/ExamplesWithSecondaryDominants.html) — Excerpts from real pieces, so you can see them in use.
+- [musictheory.net: Circle Progressions](https://www.musictheory.net/lessons/56) — Explains why roots that fall by 5ths sound so natural.
+- [Open Music Theory (Gotham and others)](https://viva.pressbooks.pub/openmusictheory/) — A complete free university textbook with exercises, for when you want to go deeper.
+
+- Review: how V7 resolves to I — `#/practice?lesson=v7-resolve-C&from=guide`
+- See the chain of 5ths on the circle — `#/circle?from=guide`
+
+### Finding your way around a longer piece
+
+Songs follow AABA or verse and chorus, rondos keep returning to one tune, and sonatas set out two keys and then reconcile them. Knowing the plan turns six pages of notes into a handful of sections.
+
+- Open the full lesson (about 13 min) — `#/path?from=guide&read=theory%3Astage-5%3Afinding-your-way-around-a-longer-piece`
+
+Sources for the full lesson:
+
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 12.2 AABA Form](https://musictheory.pugetsound.edu/mt21c/AABAForm.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 25.3 Rondo Form](https://musictheory.pugetsound.edu/mt21c/RondoForm.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 25.1 Sonata Form](https://musictheory.pugetsound.edu/mt21c/SonataIntroduction.html) (Free online, GNU Free Documentation License)
+- Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood and John Peterson (editors), [Open Music Theory: Verse-Chorus Form](https://viva.pressbooks.pub/openmusictheory/chapter/verse-chorus-form/) (Free online, Creative Commons Attribution-ShareAlike 4.0)
+
+Further reading:
+
+- [Open Music Theory: Form](https://viva.pressbooks.pub/openmusictheory/part/form/) — A free textbook unit that goes from single phrases up to rondo and sonata form.
+- [IMSLP: free scores](https://imslp.org/) — Download a Clementi or Kuhlau sonatina and label its sections with a pencil.
+
+- Für Elise: the refrain of a rondo — `#/songs?song=fur-elise&from=guide`
+- Clementi: Sonatina Op. 36 No. 1 — `#/songs?song=clementi-sonatina-1&from=guide`
+- Mozart: Sonata K. 545 — `#/songs?song=mozart-k545&from=guide`
+
 ### A week at this stage (~60 min/day)
 
 - 15 min — scales & arpeggios: all keys on rotation, two octaves hands together
@@ -869,6 +1223,71 @@ By now you know the parts: signatures, scales, chords and how they function. Wha
 - Quiz: stacked intervals on the staff — `#/quizzes?mode=interval-staff&level=6&from=guide`
 - Quiz: spell chords on all twelve roots — `#/quizzes?mode=chord-spelling&level=5&from=guide`
 - Quiz: chord functions in both modes — `#/quizzes?mode=chord-function&level=6&from=guide`
+
+### Changing key
+
+When a piece moves its home to a new note and confirms it with a cadence, it has modulated. The smoothest route is a chord that belongs to both keys. The most dramatic is simply to jump.
+
+- Open the full lesson (about 13 min) — `#/path?from=guide&read=theory%3Astage-6%3Achanging-key`
+
+Sources for the full lesson:
+
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 22.1 Modulation](https://musictheory.pugetsound.edu/mt21c/ModulationIntroduction.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 22.3 Key Relationships](https://musictheory.pugetsound.edu/mt21c/KeyRelationships.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 22.4 Modulations with Diatonic Pivot Chords](https://musictheory.pugetsound.edu/mt21c/ModulationsWithDiatonicPivotChords.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 22.2 Tonicization versus Modulation](https://musictheory.pugetsound.edu/mt21c/TonicizationVersusModulation.html) (Free online, GNU Free Documentation License)
+- Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood and John Peterson (editors), [Open Music Theory: Extended Tonicization and Modulation to Closely Related Keys](https://viva.pressbooks.pub/openmusictheory/chapter/extended-tonicization-and-modulation-to-closely-related-keys/) (Free online, Creative Commons Attribution-ShareAlike 4.0)
+
+Further reading:
+
+- [Hutchinson: Modulations without Pivot Chords](https://musictheory.pugetsound.edu/mt21c/ModulationsWithoutPivotChords.html) — More on direct modulation and other bold moves.
+- [Hutchinson: How to Recognize a Key after a Modulation](https://musictheory.pugetsound.edu/mt21c/HowToRecognizeAKeyAfterAModulation.html) — A practical method for working out where a piece has gone.
+- [Open Music Theory (Gotham and others)](https://viva.pressbooks.pub/openmusictheory/) — A complete free university textbook with exercises, for when you want to go deeper.
+
+- Circle of fifths: find the neighbours of any key — `#/circle?from=guide`
+- Quiz: circle of fifths — `#/quizzes?mode=circle-of-fifths&level=3&from=guide`
+
+### Chords borrowed from the minor
+
+A piece in a major key can borrow chords from the minor key with the same home note. In C major that gives you F minor, A flat and B flat: a shadow, a surprise and a heroic lift, with no change of key.
+
+- Open the full lesson (about 12 min) — `#/path?from=guide&read=theory%3Astage-6%3Achords-borrowed-from-the-minor`
+
+Sources for the full lesson:
+
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 19.1 Mode Mixture](https://musictheory.pugetsound.edu/mt21c/ModeMixtureSection.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 9.6 The Subtonic VII Chord in Popular Music](https://musictheory.pugetsound.edu/mt21c/SubtonicVIIinPopMusic.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 19.4 The Deceptive Cadence with ♭VI](https://musictheory.pugetsound.edu/mt21c/TheDeceptiveCadenceWithFlatSix.html) (Free online, GNU Free Documentation License)
+- Robert Hutchinson, [Music Theory for the 21st-Century Classroom: 19.3 Analyzing and Writing Borrowed Chords](https://musictheory.pugetsound.edu/mt21c/AnalyzingAndWritingBorrowedChords.html) (Free online, GNU Free Documentation License)
+- Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood and John Peterson (editors), [Open Music Theory: Modal Mixture](https://viva.pressbooks.pub/openmusictheory/chapter/modal-mixture/) (Free online, Creative Commons Attribution-ShareAlike 4.0)
+
+Further reading:
+
+- [musictheory.net: Building Neapolitan Chords](https://www.musictheory.net/lessons/120) — Another darkly coloured chord, the next one to learn after these.
+- [musictheory.net: Analysis: Moonlight Sonata](https://www.musictheory.net/lessons/122) — Watch colourful chords at work in a piece you know.
+- [Open Music Theory (Gotham and others)](https://viva.pressbooks.pub/openmusictheory/) — A complete free university textbook with exercises, for when you want to go deeper.
+
+- F minor in the chord library — `#/chords?root=F&quality=minor&from=guide`
+- Review the four cadences in C — `#/practice?lesson=cadence-types-C&from=guide`
+
+### Jazz chord substitutions
+
+Jazz players rarely leave a progression as they found it. They turn plain chords into dominants, borrow darker versions from the minor, and swap a V7 for the one a tritone away, so that the bass slides home by half steps.
+
+- Open the full lesson (about 14 min) — `#/path?from=guide&read=theory%3Astage-6%3Ajazz-chord-substitutions`
+
+Sources for the full lesson:
+
+- Mark Gotham, Kyle Gullings, Chelsey Hamm, Bryn Hughes, Brian Jarvis, Megan Lavengood and John Peterson (editors), [Open Music Theory: Substitutions](https://viva.pressbooks.pub/openmusictheory/chapter/substitutions/) (Free online, Creative Commons Attribution-ShareAlike 4.0)
+
+Further reading:
+
+- [Wikipedia: Tritone substitution](https://en.wikipedia.org/wiki/Tritone_substitution) — More examples, and a longer explanation of why it works.
+- [Open Music Theory: Jazz Voicings](https://viva.pressbooks.pub/openmusictheory/chapter/jazz-voicings/) — How to spread these chords between two hands so that they sound like jazz.
+
+- Review the ii–V–I in C — `#/practice?lesson=jazz-251-C&from=guide`
+- ii–V–I étude — `#/songs?song=ii-v-i-etude&from=guide`
+- Jazz blues with a walking bass — `#/songs?song=jazz-blues-walking-g&from=guide`
 
 ### Where to go from here
 

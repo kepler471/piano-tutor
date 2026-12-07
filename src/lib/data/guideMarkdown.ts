@@ -1,4 +1,4 @@
-import { GUIDE_STAGES, guideHref, type GuideLink, type GuideStage } from './guide'
+import { GUIDE_STAGES, guideHref, theoryLessonLink, type GuideLink, type GuideStage } from './guide'
 
 /**
  * Renders the learning guide as markdown for docs/GUIDE.md — the readable/
@@ -47,6 +47,13 @@ function stageMarkdown(stage: GuideStage): string {
   for (const section of stage.theory) {
     parts.push(`### ${section.title}`)
     parts.push(section.body)
+    if (section.lesson) {
+      parts.push(linkLine(theoryLessonLink(stage.id, section)))
+      parts.push('Sources for the full lesson:')
+      parts.push(section.lesson.sources.map((s) => `- ${s.author}, [${s.title}](${s.url}) (${s.licence})`).join('\n'))
+      parts.push('Further reading:')
+      parts.push(section.lesson.furtherReading.map((r) => `- [${r.title}](${r.url}) — ${r.note}`).join('\n'))
+    }
     if (section.links.length) parts.push(section.links.map(linkLine).join('\n'))
   }
 

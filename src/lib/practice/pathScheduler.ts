@@ -246,7 +246,8 @@ export function creditHistory(
 export function inferStage(items: readonly PathItem[], state: PathState): number {
   let stage = 1
   for (const s of new Set(items.map((i) => i.stage))) {
-    const core = items.filter((i) => i.core && i.stage === s && i.reviewable)
+    // Only linked activities leave a practice history to judge by.
+    const core = items.filter((i) => i.core && i.stage === s && i.reviewable && i.link)
     const touched = core.filter((i) => isTouched(state.entries[i.id])).length
     if (core.length > 0 && touched / core.length >= INFER_SHARE) stage = Math.max(stage, s)
   }

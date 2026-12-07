@@ -1,7 +1,9 @@
 <script lang="ts">
+  import BackToGuide from '../components/BackToGuide.svelte'
   import GlossText from '../components/GlossText.svelte'
   import LinkChips from '../components/LinkChips.svelte'
   import NextUpCard from '../components/NextUpCard.svelte'
+  import TheoryLessonView from '../components/TheoryLessonView.svelte'
   import { GUIDE_STAGES, guideHref, type GuideLink } from '../lib/data/guide'
   import { LEARNING_PATH, pathItemHref, STRAND_LABELS, type PathItem } from '../lib/data/learningPath'
   import { learningPath } from '../lib/practice/learningPath.svelte'
@@ -34,10 +36,25 @@
 
 <section>
   {#if reading?.theory}
-    <p class="back"><a href="#/path">← Back to your learning path</a></p>
+    {#if currentParams().from}
+      <BackToGuide />
+    {:else}
+      <p class="back"><a href="#/path">← Back to your learning path</a></p>
+    {/if}
     <h1>{reading.title}</h1>
+    {#if reading.theory.lesson}
+      {#key reading.id}
+        <TheoryLessonView
+          summary={reading.theory.body}
+          lesson={reading.theory.lesson}
+          review={path.entries[reading.id]?.last !== undefined}
+        />
+      {/key}
+    {/if}
     <div class="card">
-      <p class="body"><GlossText text={reading.theory.body} /></p>
+      {#if !reading.theory.lesson}
+        <p class="body"><GlossText text={reading.theory.body} /></p>
+      {/if}
       {#if reading.theory.links.length}
         <p class="hint">Try it out:</p>
         <LinkChips links={reading.theory.links} href={(l: GuideLink) => guideHref(l, 'path')} />

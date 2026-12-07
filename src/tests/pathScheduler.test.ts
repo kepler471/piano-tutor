@@ -288,3 +288,13 @@ describe('long-run simulation', () => {
     expect(stageProgress(LEARNING_PATH, s, 1).done).toBe(stageProgress(LEARNING_PATH, s, 1).total)
   })
 })
+
+describe('theory lessons and the starting stage', () => {
+  it('lessons leave no practice history, so they never hold the starting stage back', () => {
+    const practiced: PathItem = { ...FIVE_C, stage: 2 }
+    const lesson = LEARNING_PATH.find((i) => i.theory?.lesson)!
+    const lessons = Array.from({ length: 9 }, (_, n): PathItem => ({ ...lesson, id: `${lesson.id}-${n}`, stage: 2 }))
+    const records = [{ lessonId: 'five-finger-C', at: NOW.toISOString() }] as Parameters<typeof initialState>[1]
+    expect(initialState([...lessons, practiced], records).stage).toBe(2)
+  })
+})

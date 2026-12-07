@@ -13,6 +13,8 @@ export interface PlayableNote {
   durationBeats: number
   /** Enables hand-based velocity shaping; uniform velocity when absent */
   hand?: Hand
+  /** 0..1; overrides the hand-based loudness */
+  velocity?: number
 }
 
 export interface ScheduledNote {
@@ -56,7 +58,7 @@ export function schedulePlan(notes: PlayableNote[], bpm: number, swing = false):
         midi: n.midi,
         timeSec,
         durSec: Math.max(MIN_DUR_SEC, (endSec - timeSec) * ARTICULATION),
-        velocity: n.hand === 'L' ? VEL_LEFT : n.hand === 'R' ? VEL_RIGHT : VEL_DEFAULT,
+        velocity: n.velocity ?? (n.hand === 'L' ? VEL_LEFT : n.hand === 'R' ? VEL_RIGHT : VEL_DEFAULT),
       }
     })
     .sort((a, b) => a.timeSec - b.timeSec)

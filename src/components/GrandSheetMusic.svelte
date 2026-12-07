@@ -4,6 +4,7 @@
     renderGrandScore,
     type HighlightState,
   } from '../lib/notation/vexScore'
+  import { musicFont } from '../lib/notation/musicFont.svelte'
   import { songSystems } from '../lib/notation/songScore'
   import type { Song } from '../lib/data/songs/types'
   import type { SongStepOptions } from '../lib/practice/songSteps'
@@ -54,6 +55,7 @@
   })
 
   $effect(() => {
+    void musicFont.ready
     if (!container) return
     container.innerHTML = ''
     systems.forEach((system, sysIndex) => {

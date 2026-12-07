@@ -1,6 +1,6 @@
 import type { QuizModeId } from '../quiz/modes'
 import { CHORD_UNITS, METHOD_CHORD_UNIT } from './chordPath'
-import { GUIDE_STAGES, guideHref, type GuideLink, type TheorySection } from './guide'
+import { GUIDE_STAGES, guideHref, theoryItemId, type GuideLink, type TheorySection } from './guide'
 import { allLessons } from './lessons'
 
 /**
@@ -33,7 +33,7 @@ export interface PathItem {
   strand: PathStrand
   /** Core items decide when a stage is finished; the rest is wider practice. */
   core: boolean
-  /** Comes back for review. Theory and browse items are shown once. */
+  /** Comes back for review. Short theory texts and browse items are shown once. */
   reviewable: boolean
   /** Graded series (a quiz mode, rhythm, sight-reading) and the level in it. */
   ladder?: { id: string; level: number }
@@ -92,12 +92,6 @@ function itemFromLink(link: GuideLink): UnplacedItem {
   }
 }
 
-const slug = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-
 export function buildLearningPath(): PathItem[] {
   const items = new Map<string, PathItem>()
   const methodOf = new Map(allLessons().map((l) => [l.id, l.method]))
@@ -113,7 +107,16 @@ export function buildLearningPath(): PathItem[] {
       add(item, core && item.strand !== 'explore')
     }
     const addTheory = (owner: string, theory: TheorySection, strand: PathStrand) =>
-      add({ id: `theory:${owner}:${slug(theory.title)}`, title: theory.title, strand, reviewable: false, theory }, true)
+      add(
+        {
+          id: theoryItemId(owner, theory.title),
+          title: theory.title,
+          strand,
+          reviewable: theory.lesson !== undefined,
+          theory,
+        },
+        true,
+      )
 
     for (const link of [...stage.technique, ...stage.repertoire]) addLink(link, true)
 
@@ -131,6 +134,8 @@ export function buildLearningPath(): PathItem[] {
     for (const link of [...stage.ear, ...stage.rhythm]) addLink(link, true)
     for (const section of stage.theory) {
       addTheory(stage.id, section, 'theory')
+      // A full lesson has its own exercises; its links only suggest what to try.
+      if (section.lesson) continue
       for (const link of section.links) {
         // Deep links into a screen illustrate the text; they aren't activities.
         if (link.kind === 'route' && link.route.includes('?')) continue

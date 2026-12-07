@@ -129,6 +129,15 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        // Workbox refuses to precache files over 2 MiB (and fails the build).
+        // VexFlow with its fonts is the biggest part of the app shell.
+        codeSplitting: { groups: [{ name: 'vexflow', test: /node_modules[\\/]vexflow/ }] },
+      },
+    },
+  },
   worker: {
     format: 'es',
   },
