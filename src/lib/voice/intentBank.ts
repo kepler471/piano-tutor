@@ -38,10 +38,15 @@ export const INTENT_BANK: readonly IntentTemplate[] = [
     'lets go back to the main menu',
     'back to the start screen please',
   ], { kind: 'navigate', route: '/' }),
+  fixed('nav-path', [
+    'what should i practice next',
+    'what should i practice today',
+    'tell me what to learn next',
+  ], { kind: 'navigate', route: '/path' }),
   fixed('nav-guide', [
     'where do i start',
     'where should i begin',
-    'show me the learning path',
+    'i do not know where to start',
   ], { kind: 'navigate', route: '/guide' }),
   fixed('nav-scales', [
     'can you open up the scales for me',
@@ -60,7 +65,7 @@ export const INTENT_BANK: readonly IntentTemplate[] = [
   ], { kind: 'navigate', route: '/circle' }),
   fixed('nav-practice', [
     'i want to practice something now',
-    'what should i practice today',
+    'i need something to practice',
     'lets do some practicing',
   ], { kind: 'navigate', route: '/practice' }),
   fixed('nav-play', [

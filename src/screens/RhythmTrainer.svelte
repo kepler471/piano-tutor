@@ -4,10 +4,10 @@
   import InputPicker from '../components/InputPicker.svelte'
   import SheetMusic from '../components/SheetMusic.svelte'
   import { getAnchorMs, onBeat, startMetronome, stopMetronome } from '../lib/audio/metronome'
-  import { patternToNotation, RHYTHM_PATTERNS, type RhythmPattern } from '../lib/data/rhythms'
+  import { leastPracticedPattern, patternToNotation, RHYTHM_PATTERNS, type RhythmPattern } from '../lib/data/rhythms'
   import { onInput } from '../lib/input/noteInput.svelte'
   import { durationFromBeats, type HighlightState, type ScoreModel } from '../lib/notation/vexScore'
-  import { addRecord } from '../lib/practice/history.svelte'
+  import { addRecord, practiceHistory } from '../lib/practice/history.svelte'
   import { getProgress, recordRun, setLevel as setStoredLevel, STREAK_TO_LEVEL_UP } from '../lib/practice/progress.svelte'
   import { gradeTiming, type TimingResult } from '../lib/practice/timingGrader'
   import { currentParams } from '../router.svelte'
@@ -29,7 +29,12 @@
     const linked = Number(currentParams().level)
     const stored = Math.min(getProgress(ACTIVITY).level, MAX_LEVEL) as Level
     level = Number.isInteger(linked) && linked >= 1 && linked <= MAX_LEVEL ? (linked as Level) : stored
-    patternId = RHYTHM_PATTERNS.find((p) => p.level === level)!.id
+    // The learning path opens a level again and again, so rotate its patterns.
+    // svelte-ignore state_referenced_locally
+    patternId =
+      currentParams().from === 'path'
+        ? leastPracticedPattern(level, practiceHistory.records).id
+        : RHYTHM_PATTERNS.find((p) => p.level === level)!.id
   }
 
   const levelPatterns = $derived(RHYTHM_PATTERNS.filter((p) => p.level === level))

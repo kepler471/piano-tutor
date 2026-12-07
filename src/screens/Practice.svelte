@@ -115,6 +115,8 @@
   // of the same method (sight-reading regenerates instead).
   const nextLesson = $derived.by(() => {
     if (!selected || selected.method === 'Sight-reading') return undefined
+    // The learning path decides what comes next when it opened the lesson.
+    if (params.from === 'path') return undefined
     const sameMethod = lessons.filter((l) => l.method === selected.method)
     const next = sameMethod[sameMethod.findIndex((l) => l.id === selected.id) + 1]
     return next ? { title: next.title, onopen: () => openLesson(next) } : undefined

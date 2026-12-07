@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { GUIDE_STAGES, type GuideLink } from '../lib/data/guide'
-import { RHYTHM_PATTERNS } from '../lib/data/rhythms'
+import { leastPracticedPattern, RHYTHM_PATTERNS } from '../lib/data/rhythms'
 import { guideItemStats, guideLinkMatcher } from '../lib/practice/guideProgress'
 import { makeSightReading } from '../lib/sightread/generator'
 
@@ -23,9 +23,12 @@ describe('guideLinkMatcher', () => {
     expect(guideLinkMatcher(link)).toEqual({ ids: ['song-ode-to-joy'] })
   })
 
-  it('matches quizzes by mode only (level lives in segment prose)', () => {
+  it('matches quizzes by mode and level', () => {
     const link: GuideLink = { kind: 'quiz', mode: 'intervals', level: 2, label: 'Intervals' }
-    expect(guideLinkMatcher(link)).toEqual({ ids: ['quiz-intervals'] })
+    expect(guideLinkMatcher(link)).toEqual({ ids: ['quiz-intervals'], segment: 'Level 2' })
+    const at = NOW.toISOString()
+    expect(guideItemStats(link, [{ lessonId: 'quiz-intervals', segment: 'Level 2', at }], NOW)?.count).toBe(1)
+    expect(guideItemStats(link, [{ lessonId: 'quiz-intervals', segment: 'Level 1', at }], NOW)?.count).toBe(0)
   })
 
   it('returns null for reference-only links', () => {
@@ -48,6 +51,17 @@ describe('record id formats pinned against the writers', () => {
       NOW,
     )
     expect(stats?.count).toBe(1)
+  })
+
+  it('rotates through every rhythm pattern of a level', () => {
+    const level2 = RHYTHM_PATTERNS.filter((p) => p.level === 2)
+    const records: { lessonId: string }[] = []
+    for (const expected of level2) {
+      const pattern = leastPracticedPattern(2, records)
+      expect(pattern.id).toBe(expected.id)
+      records.push({ lessonId: `rhythm-${pattern.id}` })
+    }
+    expect(leastPracticedPattern(2, records).id).toBe(level2[0].id)
   })
 
   it('sight-reading lesson ids match the sight matcher prefix', () => {
@@ -89,10 +103,12 @@ describe('guide integrity', () => {
       const links: GuideLink[] = [
         ...stage.technique,
         ...stage.repertoire,
+        ...stage.chords,
         ...stage.ear,
         ...stage.rhythm,
         ...stage.sight,
         ...stage.theory.flatMap((t) => t.links),
+        ...stage.more.flatMap((g) => g.links),
       ]
       for (const link of links) {
         const matcher = guideLinkMatcher(link)

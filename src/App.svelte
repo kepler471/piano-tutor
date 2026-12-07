@@ -1,8 +1,10 @@
 <script lang="ts">
   import { currentRoute, navigate } from './router.svelte'
+  import PathBar from './components/PathBar.svelte'
   import VoiceButton from './components/VoiceButton.svelte'
   import VoiceHud from './components/VoiceHud.svelte'
   import Home from './screens/Home.svelte'
+  import LearningPathScreen from './screens/LearningPathScreen.svelte'
   import GuideScreen from './screens/GuideScreen.svelte'
   import ChordPathScreen from './screens/ChordPathScreen.svelte'
   import ScalesLibrary from './screens/ScalesLibrary.svelte'
@@ -18,6 +20,7 @@
 
   const links = [
     { route: '/', label: 'Home' },
+    { route: '/path', label: 'Learning Path' },
     { route: '/guide', label: 'Guide' },
     { route: '/chord-path', label: 'Chord Path' },
     { route: '/scales', label: 'Scales' },
@@ -46,7 +49,9 @@
 </nav>
 
 <main>
-  {#if route === '/guide'}
+  {#if route === '/path'}
+    <LearningPathScreen />
+  {:else if route === '/guide'}
     <GuideScreen />
   {:else if route === '/chord-path'}
     <ChordPathScreen />
@@ -75,6 +80,7 @@
   {/if}
 </main>
 
+<PathBar />
 <VoiceHud />
 
 <style>
@@ -114,6 +120,6 @@
   main {
     max-width: 1000px;
     margin: 0 auto;
-    padding: 24px 20px 80px;
+    padding: 24px 20px calc(80px + var(--path-bar-height, 0px));
   }
 </style>

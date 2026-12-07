@@ -33,9 +33,10 @@
     if (linked !== -1) setTimeout(() => showStage(linked + 1), 0)
   }
 
-  const LINK_GROUPS: { key: 'technique' | 'repertoire' | 'ear' | 'rhythm' | 'sight'; label: string }[] = [
+  const LINK_GROUPS: { key: 'technique' | 'repertoire' | 'chords' | 'ear' | 'rhythm' | 'sight'; label: string }[] = [
     { key: 'technique', label: 'Technique' },
     { key: 'repertoire', label: 'Pieces' },
+    { key: 'chords', label: 'Chords' },
     { key: 'ear', label: 'Ear' },
     { key: 'rhythm', label: 'Rhythm' },
     { key: 'sight', label: 'Sight-reading' },
@@ -51,7 +52,7 @@
       phrases: SCOPE_PHRASES['Guide'],
       handle(intent) {
         if (intent.kind === 'show-stage') {
-          return showStage(intent.stage) ? { say: `Stage ${intent.stage}.` } : { say: 'Stages go from one to five.' }
+          return showStage(intent.stage) ? { say: `Stage ${intent.stage}.` } : { say: 'Stages go from one to six.' }
         }
         return null
       },
@@ -62,10 +63,11 @@
 <section>
   <h1>Learning Guide</h1>
   <p class="hint">
-    A path from your first notes to early intermediate playing, using everything in this app —
+    A path from your first notes to intermediate playing, using everything in this app —
     and pointing to the outside learning worth adding along the way. There is nothing to unlock:
     read a stage, practice from it, and move on when it feels secure. A green ✓ marks material
-    you've already practiced.
+    you've already practiced. Would you rather be told what to do next?
+    <a href="#/path">Open the learning path →</a>
   </p>
   <p class="hint">
     Work a stage for a few weeks. Little and often beats long and rare — twenty focused minutes a
@@ -100,6 +102,18 @@
               <LinkChips links={group.links} href={(l: GuideLink) => guideHref(l)} />
             </div>
           {/each}
+
+          {#if stage.more.length}
+            <details class="more">
+              <summary>More at this stage ({stage.more.reduce((n, g) => n + g.links.length, 0)})</summary>
+              {#each stage.more as group (group.label)}
+                <div class="link-group">
+                  <span class="group-label">{group.label}</span>
+                  <LinkChips links={group.links} href={(l: GuideLink) => guideHref(l)} />
+                </div>
+              {/each}
+            </details>
+          {/if}
 
           {#each stage.theory as section (section.title)}
             <div class="theory">
@@ -192,6 +206,16 @@
     color: #334155;
     font-size: 14px;
     line-height: 1.6;
+  }
+  .more {
+    margin-top: 12px;
+  }
+  .more summary {
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d4ed8;
+    margin-bottom: 10px;
   }
   .link-group {
     display: flex;

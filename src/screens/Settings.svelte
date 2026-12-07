@@ -1,4 +1,5 @@
 <script lang="ts">
+  import BackToGuide from '../components/BackToGuide.svelte'
   import { A4_DEFAULT, A4_MAX, A4_MIN, settings } from '../lib/settings.svelte'
   import { clearMisses, readMisses, type VoiceMiss } from '../lib/voice/missLog'
   import { navigate } from '../router.svelte'
@@ -30,6 +31,7 @@
 </script>
 
 <section>
+  <BackToGuide />
   <h1>Settings</h1>
 
   <div class="card">
@@ -93,6 +95,10 @@
 
   <div class="card">
     <h2>Voice control</h2>
+    <p class="hint">
+      Practice hands-free: press the voice button in the top bar, then say “piano, help” to hear what you
+      can ask for. Everything is recognized on your device.
+    </p>
     {#if misses.length}
       <p class="hint">
         Phrases the voice control heard but couldn't act on — useful for spotting wordings it should

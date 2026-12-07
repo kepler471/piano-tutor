@@ -1,13 +1,15 @@
 import { describe, expect, it } from 'vitest'
-import { METHOD_CHORD_UNIT } from '../lib/data/chordPath'
+import { CHORD_UNITS, METHOD_CHORD_UNIT } from '../lib/data/chordPath'
 import { GUIDE_STAGES, METHOD_GUIDE_STAGE, guideHref, type GuideLink } from '../lib/data/guide'
+import { LEARNING_PATH, pathItemHref } from '../lib/data/learningPath'
 import { allLessons } from '../lib/data/lessons'
 import { RHYTHM_PATTERNS } from '../lib/data/rhythms'
 import { SONG_CATALOG } from '../lib/data/songs/catalog'
 import { QUIZ_LEVEL_COUNTS } from '../lib/quiz/modes'
 import { parseRoute } from '../lib/routing'
-import { getChord } from '../lib/theory/chords'
-import { getScale } from '../lib/theory/scales'
+import { SIGHT_LEVELS } from '../lib/sightread/generator'
+import { CHORD_QUALITIES, getChord } from '../lib/theory/chords'
+import { getScale, SCALE_TYPES } from '../lib/theory/scales'
 
 /**
  * Integrity tests for the learning guide: every deep link must resolve to
@@ -29,16 +31,19 @@ const KNOWN_ROUTES = new Set([
   '/songs',
   '/play',
   '/tuner',
+  '/settings',
 ])
 
 const allLinks: { stageId: string; link: GuideLink }[] = GUIDE_STAGES.flatMap((stage) => {
   const links = [
     ...stage.technique,
     ...stage.repertoire,
+    ...stage.chords,
     ...stage.ear,
     ...stage.rhythm,
     ...stage.sight,
     ...stage.theory.flatMap((t) => t.links),
+    ...stage.more.flatMap((g) => g.links),
   ]
   return links.map((link) => ({ stageId: stage.id, link }))
 })
@@ -122,6 +127,57 @@ describe('guide link integrity', () => {
     for (const { stageId, link } of allLinks) {
       const { params } = parseRoute(guideHref(link))
       expect(params.from, `${stageId}: ${guideHref(link)}`).toBe('guide')
+    }
+  })
+})
+
+/**
+ * The reverse check: everything in the app has a place in the guide, and so on
+ * the learning path. If this fails after adding content, put a link to it in
+ * guide.ts (core) or guideMore.ts, at the stage where it becomes playable.
+ */
+describe('the guide and learning path cover the whole app', () => {
+  const required: Record<string, string[]> = {
+    lessons: allLessons().map((l) => `lesson:${l.id}`),
+    songs: SONG_CATALOG.map((s) => `song:${s.id}`),
+    'quiz levels': Object.entries(QUIZ_LEVEL_COUNTS).flatMap(([mode, n]) =>
+      Array.from({ length: n }, (_, i) => `quiz:${mode}:${i + 1}`),
+    ),
+    'rhythm levels': [...new Set(RHYTHM_PATTERNS.map((p) => `rhythm:${p.level}`))],
+    'sight-reading levels': Object.keys(SIGHT_LEVELS).map((l) => `sight:${l}`),
+    'scale types': SCALE_TYPES.map((t) => `scale:${t.id}`),
+    'chord qualities': CHORD_QUALITIES.map((q) => `chord:${q.id}`),
+    screens: ['/chord-path', '/circle', '/play', '/tuner', '/settings'].map((path) => `route:${path}`),
+  }
+  const onPath = new Set(LEARNING_PATH.map((i) => i.id))
+
+  for (const [what, ids] of Object.entries(required)) {
+    it(`includes all ${what}`, () => {
+      expect(ids.filter((id) => !onPath.has(id))).toEqual([])
+    })
+  }
+
+  it('includes every theory section of the guide and the chord path', () => {
+    const sections = new Set(LEARNING_PATH.flatMap((i) => i.theory ?? []))
+    const all = [...GUIDE_STAGES, ...CHORD_UNITS].flatMap((s) => s.theory)
+    expect(all.filter((t) => !sections.has(t)).map((t) => t.title)).toEqual([])
+  })
+
+  it('places graded series in order: a higher level never sits at an earlier stage', () => {
+    for (const item of LEARNING_PATH) {
+      const { ladder, stage } = item
+      if (!ladder || ladder.level === 1) continue
+      const below = LEARNING_PATH.find((i) => i.ladder?.id === ladder.id && i.ladder.level === ladder.level - 1)
+      expect(below!.stage, item.id).toBeLessThanOrEqual(stage)
+    }
+  })
+
+  it('every path item opens a real screen and carries from=path', () => {
+    for (const item of LEARNING_PATH) {
+      const { path, params } = parseRoute(pathItemHref(item))
+      expect(path === '/path' || KNOWN_ROUTES.has(path), item.id).toBe(true)
+      expect(params.from, item.id).toBe('path')
+      if (item.theory) expect(params.read).toBe(item.id)
     }
   })
 })

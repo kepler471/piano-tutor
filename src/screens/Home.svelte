@@ -1,4 +1,5 @@
 <script lang="ts">
+  import NextUpCard from '../components/NextUpCard.svelte'
   import { practiceHistory } from '../lib/practice/history.svelte'
   import { dayStreak, weekSegments } from '../lib/practice/stats'
   import { navigate } from '../router.svelte'
@@ -11,18 +12,16 @@
   const WELCOMED_KEY = 'piano-tutor.welcomed'
   let welcomed = $state(localStorage.getItem(WELCOMED_KEY) === '1')
 
-  function dismissWelcome(openGuide: boolean) {
+  function dismissWelcome() {
     localStorage.setItem(WELCOMED_KEY, '1')
     welcomed = true
-    if (openGuide) navigate('/guide')
   }
 
-  const sections: { route: string; title: string; desc: string; highlight?: boolean }[] = [
+  const sections: { route: string; title: string; desc: string }[] = [
     {
       route: '/guide',
-      title: 'Learning Guide — start here',
-      desc: 'New to the piano, or unsure what to practice next? A staged path from first notes to intermediate playing, using everything below.',
-      highlight: true,
+      title: 'Learning Guide',
+      desc: 'The whole map: six stages from first notes to intermediate playing, with everything in the app placed where it fits.',
     },
     {
       route: '/chord-path',
@@ -100,19 +99,23 @@
           score always waits for you. A MIDI keyboard also works and is even more accurate.
         </li>
         <li>
-          <strong>Not sure where to start?</strong> The Learning Guide is a staged path from your first
-          notes to intermediate playing.
+          <strong>Not sure what to play?</strong> “Next up” below always has one suggestion. Press Start,
+          practice, and say how it went. Already play a little? Choose your stage on the
+          <a href="#/path">learning path</a>.
         </li>
       </ol>
       <div class="welcome-actions">
-        <button class="primary" onclick={() => dismissWelcome(true)}>Open the Learning Guide</button>
-        <button class="ghost" onclick={() => dismissWelcome(false)}>Got it</button>
+        <button class="primary" onclick={dismissWelcome}>Got it</button>
       </div>
     </div>
   {/if}
+
+  <NextUpCard showPathLink />
+
+  <h2 class="browse-h">Or choose for yourself</h2>
   <div class="grid">
     {#each sections as s (s.route)}
-      <button class="tile" class:highlight={s.highlight} onclick={() => navigate(s.route)}>
+      <button class="tile" onclick={() => navigate(s.route)}>
         <h2>{s.title}</h2>
         <p>{s.desc}</p>
       </button>
@@ -148,9 +151,9 @@
   .welcome {
     margin-top: 16px;
     padding: 18px 20px;
-    border: 1px solid #93c5fd;
+    border: 1px solid #e2e8f0;
     border-radius: 12px;
-    background: #eff6ff;
+    background: #fff;
   }
   .welcome h2 {
     margin: 0 0 10px;
@@ -176,7 +179,10 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 16px;
-    margin-top: 20px;
+    margin-top: 12px;
+  }
+  .browse-h {
+    margin-top: 28px;
   }
   .tile {
     text-align: left;
@@ -189,13 +195,6 @@
   }
   .tile:hover {
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-  }
-  .tile.highlight {
-    border-color: #93c5fd;
-    background: #eff6ff;
-  }
-  .tile.highlight h2 {
-    color: #1d4ed8;
   }
   .tile h2 {
     margin: 0 0 8px;

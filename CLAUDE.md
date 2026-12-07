@@ -153,10 +153,22 @@ WASM — dynamically imported, fully offline against vendored model files).
   `scripts/midiToCatalog.ts`, then curated: grades/sections/tempi are editorial). To add
   imported pieces: download the Mutopia .mid, run
   `npx vite-node scripts/midiToCatalog.ts file.mid`, paste + clamp/curate.
-- `src/lib/data/guide.ts` — the learning guide: five curriculum stages whose deep links are
+- `src/lib/data/guide.ts` — the learning guide: six curriculum stages whose deep links are
   integrity-tested against the lesson/song/quiz registries (`src/tests/guide.test.ts`).
+  **The guide must cover the whole app**: the same test fails if any lesson, catalog song, quiz
+  level, rhythm/sight level, scale type, chord quality or screen has no place in a stage. New
+  content goes in a stage's core lists, or in `guideMore.ts` ("More at this stage").
   Deliberately static data — GuideScreen derives "practiced ✓" badges from history via
   `practice/guideProgress.ts`; never add tracking to the guide data itself.
+- Learning path (`/path`, plus the "Next up" card on Home) — suggests one activity at a time.
+  `src/lib/data/learningPath.ts` derives the items from the guide stages and chord-path theory
+  (no third curriculum; item ids are persisted, so keep them stable — theory ids come from
+  section titles). `practice/pathScheduler.ts` is **pure**: FSRS via `ts-fsrs` (v5; v6 needs Node
+  24) in whole days, mixing of reviews/new/extra material, stage advancement.
+  `practice/learningPath.svelte.ts` persists state (`piano-tutor.learning-path`). Rules: only the
+  player's own rating (`PathBar`, shown when `from=path`) can lower an item; mic results never
+  grade or block; nothing is locked. Practice logged by other screens is credited as "Getting
+  there" (`creditHistory`), except for the active item.
 - `src/lib/data/chordPath.ts` — the chord path (`/chord-path`): a 7-unit topic curriculum on
   chords (triads → inversions → diatonic/roman numerals → cadences → progressions → sevenths
   → accompaniment/lead sheets) that reuses the guide's types, `guideHref(link, source)` and

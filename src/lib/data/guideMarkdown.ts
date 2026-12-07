@@ -21,6 +21,7 @@ function stageMarkdown(stage: GuideStage): string {
   const groups: [string, GuideLink[]][] = [
     ['Technique', stage.technique],
     ['Pieces', stage.repertoire],
+    ['Chords', stage.chords],
     ['Ear', stage.ear],
     ['Rhythm', stage.rhythm],
     ['Sight-reading', stage.sight],
@@ -33,6 +34,14 @@ function stageMarkdown(stage: GuideStage): string {
     if (links.length === 0) continue
     parts.push(`**${label}**`)
     parts.push(links.map(linkLine).join('\n'))
+  }
+
+  if (stage.more.length) {
+    parts.push('### More at this stage')
+    for (const group of stage.more) {
+      parts.push(`**${group.label}**`)
+      parts.push(group.links.map(linkLine).join('\n'))
+    }
   }
 
   for (const section of stage.theory) {
@@ -59,7 +68,7 @@ export function renderGuideMarkdown(stages: readonly GuideStage[] = GUIDE_STAGES
     '',
     '# Piano Tutor — Learning Guide',
     '',
-    'A path from your first notes to early intermediate playing (~ABRSM Grade 4), using',
+    'A path from your first notes to intermediate playing (~ABRSM Grade 5 and up), using',
     'everything in the app and pointing to the outside learning worth adding along the way.',
     'Nothing is tracked and nothing unlocks: read a stage, practice from it, and move on when',
     'it feels secure. Twenty focused minutes a day outruns a two-hour Sunday.',

@@ -186,6 +186,7 @@ export function extractSlots(raw: string): Slots {
 
 const NAV_TARGETS: [string, Intent & { kind: 'navigate' }][] = [
   ['home', { kind: 'navigate', route: '/' }],
+  ['learning path', { kind: 'navigate', route: '/path' }],
   ['guide', { kind: 'navigate', route: '/guide' }],
   ['learning guide', { kind: 'navigate', route: '/guide' }],
   ['chord path', { kind: 'navigate', route: '/chord-path' }],

@@ -2,6 +2,7 @@ import type { SightLevel } from '../sightread/generator'
 import type { ChordQualityId, ScaleTypeId } from '../theory/types'
 import type { QuizModeId } from '../quiz/modes'
 import { buildHash } from '../routing'
+import { GUIDE_MORE } from './guideMore'
 
 /**
  * The learning guide: a staged map from first notes to early intermediate
@@ -10,7 +11,9 @@ import { buildHash } from '../routing'
  *
  * Deliberately static — the guide never tracks progress. "moveOnWhen" is
  * self-assessment prose, not checkboxes. Every link is validated against the
- * real lesson/song/quiz registries by src/tests/guide.test.ts.
+ * real lesson/song/quiz registries by src/tests/guide.test.ts, which also
+ * checks the reverse: everything in the app has a place in some stage. The
+ * learning path (learningPath.ts) turns these stages into suggestions.
  */
 
 export type GuideLink =
@@ -35,6 +38,11 @@ export interface TheorySection {
   links: GuideLink[]
 }
 
+export interface GuideLinkGroup {
+  label: string
+  links: GuideLink[]
+}
+
 export interface GuideStage {
   id: string
   title: string
@@ -43,17 +51,21 @@ export interface GuideStage {
   goals: string[]
   technique: GuideLink[]
   repertoire: GuideLink[]
+  /** Chord Path drills that fit this stage (units in order). */
+  chords: GuideLink[]
   ear: GuideLink[]
   rhythm: GuideLink[]
   sight: GuideLink[]
   theory: TheorySection[]
+  /** Everything else the app offers at this level (see guideMore.ts). */
+  more: GuideLinkGroup[]
   weeklyPlan: { totalMinutes: number; items: string[] }
   resources: ExternalResource[]
   moveOnWhen: string[]
 }
 
 /** Curricula that link out to practice material and want a breadcrumb back. */
-export type GuideSource = 'guide' | 'chord-path'
+export type GuideSource = 'guide' | 'chord-path' | 'path'
 
 /**
  * Hash href for a guide link, e.g. '#/practice?lesson=scale-C-major&from=guide'.
@@ -213,6 +225,7 @@ export const GUIDE_STAGES: GuideStage[] = [
       song('mary-had-a-little-lamb', 'Mary Had a Little Lamb'),
       song('ode-to-joy', 'Ode to Joy (Beethoven)'),
     ],
+    chords: [],
     ear: [quiz('intervals', 1, 'Intervals — level 1 (up, down, or the same?)')],
     rhythm: [rhythm(1, 'Rhythm — level 1 (quarters, halves, whole notes)')],
     sight: [sight(1, 'Sight-reading — level 1 (C position, one note at a time)')],
@@ -246,6 +259,7 @@ export const GUIDE_STAGES: GuideStage[] = [
         ],
       },
     ],
+    more: GUIDE_MORE['stage-1'],
     weeklyPlan: {
       totalMinutes: 20,
       items: [
@@ -302,6 +316,10 @@ export const GUIDE_STAGES: GuideStage[] = [
       song('when-the-saints', 'When the Saints Go Marching In'),
       song('minuet-in-g', 'Minuet in G (Petzold) — stretch piece'),
     ],
+    chords: [
+      lesson('triad-blocks-majors', 'Major triads — C, F and G'),
+      lesson('triad-blocks-minors', 'Minor triads — Am, Dm and Em'),
+    ],
     ear: [
       quiz('intervals', 2, 'Intervals — level 2'),
       quiz('chords', 1, 'Chord qualities — level 1 (major vs minor)'),
@@ -344,6 +362,7 @@ export const GUIDE_STAGES: GuideStage[] = [
         ],
       },
     ],
+    more: GUIDE_MORE['stage-2'],
     weeklyPlan: {
       totalMinutes: 30,
       items: [
@@ -409,6 +428,16 @@ export const GUIDE_STAGES: GuideStage[] = [
       song('fur-elise', 'Für Elise — theme (Beethoven)'),
       song('the-entertainer-easy', 'The Entertainer — easy arrangement (Joplin)'),
     ],
+    chords: [
+      lesson('triad-quality-contrast', 'Four triad qualities side by side'),
+      lesson('inversion-ladder-C', 'Inversion ladder in C'),
+      lesson('inversion-ladder-G', 'Inversion ladder in G'),
+      lesson('inversion-ladder-F', 'Inversion ladder in F'),
+      lesson('inversion-switch-C', 'Chord switching in C (slash chords)'),
+      lesson('inversion-switch-G', 'Chord switching in G'),
+      lesson('inversion-switch-F', 'Chord switching in F'),
+      lesson('diatonic-triads-C', 'The seven chords of C major'),
+    ],
     ear: [
       quiz('chords', 2, 'Chord qualities — level 2 (adds diminished & augmented)'),
       quiz('intervals', 3, 'Intervals — level 3'),
@@ -452,6 +481,7 @@ export const GUIDE_STAGES: GuideStage[] = [
         ],
       },
     ],
+    more: GUIDE_MORE['stage-3'],
     weeklyPlan: {
       totalMinutes: 40,
       items: [
@@ -511,6 +541,19 @@ export const GUIDE_STAGES: GuideStage[] = [
       song('clementi-sonatina-1', 'Sonatina Op. 36 No. 1, 1st movement (Clementi)'),
       song('bach-prelude-c', 'Prelude in C (Bach, WTC I) — opening'),
       song('jazz-blues-walking-g', 'Jazz Blues in G with walking bass'),
+    ],
+    chords: [
+      lesson('diatonic-triads-G', 'The seven chords of G major'),
+      lesson('diatonic-triads-F', 'The seven chords of F major'),
+      lesson('cadence-types-C', 'The four cadences in C'),
+      lesson('cadence-types-G', 'The four cadences in G'),
+      lesson('prog-pop-C', 'Pop progression in C'),
+      lesson('prog-pop-G', 'Pop progression in G'),
+      lesson('prog-pop-F', 'Pop progression in F'),
+      lesson('prog-50s-C', '50s progression in C'),
+      lesson('prog-50s-G', '50s progression in G'),
+      lesson('prog-blues-triads-C', '12-bar blues with triads'),
+      lesson('sevenths-blocks-C', 'The four sevenths as blocks'),
     ],
     ear: [
       quiz('chords', 3, 'Chord qualities — level 3 (adds 7th chords)'),
@@ -579,6 +622,7 @@ export const GUIDE_STAGES: GuideStage[] = [
         ],
       },
     ],
+    more: GUIDE_MORE['stage-4'],
     weeklyPlan: {
       totalMinutes: 45,
       items: [
@@ -618,7 +662,7 @@ export const GUIDE_STAGES: GuideStage[] = [
       'less about new mechanics and more about sound: voicing, phrasing, and control — which is exactly ' +
       'where a human teacher matters most.',
     goals: [
-      'Play any major or harmonic minor scale, two octaves hands together',
+      'Play every major scale and most harmonic minors, two octaves hands together',
       'Play ii–V–I progressions with guide tones in several keys',
       'Play the blues scale and improvise simple phrases over a 12-bar form',
       'Learn a piece of several pages and keep it in your fingers over weeks',
@@ -648,6 +692,16 @@ export const GUIDE_STAGES: GuideStage[] = [
       song('maple-leaf-rag', 'Maple Leaf Rag — A strain (Joplin)'),
       song('chopin-prelude-e-minor', 'Prelude in E minor, Op. 28 No. 4 (Chopin)'),
       song('when-the-saints-stride', 'When the Saints — stride version'),
+    ],
+    chords: [
+      lesson('v7-resolve-C', 'V7 → I in C'),
+      lesson('v7-resolve-G', 'V7 → I in G'),
+      lesson('v7-resolve-F', 'V7 → I in F'),
+      lesson('accomp-block-C', 'Block-chord accompaniment'),
+      lesson('accomp-broken-C', 'Broken-chord accompaniment'),
+      lesson('accomp-alberti-C', 'Alberti bass'),
+      lesson('accomp-stride-C', 'Root–chord stride'),
+      lesson('lead-sheet-capstone', 'Capstone: When the Saints from chord symbols'),
     ],
     ear: [
       quiz('chords', 4, 'Chord qualities — level 4 (all ten qualities)'),
@@ -702,16 +756,8 @@ export const GUIDE_STAGES: GuideStage[] = [
           quiz('scale-type', 6, 'Quiz: name the scale type by ear — all eleven'),
         ],
       },
-      {
-        title: 'Where to go from here',
-        body:
-          'Beyond this stage the priorities shift to tone, pedalling, dynamics and interpretation — ' +
-          'things a microphone-based app cannot fully hear. Keep the daily technique routine, keep ' +
-          'sight-reading a level below your pieces, and if you have not already, this is the point where ' +
-          'working with a teacher (even occasionally) accelerates everything.',
-        links: [],
-      },
     ],
+    more: GUIDE_MORE['stage-5'],
     weeklyPlan: {
       totalMinutes: 60,
       items: [
@@ -739,6 +785,91 @@ export const GUIDE_STAGES: GuideStage[] = [
     moveOnWhen: [
       'You can sit down and play two contrasting pieces from memory, musically',
       'ii–V–I voicings come out without thinking in at least four keys',
+      'You have kept one longer piece in your fingers for a month or more',
+    ],
+  },
+  {
+    id: 'stage-6',
+    title: 'Stage 6 — Intermediate and beyond',
+    gradeEquivalent: '≈ ABRSM Grade 5 and up',
+    overview:
+      'The last keys fall into place and the repertoire opens up: Bach inventions, a Mozart sonata, Satie, ' +
+      'Grieg and Debussy. These are long-term pieces, so expect to live with one for weeks and to leave the ' +
+      'hardest for later. There is no rush here and no finish line.',
+    goals: [
+      'Play the remaining harmonic minor scales, so that no key feels foreign',
+      'Play a two-part invention with both voices equally clear',
+      'Comp a blues and play ii–V–I in flat keys',
+      'Hear borrowed and chromatic cadences, not just the four basic ones',
+      'Keep a small repertoire of finished pieces alive',
+    ],
+    technique: [
+      lesson('scale-G#-harmonic-minor', 'G♯ harmonic minor scale'),
+      lesson('scale-Bb-harmonic-minor', 'B♭ harmonic minor scale'),
+      lesson('scale-Eb-harmonic-minor', 'E♭ harmonic minor scale'),
+      lesson('arpeggio-F#-major', 'F♯ major arpeggio (all black keys)'),
+      lesson('arpeggio-Bb-minor', 'B♭ minor arpeggio'),
+      lesson('jazz-251-Eb', 'ii–V–I in E♭'),
+      lesson('jazz-blues-comp-Bb', '12-bar blues comping in B♭'),
+    ],
+    repertoire: [
+      song('e-satie-gymnop-die-no-3', 'Gymnopédie No. 3 (Satie)'),
+      song('e-satie-gnossienne-no-1', 'Gnossienne No. 1 (Satie)'),
+      song('j-s-bach-invention-no-1-in-c-major-bwv-772', 'Invention No. 1 in C (Bach)'),
+      song('mozart-k545', 'Sonata in C, K. 545 (Mozart)'),
+      song('l-van-beethoven-pathetique-2nd-mvt-adagio-cantabile-opening', 'Pathétique — Adagio cantabile (Beethoven)'),
+      song('c-debussy-clair-de-lune-suite-bergamasque-l-75', 'Clair de Lune (Debussy) — stretch piece'),
+    ],
+    chords: [],
+    ear: [
+      quiz('intervals', 6, 'Intervals — level 6 (melodic and harmonic mixed)'),
+      quiz('chords', 6, 'Chord qualities — level 6 (every quality, any inversion)'),
+      quiz('cadence', 6, 'Cadences — level 6 (Phrygian and backdoor)'),
+      quiz('echo', 5, 'Play it back — level 5 (minor positions)'),
+    ],
+    rhythm: [rhythm(5, 'Rhythm — level 5 (keep sixteenths and 3/4 sharp)')],
+    sight: [sight(5, 'Sight-reading — level 5 (hands together, a little every day)')],
+    theory: [
+      {
+        title: 'Thinking in every key',
+        body:
+          'By now you know the parts: signatures, scales, chords and how they function. What is left is speed. ' +
+          'Take one idea, such as a cadence or a ii–V–I, and name it in a new key each day before you play it. ' +
+          'When naming is instant, transposing, accompanying and memorizing all get easier, because you are ' +
+          'remembering one idea instead of a page of notes.',
+        links: [
+          quiz('key-signature', 6, 'Quiz: name the major and minor pair'),
+          quiz('circle-of-fifths', 5, 'Quiz: circle leaps — two fifths away, and opposite keys'),
+          quiz('circle-of-fifths', 6, 'Quiz: the inner ring — minor keys around the circle'),
+          quiz('interval-staff', 6, 'Quiz: stacked intervals on the staff'),
+          quiz('chord-spelling', 5, 'Quiz: spell chords on all twelve roots'),
+          quiz('chord-function', 6, 'Quiz: chord functions in both modes'),
+        ],
+      },
+      {
+        title: 'Where to go from here',
+        body:
+          'From here the priorities shift to tone, pedalling, dynamics and interpretation — ' +
+          'things a microphone-based app cannot fully hear. Keep the daily technique routine, keep ' +
+          'sight-reading a level below your pieces, and if you have not already, this is the point where ' +
+          'working with a teacher (even occasionally) accelerates everything.',
+        links: [],
+      },
+    ],
+    more: GUIDE_MORE['stage-6'],
+    weeklyPlan: {
+      totalMinutes: 60,
+      items: [
+        '15 min — technique: one remote key a day, plus one you already know',
+        '30 min — repertoire: one long-term piece in sections, then play through a finished one',
+        '5 min — sight-reading, easier than your pieces',
+        '5 min — ear training: cadences and mixed intervals',
+        '5 min — Free Play: improvise over something you learned this week',
+      ],
+    },
+    resources: [GET_A_TEACHER, JOSH_WRIGHT, ABRSM_SYLLABUS, RCM_SYLLABUS, IMSLP, MUSESCORE],
+    moveOnWhen: [
+      'You can open an unfamiliar score, judge whether it is within reach, and plan how to learn it',
       'You are choosing your own repertoire — at which point you have outgrown this guide 🎉',
     ],
   },

@@ -2,7 +2,7 @@
 
 # Piano Tutor — Learning Guide
 
-A path from your first notes to early intermediate playing (~ABRSM Grade 4), using
+A path from your first notes to intermediate playing (~ABRSM Grade 5 and up), using
 everything in the app and pointing to the outside learning worth adding along the way.
 Nothing is tracked and nothing unlocks: read a stage, practice from it, and move on when
 it feels secure. Twenty focused minutes a day outruns a two-hour Sunday.
@@ -49,6 +49,30 @@ The `#/...` paths are in-app links — open the app and paste one after its URL,
 **Sight-reading**
 
 - Sight-reading — level 1 (C position, one note at a time) — `#/practice?sight=1&from=guide`
+
+### More at this stage
+
+**More pieces**
+
+- Hot Cross Buns — `#/songs?song=hot-cross-buns&from=guide`
+- Frère Jacques — `#/songs?song=frere-jacques&from=guide`
+- London Bridge Is Falling Down — `#/songs?song=london-bridge-is-falling-down&from=guide`
+- Row, Row, Row Your Boat — `#/songs?song=row-row-row-your-boat&from=guide`
+- Old MacDonald Had a Farm — `#/songs?song=old-macdonald-had-a-farm&from=guide`
+- This Old Man — `#/songs?song=this-old-man&from=guide`
+
+**Reading**
+
+- Staff flash — level 2 (the whole treble staff) — `#/quizzes?mode=staff-flash&level=2&from=guide`
+- Read a melody — level 1 (three treble notes) — `#/quizzes?mode=read-melody&level=1&from=guide`
+- Play what you read — level 1 (C position) — `#/quizzes?mode=sight-read&level=1&from=guide`
+
+**Explore**
+
+- Free Play — play anything and see it written down — `#/play?from=guide`
+- Settings — tuning, detection and practice defaults — `#/settings?from=guide`
+- Voice control — switch it on in the top bar for hands-free practice — `#/settings?from=guide&section=voice`
+- Scale library — C major with fingering — `#/scales?root=C&type=major&from=guide`
 
 ### The staff, the clefs, and note names
 
@@ -124,6 +148,11 @@ The `#/...` paths are in-app links — open the app and paste one after its URL,
 - When the Saints Go Marching In — `#/songs?song=when-the-saints&from=guide`
 - Minuet in G (Petzold) — stretch piece — `#/songs?song=minuet-in-g&from=guide`
 
+**Chords**
+
+- Major triads — C, F and G — `#/practice?lesson=triad-blocks-majors&from=guide`
+- Minor triads — Am, Dm and Em — `#/practice?lesson=triad-blocks-minors&from=guide`
+
 **Ear**
 
 - Intervals — level 2 — `#/quizzes?mode=intervals&level=2&from=guide`
@@ -137,6 +166,28 @@ The `#/...` paths are in-app links — open the app and paste one after its URL,
 **Sight-reading**
 
 - Sight-reading — level 2 (G, D and F positions, skips) — `#/practice?sight=2&from=guide`
+
+### More at this stage
+
+**More pieces**
+
+- Yankee Doodle — `#/songs?song=yankee-doodle&from=guide`
+- Silent Night — `#/songs?song=silent-night&from=guide`
+- Amazing Grace (opening phrase) — `#/songs?song=amazing-grace&from=guide`
+- Camptown Races — `#/songs?song=camptown-races&from=guide`
+
+**Reading**
+
+- Name the note — level 2 (adds the bass clef) — `#/quizzes?mode=note-naming&level=2&from=guide`
+- Staff flash — level 3 (the whole bass staff) — `#/quizzes?mode=staff-flash&level=3&from=guide`
+- Read a melody — level 2 (both clefs) — `#/quizzes?mode=read-melody&level=2&from=guide`
+- Play what you read — level 2 (new positions) — `#/quizzes?mode=sight-read&level=2&from=guide`
+
+**Explore**
+
+- Chord library — C major in every inversion — `#/chords?root=C&quality=major&from=guide`
+- Chord library — A minor next to C major — `#/chords?root=A&quality=minor&from=guide`
+- Song import — bring your own MusicXML or MIDI file — `#/songs?from=guide&import=1`
 
 ### Key signatures: your first sharps and flats
 
@@ -221,6 +272,17 @@ The `#/...` paths are in-app links — open the app and paste one after its URL,
 - Für Elise — theme (Beethoven) — `#/songs?song=fur-elise&from=guide`
 - The Entertainer — easy arrangement (Joplin) — `#/songs?song=the-entertainer-easy&from=guide`
 
+**Chords**
+
+- Four triad qualities side by side — `#/practice?lesson=triad-quality-contrast&from=guide`
+- Inversion ladder in C — `#/practice?lesson=inversion-ladder-C&from=guide`
+- Inversion ladder in G — `#/practice?lesson=inversion-ladder-G&from=guide`
+- Inversion ladder in F — `#/practice?lesson=inversion-ladder-F&from=guide`
+- Chord switching in C (slash chords) — `#/practice?lesson=inversion-switch-C&from=guide`
+- Chord switching in G — `#/practice?lesson=inversion-switch-G&from=guide`
+- Chord switching in F — `#/practice?lesson=inversion-switch-F&from=guide`
+- The seven chords of C major — `#/practice?lesson=diatonic-triads-C&from=guide`
+
 **Ear**
 
 - Chord qualities — level 2 (adds diminished & augmented) — `#/quizzes?mode=chords&level=2&from=guide`
@@ -235,6 +297,51 @@ The `#/...` paths are in-app links — open the app and paste one after its URL,
 **Sight-reading**
 
 - Sight-reading — level 3 (bass clef, accidentals) — `#/practice?sight=3&from=guide`
+
+### More at this stage
+
+**More technique**
+
+- E natural minor scale — `#/practice?lesson=scale-E-natural-minor&from=guide`
+- D natural minor scale — `#/practice?lesson=scale-D-natural-minor&from=guide`
+- F major broken chords — `#/practice?lesson=broken-F-major&from=guide`
+- D major broken chords — `#/practice?lesson=broken-D-major&from=guide`
+- D minor broken chords — `#/practice?lesson=broken-D-minor&from=guide`
+- E minor broken chords — `#/practice?lesson=broken-E-minor&from=guide`
+- D major arpeggio — `#/practice?lesson=arpeggio-D-major&from=guide`
+
+**More pieces**
+
+- Consolation, Op. 100 No. 13 (Burgmüller) — `#/songs?song=burgmuller-consolation&from=guide`
+- First Loss, Op. 68 No. 16 (Schumann) — `#/songs?song=r-schumann-first-loss-op-68-no-16&from=guide`
+- Tendre Fleur, Op. 100 No. 10 (Burgmüller) — `#/songs?song=j-f-f-burgmuller-tendre-fleur-op-100-no-10&from=guide`
+- La Petite Réunion, Op. 100 No. 4 (Burgmüller) — `#/songs?song=j-f-f-burgm-ller-la-petite-r-union-op-100-no-4&from=guide`
+- The Happy Farmer, Op. 68 No. 10 (Schumann) — `#/songs?song=r-schumann-the-happy-farmer-op-68-no-10&from=guide`
+- March of the Wooden Soldiers (Tchaikovsky) — `#/songs?song=p-i-tchaikovsky-march-of-the-wooden-soldiers-op-39-no-5&from=guide`
+- Innocence, Op. 100 No. 5 (Burgmüller) — `#/songs?song=burgmuller-innocence-op-100-no-5&from=guide`
+- Minuet in B♭ major, BWV Anh. 118 (Bach) — `#/songs?song=j-s-bach-minuet-in-b-flat-major-bwv-anh-118&from=guide`
+- Prelude in C minor, Op. 28 No. 20 (Chopin) — `#/songs?song=f-chopin-prelude-in-c-minor-op-28-no-20&from=guide`
+- La Bergeronnette, Op. 100 No. 11 (Burgmüller) — `#/songs?song=burgmuller-la-bergeronnette-op-100-no-11&from=guide`
+
+**Ear**
+
+- Scale types — level 1 (major or minor?) — `#/quizzes?mode=scale-type&level=1&from=guide`
+
+**Reading & theory**
+
+- Name the note — level 3 (ledger lines) — `#/quizzes?mode=note-naming&level=3&from=guide`
+- Name the note — level 4 (sharps and flats) — `#/quizzes?mode=note-naming&level=4&from=guide`
+- Staff flash — level 4 (switching clefs) — `#/quizzes?mode=staff-flash&level=4&from=guide`
+- Read a melody — level 3 (longer phrases) — `#/quizzes?mode=read-melody&level=3&from=guide`
+- Play what you read — level 3 (bass clef) — `#/quizzes?mode=sight-read&level=3&from=guide`
+- Intervals on the staff — level 2 (adds minor 2nds, minor 3rds and 4ths) — `#/quizzes?mode=interval-staff&level=2&from=guide`
+- Key signatures — level 2 (up to four sharps or flats) — `#/quizzes?mode=key-signature&level=2&from=guide`
+- Spell the chord — level 2 (adds diminished & augmented) — `#/quizzes?mode=chord-spelling&level=2&from=guide`
+
+**Explore**
+
+- Chord library — B diminished — `#/chords?root=B&quality=diminished&from=guide`
+- Chord library — C augmented — `#/chords?root=C&quality=augmented&from=guide`
 
 ### Relative minors: two keys, one signature
 
@@ -320,6 +427,20 @@ The `#/...` paths are in-app links — open the app and paste one after its URL,
 - Prelude in C (Bach, WTC I) — opening — `#/songs?song=bach-prelude-c&from=guide`
 - Jazz Blues in G with walking bass — `#/songs?song=jazz-blues-walking-g&from=guide`
 
+**Chords**
+
+- The seven chords of G major — `#/practice?lesson=diatonic-triads-G&from=guide`
+- The seven chords of F major — `#/practice?lesson=diatonic-triads-F&from=guide`
+- The four cadences in C — `#/practice?lesson=cadence-types-C&from=guide`
+- The four cadences in G — `#/practice?lesson=cadence-types-G&from=guide`
+- Pop progression in C — `#/practice?lesson=prog-pop-C&from=guide`
+- Pop progression in G — `#/practice?lesson=prog-pop-G&from=guide`
+- Pop progression in F — `#/practice?lesson=prog-pop-F&from=guide`
+- 50s progression in C — `#/practice?lesson=prog-50s-C&from=guide`
+- 50s progression in G — `#/practice?lesson=prog-50s-G&from=guide`
+- 12-bar blues with triads — `#/practice?lesson=prog-blues-triads-C&from=guide`
+- The four sevenths as blocks — `#/practice?lesson=sevenths-blocks-C&from=guide`
+
 **Ear**
 
 - Chord qualities — level 3 (adds 7th chords) — `#/quizzes?mode=chords&level=3&from=guide`
@@ -334,6 +455,61 @@ The `#/...` paths are in-app links — open the app and paste one after its URL,
 **Sight-reading**
 
 - Sight-reading — level 4 (eighths & dotted rhythms) — `#/practice?sight=4&from=guide`
+
+### More at this stage
+
+**More technique**
+
+- E major scale — `#/practice?lesson=scale-E-major&from=guide`
+- A♭ major scale — `#/practice?lesson=scale-Ab-major&from=guide`
+- G natural minor scale — `#/practice?lesson=scale-G-natural-minor&from=guide`
+- B natural minor scale — `#/practice?lesson=scale-B-natural-minor&from=guide`
+- G harmonic minor scale — `#/practice?lesson=scale-G-harmonic-minor&from=guide`
+- C harmonic minor scale — `#/practice?lesson=scale-C-harmonic-minor&from=guide`
+- Chromatic scale from D — `#/practice?lesson=chromatic-D&from=guide`
+- F major in contrary motion — `#/practice?lesson=contrary-F-major&from=guide`
+- A major arpeggio — `#/practice?lesson=arpeggio-A-major&from=guide`
+- E major arpeggio — `#/practice?lesson=arpeggio-E-major&from=guide`
+- E♭ major arpeggio — `#/practice?lesson=arpeggio-Eb-major&from=guide`
+- E minor arpeggio — `#/practice?lesson=arpeggio-E-minor&from=guide`
+- G minor arpeggio — `#/practice?lesson=arpeggio-G-minor&from=guide`
+- C minor arpeggio — `#/practice?lesson=arpeggio-C-minor&from=guide`
+
+**More pieces**
+
+- Melodic Study No. 1, Op. 840 (Czerny) — `#/songs?song=c-czerny-50-melodische-uebungsstuecke-no-1-op-840&from=guide`
+- Melodic Study No. 2, Op. 840 (Czerny) — `#/songs?song=c-czerny-50-melodische-bungsst-cke-no-2-op-840&from=guide`
+- Morning Prayer, Op. 39 No. 1 (Tchaikovsky) — `#/songs?song=p-i-tchaikovsky-morning-prayer-op-39-no-1&from=guide`
+- Prelude in A, Op. 28 No. 7 (Chopin) — `#/songs?song=f-chopin-prelude-op-28-no-7&from=guide`
+- Menuet, BWV Anh. 116 (Bach) — `#/songs?song=j-s-bach-anna-magdalena-notebook-menuet-bwv-anh-116&from=guide`
+- Progrès, Op. 100 No. 6 (Burgmüller) — `#/songs?song=burgmuller-progres-op100-no6&from=guide`
+- Le Courant Limpide, Op. 100 No. 7 (Burgmüller) — `#/songs?song=burgmuller-le-courant-limpide-op-100-no-7&from=guide`
+- Pleading Child, Op. 15 No. 4 (Schumann) — `#/songs?song=r-schumann-kinderszenen-op-15-no-4-bittendes-kind-opening&from=guide`
+- Sonatina Op. 20 No. 1 — Rondo (Kuhlau) — `#/songs?song=f-kuhlau-sonatine-op-20-no-1-rondo&from=guide`
+- Sonata Hob. XVI:27 — Menuetto (Haydn) — `#/songs?song=f-j-haydn-sonate-hob-xvi-27-ii-menuetto&from=guide`
+
+**Ear**
+
+- Scale types — level 2 (adds harmonic minor) — `#/quizzes?mode=scale-type&level=2&from=guide`
+- Scale types — level 3 (adds blues and pentatonic) — `#/quizzes?mode=scale-type&level=3&from=guide`
+- Cadences — level 2 (adds the half cadence) — `#/quizzes?mode=cadence&level=2&from=guide`
+- Rhythm dictation — level 3 (dotted rhythms & syncopation) — `#/quizzes?mode=rhythm-dictation&level=3&from=guide`
+
+**Reading & theory**
+
+- Name the note — level 5 (ledger lines and accidentals) — `#/quizzes?mode=note-naming&level=5&from=guide`
+- Staff flash — level 5 (ledger lines) — `#/quizzes?mode=staff-flash&level=5&from=guide`
+- Read a melody — level 4 (sharps and flats) — `#/quizzes?mode=read-melody&level=4&from=guide`
+- Play what you read — level 4 (eighths & dotted rhythms) — `#/quizzes?mode=sight-read&level=4&from=guide`
+- Intervals on the staff — level 3 (adds 6ths) — `#/quizzes?mode=interval-staff&level=3&from=guide`
+- Circle of fifths — level 2 (count the sharps and flats) — `#/quizzes?mode=circle-of-fifths&level=2&from=guide`
+- Chord functions — level 2 (adds ii and vi) — `#/quizzes?mode=chord-function&level=2&from=guide`
+- Chord functions — level 3 (more keys) — `#/quizzes?mode=chord-function&level=3&from=guide`
+
+**Explore**
+
+- Chord library — Cmaj7 — `#/chords?root=C&quality=major%207th&from=guide`
+- Chord library — Dm7 — `#/chords?root=D&quality=minor%207th&from=guide`
 
 ### Seventh chords
 
@@ -400,7 +576,7 @@ All keys are now in play, jazz harmony enters properly with the ii–V–I, and 
 
 ### You're working towards
 
-- Play any major or harmonic minor scale, two octaves hands together
+- Play every major scale and most harmonic minors, two octaves hands together
 - Play ii–V–I progressions with guide tones in several keys
 - Play the blues scale and improvise simple phrases over a 12-bar form
 - Learn a piece of several pages and keep it in your fingers over weeks
@@ -437,6 +613,17 @@ The `#/...` paths are in-app links — open the app and paste one after its URL,
 - Prelude in E minor, Op. 28 No. 4 (Chopin) — `#/songs?song=chopin-prelude-e-minor&from=guide`
 - When the Saints — stride version — `#/songs?song=when-the-saints-stride&from=guide`
 
+**Chords**
+
+- V7 → I in C — `#/practice?lesson=v7-resolve-C&from=guide`
+- V7 → I in G — `#/practice?lesson=v7-resolve-G&from=guide`
+- V7 → I in F — `#/practice?lesson=v7-resolve-F&from=guide`
+- Block-chord accompaniment — `#/practice?lesson=accomp-block-C&from=guide`
+- Broken-chord accompaniment — `#/practice?lesson=accomp-broken-C&from=guide`
+- Alberti bass — `#/practice?lesson=accomp-alberti-C&from=guide`
+- Root–chord stride — `#/practice?lesson=accomp-stride-C&from=guide`
+- Capstone: When the Saints from chord symbols — `#/practice?lesson=lead-sheet-capstone&from=guide`
+
 **Ear**
 
 - Chord qualities — level 4 (all ten qualities) — `#/quizzes?mode=chords&level=4&from=guide`
@@ -457,6 +644,83 @@ The `#/...` paths are in-app links — open the app and paste one after its URL,
 
 - Sight-reading — level 5 (hands together) — `#/practice?sight=5&from=guide`
 
+### More at this stage
+
+**More technique**
+
+- F natural minor scale — `#/practice?lesson=scale-F-natural-minor&from=guide`
+- F♯ natural minor scale — `#/practice?lesson=scale-F%23-natural-minor&from=guide`
+- C♯ natural minor scale — `#/practice?lesson=scale-C%23-natural-minor&from=guide`
+- F harmonic minor scale — `#/practice?lesson=scale-F-harmonic-minor&from=guide`
+- F♯ harmonic minor scale — `#/practice?lesson=scale-F%23-harmonic-minor&from=guide`
+- G melodic minor scale — `#/practice?lesson=scale-G-melodic-minor&from=guide`
+- C melodic minor scale — `#/practice?lesson=scale-C-melodic-minor&from=guide`
+- B major arpeggio — `#/practice?lesson=arpeggio-B-major&from=guide`
+- A♭ major arpeggio — `#/practice?lesson=arpeggio-Ab-major&from=guide`
+- B minor arpeggio — `#/practice?lesson=arpeggio-B-minor&from=guide`
+- F minor arpeggio — `#/practice?lesson=arpeggio-F-minor&from=guide`
+- C♯ minor arpeggio — `#/practice?lesson=arpeggio-C%23-minor&from=guide`
+
+**Jazz & blues**
+
+- F blues scale — `#/practice?lesson=jazz-blues-scale-F&from=guide`
+- G blues scale — `#/practice?lesson=jazz-blues-scale-G&from=guide`
+- ii–V–I in G — `#/practice?lesson=jazz-251-G&from=guide`
+- ii–V–I in B♭ — `#/practice?lesson=jazz-251-Bb&from=guide`
+- 12-bar blues comping in F — `#/practice?lesson=jazz-blues-comp-F&from=guide`
+
+**More pieces**
+
+- Melodic Study No. 4, Op. 840 (Czerny) — `#/songs?song=czerny-melodische-uebungsstuecke-4-op-840&from=guide`
+- An Important Event, Op. 15 (Schumann) — `#/songs?song=r-schumann-kinderszenen-wichtige-begebenheit&from=guide`
+- A Curious Story, Op. 15 No. 2 (Schumann) — `#/songs?song=r-schumann-kinderszenen-curiose-geschichte&from=guide`
+- La Pastorale (Burgmüller) — `#/songs?song=burgmuller-la-pastorale-opening&from=guide`
+- La Styrienne, Op. 100 No. 14 (Burgmüller) — `#/songs?song=burgmuller-la-styrienne&from=guide`
+- La Chasse — finale (Burgmüller) — `#/songs?song=burgmuller-la-chasse-finale&from=guide`
+- Polonaise in F major (Bach) — `#/songs?song=j-s-bach-polonaise-in-f-major&from=guide`
+- Little Prelude, BWV 924a (Bach) — `#/songs?song=j-s-bach-little-prelude-in-c-minor-bwv-924a&from=guide`
+- Sonatina Op. 20 No. 1 — Allegro (Kuhlau) — `#/songs?song=f-kuhlau-sonatine-op-20-no-1-allegro&from=guide`
+- Invention No. 8 in F (Bach) — `#/songs?song=j-s-bach-invention-no-8-in-f-major-bwv-779&from=guide`
+- Soldier's March, Op. 68 No. 2 (Schumann) — `#/songs?song=r-schumann-soldier-s-march-soldatenmarsch-op-68-no-2-opening&from=guide`
+- Musette in D major (Bach) — `#/songs?song=j-s-bach-musette-in-d-major&from=guide`
+- Of Foreign Lands and People, Op. 15 No. 1 (Schumann) — `#/songs?song=r-schumann-of-foreign-lands-and-people-op-15-no-1&from=guide`
+- Happy Enough, Op. 15 No. 5 (Schumann) — `#/songs?song=r-schumann-kinderszenen-op-15-no-5-gl-ckes-genug&from=guide`
+- Träumerei, Op. 15 No. 7 (Schumann) — `#/songs?song=r-schumann-tr-umerei-op-15-no-7-kinderszenen&from=guide`
+- Album Leaf in E minor, Op. 12 No. 7 (Grieg) — `#/songs?song=e-grieg-albumblatt-in-e-minor-op-12-no-7&from=guide`
+- The Mountaineer's Song, Op. 73 No. 7 (Grieg) — `#/songs?song=e-grieg-lualat-mountaineers-song-op-73-no-7&from=guide`
+- Gnossienne No. 3 (Satie) — `#/songs?song=e-satie-gnossienne-no-3&from=guide`
+- Solace (Joplin) — `#/songs?song=s-joplin-solace-a-mexican-serenade-opening&from=guide`
+- Eugenia (Joplin) — `#/songs?song=s-joplin-eugenia&from=guide`
+- A Breeze From Alabama (Joplin) — `#/songs?song=s-joplin-a-breeze-from-alabama&from=guide`
+
+**Ear**
+
+- Scale types — level 4 (adds minor pentatonic, Dorian and Mixolydian) — `#/quizzes?mode=scale-type&level=4&from=guide`
+- Cadences — level 5 (major and minor mixed) — `#/quizzes?mode=cadence&level=5&from=guide`
+- Play it back — level 4 (longer phrases) — `#/quizzes?mode=echo&level=4&from=guide`
+
+**Reading & theory**
+
+- Name the note — level 6 (which octave?) — `#/quizzes?mode=note-naming&level=6&from=guide`
+- Staff flash — level 6 (speed round) — `#/quizzes?mode=staff-flash&level=6&from=guide`
+- Read a melody — level 5 (long chromatic phrases) — `#/quizzes?mode=read-melody&level=5&from=guide`
+- Read a melody — level 6 (reading in a key) — `#/quizzes?mode=read-melody&level=6&from=guide`
+- Intervals on the staff — level 4 (all of them) — `#/quizzes?mode=interval-staff&level=4&from=guide`
+- Intervals on the staff — level 5 (bass clef and accidentals) — `#/quizzes?mode=interval-staff&level=5&from=guide`
+- Key signatures — level 4 (relative minors) — `#/quizzes?mode=key-signature&level=4&from=guide`
+- Key signatures — level 5 (major or minor) — `#/quizzes?mode=key-signature&level=5&from=guide`
+- Circle of fifths — level 3 (relative minors) — `#/quizzes?mode=circle-of-fifths&level=3&from=guide`
+- Spell the chord — level 4 (adds half-diminished & 6ths) — `#/quizzes?mode=chord-spelling&level=4&from=guide`
+- Chord functions — level 4 (all seven numerals) — `#/quizzes?mode=chord-function&level=4&from=guide`
+- Chord functions — level 5 (minor keys) — `#/quizzes?mode=chord-function&level=5&from=guide`
+
+**Explore**
+
+- Scale library — C blues — `#/scales?root=C&type=blues&from=guide`
+- Chord library — Bm7♭5, the half-diminished — `#/chords?root=B&quality=half-diminished&from=guide`
+- Chord library — C6 — `#/chords?root=C&quality=major%206th&from=guide`
+- Chord library — B diminished 7th — `#/chords?root=B&quality=diminished%207th&from=guide`
+
 ### The ii–V–I: how jazz moves
 
 Jazz harmony strings dominant motion together: the ii chord leads to V, V resolves to I. The guide tones — each chord’s 3rd and 7th — are the two notes that carry the progression; voice-lead them smoothly and the harmony plays itself. Notice the roots: D to G to C is two falling fifths — one anticlockwise step each on the circle of fifths. That is dominant motion, and it is the engine under almost every jazz standard. Learn the drill in C and F first, then take it around the circle.
@@ -476,10 +740,6 @@ Play the white keys from D to D and you get Dorian — a minor scale with a brig
 - E Phrygian — all white keys from E — `#/scales?root=E&type=phrygian&from=guide`
 - B Locrian — all white keys from B — `#/scales?root=B&type=locrian&from=guide`
 - Quiz: name the scale type by ear — all eleven — `#/quizzes?mode=scale-type&level=6&from=guide`
-
-### Where to go from here
-
-Beyond this stage the priorities shift to tone, pedalling, dynamics and interpretation — things a microphone-based app cannot fully hear. Keep the daily technique routine, keep sight-reading a level below your pieces, and if you have not already, this is the point where working with a teacher (even occasionally) accelerates everything.
 
 ### A week at this stage (~60 min/day)
 
@@ -504,4 +764,134 @@ Beyond this stage the priorities shift to tone, pedalling, dynamics and interpre
 
 - You can sit down and play two contrasting pieces from memory, musically
 - ii–V–I voicings come out without thinking in at least four keys
+- You have kept one longer piece in your fingers for a month or more
+
+---
+
+## Stage 6 — Intermediate and beyond
+
+*≈ ABRSM Grade 5 and up*
+
+The last keys fall into place and the repertoire opens up: Bach inventions, a Mozart sonata, Satie, Grieg and Debussy. These are long-term pieces, so expect to live with one for weeks and to leave the hardest for later. There is no rush here and no finish line.
+
+### You're working towards
+
+- Play the remaining harmonic minor scales, so that no key feels foreign
+- Play a two-part invention with both voices equally clear
+- Comp a blues and play ii–V–I in flat keys
+- Hear borrowed and chromatic cadences, not just the four basic ones
+- Keep a small repertoire of finished pieces alive
+
+### Practice material
+
+The `#/...` paths are in-app links — open the app and paste one after its URL, or find the same item from the screen it names.
+
+**Technique**
+
+- G♯ harmonic minor scale — `#/practice?lesson=scale-G%23-harmonic-minor&from=guide`
+- B♭ harmonic minor scale — `#/practice?lesson=scale-Bb-harmonic-minor&from=guide`
+- E♭ harmonic minor scale — `#/practice?lesson=scale-Eb-harmonic-minor&from=guide`
+- F♯ major arpeggio (all black keys) — `#/practice?lesson=arpeggio-F%23-major&from=guide`
+- B♭ minor arpeggio — `#/practice?lesson=arpeggio-Bb-minor&from=guide`
+- ii–V–I in E♭ — `#/practice?lesson=jazz-251-Eb&from=guide`
+- 12-bar blues comping in B♭ — `#/practice?lesson=jazz-blues-comp-Bb&from=guide`
+
+**Pieces**
+
+- Gymnopédie No. 3 (Satie) — `#/songs?song=e-satie-gymnop-die-no-3&from=guide`
+- Gnossienne No. 1 (Satie) — `#/songs?song=e-satie-gnossienne-no-1&from=guide`
+- Invention No. 1 in C (Bach) — `#/songs?song=j-s-bach-invention-no-1-in-c-major-bwv-772&from=guide`
+- Sonata in C, K. 545 (Mozart) — `#/songs?song=mozart-k545&from=guide`
+- Pathétique — Adagio cantabile (Beethoven) — `#/songs?song=l-van-beethoven-pathetique-2nd-mvt-adagio-cantabile-opening&from=guide`
+- Clair de Lune (Debussy) — stretch piece — `#/songs?song=c-debussy-clair-de-lune-suite-bergamasque-l-75&from=guide`
+
+**Ear**
+
+- Intervals — level 6 (melodic and harmonic mixed) — `#/quizzes?mode=intervals&level=6&from=guide`
+- Chord qualities — level 6 (every quality, any inversion) — `#/quizzes?mode=chords&level=6&from=guide`
+- Cadences — level 6 (Phrygian and backdoor) — `#/quizzes?mode=cadence&level=6&from=guide`
+- Play it back — level 5 (minor positions) — `#/quizzes?mode=echo&level=5&from=guide`
+
+**Rhythm**
+
+- Rhythm — level 5 (keep sixteenths and 3/4 sharp) — `#/rhythm?level=5&from=guide`
+
+**Sight-reading**
+
+- Sight-reading — level 5 (hands together, a little every day) — `#/practice?sight=5&from=guide`
+
+### More at this stage
+
+**More technique**
+
+- G♯ natural minor scale — `#/practice?lesson=scale-G%23-natural-minor&from=guide`
+- E♭ natural minor scale — `#/practice?lesson=scale-Eb-natural-minor&from=guide`
+- B♭ natural minor scale — `#/practice?lesson=scale-Bb-natural-minor&from=guide`
+- G♯ minor arpeggio — `#/practice?lesson=arpeggio-G%23-minor&from=guide`
+- E♭ minor arpeggio — `#/practice?lesson=arpeggio-Eb-minor&from=guide`
+
+**More pieces**
+
+- Gnossienne No. 2 (Satie) — `#/songs?song=e-satie-gnossienne-no-2&from=guide`
+- Gnossienne No. 5 (Satie) — `#/songs?song=e-satie-gnossienne-no-5&from=guide`
+- Åse's Death, Op. 46 No. 2 (Grieg) — `#/songs?song=e-grieg-ases-death-op46-no2-opening&from=guide`
+- Homecoming, Op. 58 No. 4 (Grieg) — `#/songs?song=e-grieg-hjemkomst-homecoming-op-58-no-4&from=guide`
+- Inquiétude, Op. 100 No. 18 (Burgmüller) — `#/songs?song=j-f-f-burgmuller-inquietude-op-100-no-18&from=guide`
+- Blind Man's Buff, Op. 15 No. 3 (Schumann) — `#/songs?song=r-schumann-kinderszenen-op-15-no-3-hasche-mann&from=guide`
+- Mazurka, Op. 6 No. 1 (Chopin) — `#/songs?song=f-chopin-mazurka-op-6-no-1&from=guide`
+- Invention No. 13 in A minor (Bach) — `#/songs?song=j-s-bach-invention-no-13-in-a-minor-bwv-784&from=guide`
+- Pineapple Rag (Joplin) — `#/songs?song=s-joplin-pineapple-rag&from=guide`
+- Elite Syncopations (Joplin) — `#/songs?song=s-joplin-elite-syncopations&from=guide`
+- Bethena (Joplin) — `#/songs?song=s-joplin-bethena-concert-waltz&from=guide`
+- Gnossienne No. 4 (Satie) — `#/songs?song=e-satie-gnossienne-no-4&from=guide`
+- Gnossienne No. 6 (Satie) — `#/songs?song=e-satie-gnossienne-no-6&from=guide`
+- Invention No. 4 (Bach) — `#/songs?song=j-s-bach-invention-no-4-bwv-775-opening&from=guide`
+- Venetian Boat Song, Op. 19 No. 6 (Mendelssohn) — `#/songs?song=f-mendelssohn-bartholdy-songs-without-words-venetian-boat-song-op-19-no-6&from=guide`
+- The Seasons — August (Tchaikovsky) — `#/songs?song=p-i-tchaikovsky-the-seasons-august-harvest-op-37a-no-8&from=guide`
+- In the Hall of the Mountain King (Grieg) — `#/songs?song=e-grieg-in-the-hall-of-the-mountain-king&from=guide`
+- March of the Dwarfs, Op. 54 No. 3 (Grieg) — `#/songs?song=e-grieg-march-of-the-dwarfs-troldtog-op-54-no-3&from=guide`
+- The Entertainer — ragtime octaves (Joplin) — `#/songs?song=the-entertainer-stride&from=guide`
+- Première Arabesque (Debussy) — `#/songs?song=c-debussy-premi-re-arabesque&from=guide`
+- Deuxième Arabesque (Debussy) — `#/songs?song=c-debussy-deuxieme-arabesque&from=guide`
+
+**Ear**
+
+- Cadences — level 7 (Picardy and Neapolitan, in minor) — `#/quizzes?mode=cadence&level=7&from=guide`
+- Cadences — level 8 (adds the augmented sixth) — `#/quizzes?mode=cadence&level=8&from=guide`
+
+### Thinking in every key
+
+By now you know the parts: signatures, scales, chords and how they function. What is left is speed. Take one idea, such as a cadence or a ii–V–I, and name it in a new key each day before you play it. When naming is instant, transposing, accompanying and memorizing all get easier, because you are remembering one idea instead of a page of notes.
+
+- Quiz: name the major and minor pair — `#/quizzes?mode=key-signature&level=6&from=guide`
+- Quiz: circle leaps — two fifths away, and opposite keys — `#/quizzes?mode=circle-of-fifths&level=5&from=guide`
+- Quiz: the inner ring — minor keys around the circle — `#/quizzes?mode=circle-of-fifths&level=6&from=guide`
+- Quiz: stacked intervals on the staff — `#/quizzes?mode=interval-staff&level=6&from=guide`
+- Quiz: spell chords on all twelve roots — `#/quizzes?mode=chord-spelling&level=5&from=guide`
+- Quiz: chord functions in both modes — `#/quizzes?mode=chord-function&level=6&from=guide`
+
+### Where to go from here
+
+From here the priorities shift to tone, pedalling, dynamics and interpretation — things a microphone-based app cannot fully hear. Keep the daily technique routine, keep sight-reading a level below your pieces, and if you have not already, this is the point where working with a teacher (even occasionally) accelerates everything.
+
+### A week at this stage (~60 min/day)
+
+- 15 min — technique: one remote key a day, plus one you already know
+- 30 min — repertoire: one long-term piece in sections, then play through a finished one
+- 5 min — sight-reading, easier than your pieces
+- 5 min — ear training: cadences and mixed intervals
+- 5 min — Free Play: improvise over something you learned this week
+
+### Beyond the app
+
+- [Consider a human teacher](https://www.abrsm.org/en-gb/find-a-music-teacher) — From this stage on, occasional lessons (even monthly) catch technique problems an app cannot hear — posture, tension, tone. Worth it if you can.
+- [Josh Wright (YouTube)](https://www.youtube.com/@joshwrightpiano) — Concert pianist; deep dives on technique problems once you have the basics.
+- [ABRSM Piano syllabus](https://www.abrsm.org/en-gb/our-exams/piano-exams) — The graded exam repertoire lists this guide is aligned to — browse pieces at your stage even if you never sit an exam.
+- [RCM Piano syllabus](https://www.rcmusic.com/en/learning/academic-programs/certificate-program/piano) — The North American equivalent of ABRSM; its repertoire lists are a goldmine of level-appropriate pieces.
+- [IMSLP (Petrucci Music Library)](https://imslp.org) — Free public-domain sheet music — every classical piece in this app and thousands more.
+- [MuseScore](https://musescore.com) — Community sheet music; export MusicXML and import it into the Songs screen to practice with feedback.
+
+### Move on when…
+
+- You can open an unfamiliar score, judge whether it is within reach, and plan how to learn it
 - You are choosing your own repertoire — at which point you have outgrown this guide 🎉

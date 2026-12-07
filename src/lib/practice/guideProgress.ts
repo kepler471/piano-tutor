@@ -8,8 +8,7 @@ import type { PracticeRecord } from './history.svelte'
  *
  * - lessons:   the lesson id itself           (LessonPlayer)
  * - songs:     `song-${songId}`               (SongPlayer)
- * - quizzes:   `quiz-${mode}`                 (Quizzes — level lives in
- *              `segment` prose, so quiz links match on mode only)
+ * - quizzes:   `quiz-${mode}` with segment `Level ${level}`  (Quizzes)
  * - rhythm:    `rhythm-${patternId}` where pattern ids start `l${level}-`
  * - sight:     `sight-reading-L${level}-${seed}`  (sightread/generator)
  *
@@ -19,6 +18,15 @@ import type { PracticeRecord } from './history.svelte'
 export interface GuideLinkMatcher {
   ids?: string[]
   prefixes?: string[]
+  /** When set, the record's segment must equal this too (quiz levels). */
+  segment?: string
+}
+
+export type MatchableRecord = Pick<PracticeRecord, 'lessonId' | 'at'> & Partial<Pick<PracticeRecord, 'segment'>>
+
+export function matchesRecord(matcher: GuideLinkMatcher, r: MatchableRecord): boolean {
+  if (matcher.segment !== undefined && r.segment !== matcher.segment) return false
+  return !!(matcher.ids?.includes(r.lessonId) || matcher.prefixes?.some((p) => r.lessonId.startsWith(p)))
 }
 
 /** How to find a link's practice records — null for reference-only links. */
@@ -29,7 +37,7 @@ export function guideLinkMatcher(link: GuideLink): GuideLinkMatcher | null {
     case 'song':
       return { ids: [`song-${link.songId}`] }
     case 'quiz':
-      return { ids: [`quiz-${link.mode}`] }
+      return { ids: [`quiz-${link.mode}`], segment: `Level ${link.level}` }
     case 'rhythm':
       return { prefixes: [`rhythm-l${link.level}-`] }
     case 'sight':
@@ -54,14 +62,12 @@ export interface GuideItemStats {
 
 export function guideItemStats(
   link: GuideLink,
-  records: readonly Pick<PracticeRecord, 'lessonId' | 'at'>[],
+  records: readonly MatchableRecord[],
   now: Date,
 ): GuideItemStats | null {
   const matcher = guideLinkMatcher(link)
   if (!matcher) return null
-  const matches = records.filter(
-    (r) => matcher.ids?.includes(r.lessonId) || matcher.prefixes?.some((p) => r.lessonId.startsWith(p)),
-  )
+  const matches = records.filter((r) => matchesRecord(matcher, r))
   if (matches.length === 0) return { count: 0, lastAt: null, recent: false }
   // ISO timestamps order lexicographically.
   const lastAt = matches.reduce((a, b) => (a.at > b.at ? a : b)).at
