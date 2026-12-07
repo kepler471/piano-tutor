@@ -10,6 +10,8 @@ export interface PracticeRecord {
   kind?: 'lesson' | 'ear' | 'rhythm' | 'song'
   /** Quiz-style activities: questions answered correctly out of total. */
   score?: { correct: number; total: number }
+  /** Technique drills: evenness score 0..100 (practice/evenness.ts) */
+  evenness?: number
   /** ISO timestamp */
   at: string
 }

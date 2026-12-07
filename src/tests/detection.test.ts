@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { MonoTracker } from '../lib/audio/monoTracker'
 import { calibratedA4, frequencyToMidi, midiToFrequency, type NoteEvent } from '../lib/audio/noteEvents'
+import { arpeggioLessons } from '../lib/data/lessons/arpeggios'
+import { fiveFingerLessons } from '../lib/data/lessons/fiveFinger'
+import { hanon1Lesson } from '../lib/data/lessons/hanon1'
+import { scaleRoutineLessons } from '../lib/data/lessons/scaleRoutine'
+import type { LessonSegment } from '../lib/data/lessons/types'
+import { gradeEvenness } from '../lib/practice/evenness'
+import { GhostGate } from '../lib/practice/ghostGate'
+import { StepMatcher } from '../lib/practice/matcher'
 import { clusterOnsets } from '../lib/transcribe/cluster'
 
 const SAMPLE_RATE = 44100
@@ -339,5 +347,80 @@ describe('onset clustering (Tier A transcription)', () => {
     ])
     expect(clustered).toHaveLength(1)
     expect(clustered[0].midis).toEqual([60, 64])
+  })
+})
+
+/**
+ * The evenness grader trusts mic onset times. These drive real drills through
+ * the tracker at the live polling cadence, played legato (each note rings
+ * 60 ms into the next), and pin how small a stumble it can tell from jitter.
+ */
+describe('mic timing is precise enough to grade evenness', () => {
+  const all = [...fiveFingerLessons(), hanon1Lesson(), ...scaleRoutineLessons(), ...arpeggioLessons()]
+  const seg = (id: string, label: string): LessonSegment =>
+    all.find((l) => l.id === id)!.segments.find((s) => s.label === label)!
+
+  /** Plays a drill through tracker, ghost gate and matcher, as LessonPlayer does. */
+  function play(segment: LessonSegment, gapSec: number, late?: { index: number; sec: number }, overlap = 0.06) {
+    let t = 0.2
+    const starts = segment.steps.map((_, i) => {
+      if (i > 0) t += gapSec + (late?.index === i ? late.sec : 0)
+      return t
+    })
+    const audio = placeAt([
+      ...segment.steps.map((s, i) => {
+        const end = (starts[i + 1] ?? starts[i] + gapSec) + overlap
+        const note = synthNote(s.midis[0], end - starts[i])
+        // 20 ms damper release, so note ends do not click
+        const fade = Math.round(0.02 * SAMPLE_RATE)
+        for (let k = 0; k < fade; k++) note[note.length - 1 - k] *= k / fade
+        return { audio: note, atSec: starts[i] }
+      }),
+      { audio: silence(0.1), atSec: t + gapSec + 0.1 },
+    ])
+    const matcher = new StepMatcher(segment.steps, { lookahead: 2 })
+    const gate = new GhostGate()
+    const times: (number | null)[] = segment.steps.map(() => null)
+    for (const e of detectEvents(audio, FAST_HOP).filter((ev) => ev.kind === 'on')) {
+      const tMs = e.t * 1000
+      gate.expire(tMs).forEach((m) => matcher.onOnset(m))
+      const struckMs = gate.offer(e.midi, tMs, matcher.recognises(e.midi))
+      if (struckMs !== null && matcher.onOnset(e.midi).advanced) times[matcher.cursor - 1] = struckMs
+    }
+    expect({ done: matcher.done, mistakes: matcher.mistakes, skips: matcher.skips }).toEqual({
+      done: true,
+      mistakes: 0,
+      skips: 0,
+    })
+    return gradeEvenness(segment.steps, times, segment.hand as 'L' | 'R')!
+  }
+
+  describe.each([
+    ['five-finger-C', 'Right hand', 4],
+    ['scale-C-major', 'Right hand', 3],
+    ['scale-C-major', 'Left hand', 5],
+    ['scale-F#-major', 'LH · 2 octaves', 4],
+    ['hanon-1', 'Left hand', 20],
+    ['arpeggio-C-major', 'Right hand', 3],
+  ])('%s, %s', (id, label, index) => {
+    it.each([60, 72, 120])('hears an even run as even at %i notes a minute', (npm) => {
+      const r = play(seg(id, label), 60 / npm)
+      expect(r.spots).toEqual([])
+      expect(r.score).toBeGreaterThanOrEqual(93)
+    })
+
+    it('does not punish a heavier legato overlap (100 ms)', () => {
+      expect(play(seg(id, label), 60 / 90, undefined, 0.1).spots.filter((s) => s.stumble)).toEqual([])
+    })
+
+    it.each([
+      [72, 0.1],
+      [72, 0.3],
+      [120, 0.12],
+    ])('finds one late note at %i notes a minute (%f s late)', (npm, sec) => {
+      const r = play(seg(id, label), 60 / npm, { index, sec })
+      expect(r.spots.map((s) => [s.index, s.kind])).toEqual([[index, 'pause']])
+      expect(Math.abs(r.spots[0].deviationMs - sec * 1000)).toBeLessThanOrEqual(30)
+    })
   })
 })
