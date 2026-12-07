@@ -132,6 +132,19 @@ WASM — dynamically imported, fully offline against vendored model files).
   RhythmTrainer, LessonPlayer and SongPlayer (metronome on; suppressed on laggy `mic-poly`).
   `songPrefs.svelte.ts` persists per-song practice tempo; `songSteps.ts` also owns the
   `bars=3-6` URL-param helpers for arbitrary measure-range practice.
+- Technique drills (`practice/technique.ts` lists the methods; all rules pure, tested in
+  `src/tests/technique.test.ts`):
+  - `evenness.ts` compares each gap with the median of its neighbours (no metronome needed) and
+    names trouble spots. Only a `stumble` (25% off) spoils a run; smaller spots are just shown.
+    Thresholds are pinned by the mic-timing tests in `detection.test.ts` — tune them there.
+    One-hand parts only: mic chord detection is too late to time hands together.
+  - `ghostGate.ts` holds unexpected mono notes for 150 ms, because a legato overlap reads as a
+    brief wrong pitch. A dropped ghost supplies the real note's onset time.
+  - `mastery.ts` / `mastery.svelte.ts` (`piano-tutor.mastery`, keyed lesson id + part label, so
+    renaming a label loses progress): hints fade over four stages, then the first attempt on a
+    later day is the cold test. Computer-keyboard runs never count.
+  - `spotWorkout.ts` + `SpotWorkout.svelte`: slow-to-fast loop around one spot, URL-backed
+    (`?part=1&spot=0-5&pace=75`).
 - `src/lib/data/lessons/` — practice content (five-finger, Hanon No. 1, scale routine incl.
   melodic minors, chromatic, contrary motion, arpeggios in all 24 keys, I–IV–V–I cadences
   (poly), jazz, generated sight-reading melodies).

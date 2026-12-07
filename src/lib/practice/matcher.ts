@@ -84,6 +84,16 @@ export class StepMatcher {
     return this.steps.flatMap((s, i) => (this.results[i] === 'skipped' ? s.midis : []))
   }
 
+  /** Would `onOnset(midi)` be accepted (directly or by lookahead) right now? */
+  recognises(midi: number): boolean {
+    if (this.done || this.current!.midis.includes(midi)) return true
+    for (let d = 1; d <= this.lookahead; d++) {
+      if ((this.steps[this.cursor + d - 1]?.midis.length ?? 1) > 1) return false
+      if (this.steps[this.cursor + d]?.midis.includes(midi)) return true
+    }
+    return false
+  }
+
   onOnset(midi: number): OnsetOutcome {
     if (this.done) return { advanced: false, wrong: false, done: true }
     if (this.current!.midis.includes(midi)) return this.collect(midi)

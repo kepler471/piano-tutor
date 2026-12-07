@@ -33,11 +33,12 @@ export function hanon1Lesson(): Lesson {
     title: 'Hanon No. 1 (ascending, 8 bars)',
     method: 'Hanon',
     description:
-      'The first exercise from Hanon’s “The Virtuoso Pianist”. A repeating pattern that climbs one step per bar — it stretches the weak fingers (4 and 5) and builds evenness.',
+      'The first exercise from Hanon’s “The Virtuoso Pianist”. A repeating pattern that climbs one step per bar — use it to practice even timing, especially with fingers 4 and 5.',
     tips: [
       'The same fingering repeats every bar: RH 1-2-3-4-5-4-3-2.',
-      'Lift each finger cleanly; no two keys held at once.',
+      'Release each key as the next one sounds. Keep your fingers close to the keys; lifting them high adds tension.',
       'Start at 60 BPM and only speed up when every note is even.',
+      'Stop and shake out your hand if your wrist or forearm tightens.',
     ],
     detectionMode: 'mono',
     keySignature: 'C',

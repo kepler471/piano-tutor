@@ -5,6 +5,9 @@
   import { METHOD_GUIDE_STAGE } from '../lib/data/guide'
   import { METHOD_CHORD_UNIT } from '../lib/data/chordPath'
   import { allLessons, type Lesson } from '../lib/data/lessons'
+  import { partKey } from '../lib/practice/mastery'
+  import { mastery } from '../lib/practice/mastery.svelte'
+  import { isTechnique } from '../lib/practice/technique'
   import { getProgress, recordRun, setLevel, STREAK_TO_LEVEL_UP } from '../lib/practice/progress.svelte'
   import { makeSightReading, SIGHT_LEVELS, type SightLevel } from '../lib/sightread/generator'
   import { matchLesson } from '../lib/voice/parser'
@@ -44,6 +47,19 @@
   function openLesson(lesson: Lesson) {
     navigate('/practice', withFrom({ lesson: lesson.id }))
   }
+
+  const dueTests = $derived(
+    lessons.filter(isTechnique).flatMap((lesson) =>
+      lesson.segments.flatMap((s, i) =>
+        mastery.testDue(partKey(lesson.id, s.label)) ? [{ lesson, label: s.label, part: String(i + 1) }] : [],
+      ),
+    ),
+  )
+
+  const learnedParts = (lesson: Lesson): number =>
+    isTechnique(lesson)
+      ? lesson.segments.filter((s) => mastery.get(partKey(lesson.id, s.label)).learnedOn).length
+      : 0
 
   function exitLesson() {
     navigate('/practice', withFrom())
@@ -204,6 +220,24 @@
       wrong notes flash red and the lesson waits for you.
     </p>
 
+    {#if dueTests.length}
+      <h2 class="method">Cold tests due</h2>
+      <p class="hint">
+        You had these from memory on an earlier day. Your first try today is the test, so do them before you warm up.
+      </p>
+      <div class="lesson-grid">
+        {#each dueTests as t (partKey(t.lesson.id, t.label))}
+          <button
+            class="lesson-tile"
+            onclick={() => navigate('/practice', withFrom({ lesson: t.lesson.id, part: t.part }))}
+          >
+            <strong>🧊 {t.lesson.title}</strong>
+            <span>{t.label}</span>
+          </button>
+        {/each}
+      </div>
+    {/if}
+
     <label class="key-filter">
       Key:
       <select bind:value={keyFilter}>
@@ -229,6 +263,9 @@
           <button class="lesson-tile" onclick={() => openLesson(lesson)}>
             <strong>{lesson.title}</strong>
             <span>{lesson.segments.length} part{lesson.segments.length > 1 ? 's' : ''} · ♩= {lesson.tempoBpm}</span>
+            {#if learnedParts(lesson) > 0}
+              <span>🏅 {learnedParts(lesson)} of {lesson.segments.length} learned</span>
+            {/if}
           </button>
         {/each}
       </div>

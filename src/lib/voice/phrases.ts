@@ -24,6 +24,7 @@ export const SCOPE_PHRASES: Record<string, string[]> = {
   'Chords': ['show me d minor seventh', 'first inversion', 'block / arpeggio', 'check my chord'],
   'Practice': ['practice five finger', 'finger exercise', 'sight reading', 'new melody', 'back to lessons'],
   'Lesson': ['demo', 'restart', 'next part', 'metronome on at eighty', 'slower / faster', 'start listening'],
+  'Workout': ['restart', 'start listening', 'back to lessons'],
   'Free Play': ['melody mode / chord mode', 'start listening', 'record at one hundred', 'stop recording', 'clear', 'copy the notes'],
   'Guide': ['show stage two', 'open stage four'],
   'Chord Path': ['show unit two', 'open unit five'],
