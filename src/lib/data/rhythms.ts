@@ -550,3 +550,12 @@ export function patternToNotation(pattern: RhythmPattern): { events: NotationEve
   if (cursor < total - 1e-6) pushRests(cursor, total)
   return { events, noteIndices }
 }
+
+/** The level's pattern with the fewest logged runs (the earliest one on a tie). */
+export function leastPracticedPattern(
+  level: RhythmPattern['level'],
+  records: readonly { lessonId: string }[],
+): RhythmPattern {
+  const runs = (p: RhythmPattern) => records.filter((r) => r.lessonId === `rhythm-${p.id}`).length
+  return RHYTHM_PATTERNS.filter((p) => p.level === level).reduce((a, b) => (runs(b) < runs(a) ? b : a))
+}

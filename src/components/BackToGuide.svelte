@@ -3,12 +3,13 @@
 
   /**
    * Breadcrumb back to the curriculum the user came from, shown only when
-   * they arrived via a deep link (?from=guide or ?from=chord-path). Plain
+   * they arrived via a deep link (?from=guide, chord-path or path). Plain
    * hash link — browser back works the same way.
    */
   const SOURCES: Record<string, { href: string; label: string }> = {
     guide: { href: '#/guide', label: '← Back to the learning guide' },
     'chord-path': { href: '#/chord-path', label: '← Back to the chord path' },
+    path: { href: '#/path', label: '← Back to your learning path' },
   }
   const source = $derived(SOURCES[currentParams().from ?? ''])
 </script>

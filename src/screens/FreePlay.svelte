@@ -1,4 +1,5 @@
 <script lang="ts">
+  import BackToGuide from '../components/BackToGuide.svelte'
   import { Note } from 'tonal'
   import InputPicker from '../components/InputPicker.svelte'
   import PianoKeyboard from '../components/PianoKeyboard.svelte'
@@ -140,6 +141,7 @@
 </script>
 
 <section>
+  <BackToGuide />
   <h1>Free Play</h1>
   <p class="hint">
     Play anything — pressed keys light up below and what you play is written to the staff.

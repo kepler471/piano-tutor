@@ -59,7 +59,7 @@
   .voice-hud {
     position: fixed;
     right: 16px;
-    bottom: 16px;
+    bottom: calc(16px + var(--path-bar-height, 0px));
     z-index: 20;
     max-width: 340px;
     background: #fff;

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import BackToGuide from '../components/BackToGuide.svelte'
   import { Note } from 'tonal'
   import MicButton from '../components/MicButton.svelte'
   import PianoKeyboard from '../components/PianoKeyboard.svelte'
@@ -88,6 +89,7 @@
 </script>
 
 <section>
+  <BackToGuide />
   <h1>Note Detector</h1>
   <p class="hint">
     Play a single note on your piano — the app shows what it hears. This screen detects one note at

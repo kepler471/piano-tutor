@@ -8,6 +8,7 @@
 export const SCOPE_PHRASES: Record<string, string[]> = {
   'Anywhere': [
     'open scales / chords / practice / free play / tuner',
+    'open the learning path',
     'go home',
     'start the metronome at ninety',
     'metronome off',
