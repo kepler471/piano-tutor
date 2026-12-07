@@ -7,7 +7,11 @@
    * The player's own verdict on an activity. Always enabled: what the
    * microphone did or didn't hear has no say here.
    */
-  let { item, onrated }: { item: PathItem; onrated?: () => void } = $props()
+  let {
+    item,
+    onrated,
+    doneLabel = "Got it — what's next? →",
+  }: { item: PathItem; onrated?: () => void; doneLabel?: string } = $props()
 
   const RATINGS: PathRating[] = [1, 2, 3, 4]
   const days = $derived(item.reviewable ? previewIntervals(learningPath.state, item, new Date()) : null)
@@ -34,7 +38,7 @@
       </button>
     {/each}
   {:else}
-    <button class="primary" onclick={() => rate(3)}>Got it — what's next? →</button>
+    <button class="primary" onclick={() => rate(3)}>{doneLabel}</button>
   {/if}
 </div>
 

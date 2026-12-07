@@ -1,6 +1,6 @@
 import type { QuizModeId } from '../quiz/modes'
 import { CHORD_UNITS, METHOD_CHORD_UNIT } from './chordPath'
-import { GUIDE_STAGES, guideHref, theoryItemId, type GuideLink, type TheorySection } from './guide'
+import { GUIDE_STAGES, guideHref, theoryItemId, type GuideLink, type GuideSource, type TheorySection } from './guide'
 import { allLessons } from './lessons'
 
 /**
@@ -152,8 +152,16 @@ export function buildLearningPath(): PathItem[] {
 
 export const LEARNING_PATH: readonly PathItem[] = buildLearningPath()
 
+const itemByHref = new Map(LEARNING_PATH.flatMap((i) => (i.link ? [[guideHref(i.link), i] as const] : [])))
+
+/**
+ * The path item that opens the same thing as a guide or chord-path link. Compared
+ * by target, so rating one scale doesn't tick the others of its type.
+ */
+export const pathItemForLink = (link: GuideLink): PathItem | undefined => itemByHref.get(guideHref(link))
+
 /** Where Start goes: the activity's own screen, or the path's reading page. */
-export function pathItemHref(item: PathItem): string {
+export function pathItemHref(item: PathItem, source: GuideSource = 'path'): string {
   const link: GuideLink = item.link ?? { kind: 'route', route: `/path?read=${encodeURIComponent(item.id)}`, label: item.title }
-  return guideHref(link, 'path')
+  return guideHref(link, source)
 }

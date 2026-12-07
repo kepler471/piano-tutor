@@ -1,5 +1,6 @@
 import type { GuideLink } from '../data/guide'
 import type { PracticeRecord } from './history.svelte'
+import type { PathEntry } from './pathScheduler'
 
 /**
  * Derive per-guide-link practice indicators from the history log. The guide
@@ -51,6 +52,7 @@ export function guideLinkMatcher(link: GuideLink): GuideLinkMatcher | null {
 }
 
 const RECENT_DAYS = 7
+const isRecent = (at: string, now: Date) => now.getTime() - new Date(at).getTime() < RECENT_DAYS * 24 * 60 * 60 * 1000
 
 export interface GuideItemStats {
   count: number
@@ -71,6 +73,25 @@ export function guideItemStats(
   if (matches.length === 0) return { count: 0, lastAt: null, recent: false }
   // ISO timestamps order lexicographically.
   const lastAt = matches.reduce((a, b) => (a.at > b.at ? a : b)).at
-  const recent = now.getTime() - new Date(lastAt).getTime() < RECENT_DAYS * 24 * 60 * 60 * 1000
-  return { count: matches.length, lastAt, recent }
+  return { count: matches.length, lastAt, recent: isRecent(lastAt, now) }
+}
+
+export interface LinkBadge {
+  /** Recorded runs; 0 when the only evidence is the player's own rating. */
+  count: number
+  lastAt: string | null
+  recent: boolean
+}
+
+/**
+ * The ✓ on a link: earned by a recorded run or by the player's own rating on
+ * the learning path, so a run the microphone never completed still counts.
+ */
+export function linkBadge(stats: GuideItemStats | null, entry: PathEntry | undefined, now: Date): LinkBadge | null {
+  const count = stats?.count ?? 0
+  const rated = entry?.last !== undefined
+  if (count === 0 && !rated) return null
+  const ratedAt = (rated && entry.doneAt) || ''
+  const lastAt = [stats?.lastAt ?? '', ratedAt].sort()[1] || null
+  return { count, lastAt, recent: lastAt !== null && isRecent(lastAt, now) }
 }

@@ -10,7 +10,7 @@ export type Intent =
   | { kind: 'wake' } // wake word alone — "Yes?" + armed window
   | {
       kind: 'navigate'
-      route: '/' | '/path' | '/guide' | '/chord-path' | '/scales' | '/chords' | '/circle' | '/practice' | '/ear' | '/quizzes' | '/rhythm' | '/songs' | '/play' | '/tuner'
+      route: '/' | '/path' | '/guide' | '/theory' | '/chord-path' | '/scales' | '/chords' | '/circle' | '/practice' | '/ear' | '/quizzes' | '/rhythm' | '/songs' | '/play' | '/tuner'
     }
   | { kind: 'show-stage'; stage: number } // "show stage two" — guide (cross-screen capable)
   | { kind: 'show-unit'; unit: number } // "show unit two" — chord path (cross-screen capable)
@@ -51,6 +51,7 @@ export const SCREEN_NAME_FOR_ROUTE: Record<string, string> = {
   '/': 'Home',
   '/path': 'your Learning Path',
   '/guide': 'the Guide',
+  '/theory': 'Theory',
   '/chord-path': 'the Chord Path',
   '/quizzes': 'Quizzes',
   '/ear': 'Ear Training',

@@ -18,6 +18,7 @@ export const SCREENS = [
   { route: '/', label: 'Home', inGuide: false },
   { route: '/path', label: 'Learning Path', inGuide: false },
   { route: '/guide', label: 'Guide', inGuide: false },
+  { route: '/theory', label: 'Theory', inGuide: false },
   { route: '/chord-path', label: 'Chord Path' },
   { route: '/scales', label: 'Scales' },
   { route: '/chords', label: 'Chords' },

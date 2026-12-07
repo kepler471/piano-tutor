@@ -8,6 +8,7 @@
   import Home from './screens/Home.svelte'
   import LearningPathScreen from './screens/LearningPathScreen.svelte'
   import GuideScreen from './screens/GuideScreen.svelte'
+  import TheoryScreen from './screens/TheoryScreen.svelte'
   import ChordPathScreen from './screens/ChordPathScreen.svelte'
   import ScalesLibrary from './screens/ScalesLibrary.svelte'
   import CircleOfFifths from './screens/CircleOfFifths.svelte'
@@ -24,6 +25,7 @@
     '/': Home,
     '/path': LearningPathScreen,
     '/guide': GuideScreen,
+    '/theory': TheoryScreen,
     '/chord-path': ChordPathScreen,
     '/scales': ScalesLibrary,
     '/chords': ChordsLibrary,

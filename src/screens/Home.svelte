@@ -24,6 +24,11 @@
       desc: 'The whole map: six stages from first notes to intermediate playing, with everything in the app placed where it fits.',
     },
     {
+      route: '/theory',
+      title: 'Theory',
+      desc: 'Every theory lesson and short text in one list, with a mark on the ones you have read.',
+    },
+    {
       route: '/chord-path',
       title: 'Chord Path',
       desc: 'A guided course on chords: build them, connect them, learn why progressions work, and end up accompanying songs from chord symbols.',

@@ -3,8 +3,9 @@
   import GlossText from '../components/GlossText.svelte'
   import LinkChips from '../components/LinkChips.svelte'
   import NextUpCard from '../components/NextUpCard.svelte'
+  import PathRatingButtons from '../components/PathRatingButtons.svelte'
   import TheoryLessonView from '../components/TheoryLessonView.svelte'
-  import { GUIDE_STAGES, guideHref, type GuideLink } from '../lib/data/guide'
+  import { GUIDE_STAGES, guideHref, type GuideLink, type GuideSource } from '../lib/data/guide'
   import { LEARNING_PATH, pathItemHref, STRAND_LABELS, type PathItem } from '../lib/data/learningPath'
   import { learningPath } from '../lib/practice/learningPath.svelte'
   import { dueItems, RATING_LABELS, stageProgress } from '../lib/practice/pathScheduler'
@@ -12,6 +13,19 @@
 
   // Theory is read right here (?read=<item id>); everything else has a screen.
   const reading = $derived(learningPath.item(currentParams().read ?? ''))
+
+  const SOURCES: readonly string[] = ['guide', 'chord-path', 'theory'] satisfies GuideSource[]
+  const from = $derived(currentParams().from ?? '')
+  const source = $derived(SOURCES.includes(from) ? (from as GuideSource) : 'path')
+
+  // PathBar asks for the rating when this is the current activity. Otherwise
+  // it is given on the page, wherever the page was opened from.
+  const inPathBar = $derived(from === 'path' && learningPath.active?.id === reading?.id)
+  let saved = $state(false)
+  $effect(() => {
+    void reading?.id
+    saved = false
+  })
 
   const path = $derived(learningPath.state)
   const progress = $derived(stageProgress(LEARNING_PATH, path, path.stage))
@@ -34,13 +48,17 @@
   }
 </script>
 
+{#snippet back()}
+  {#if from}
+    <BackToGuide />
+  {:else}
+    <p class="back"><a href="#/path">← Back to your learning path</a></p>
+  {/if}
+{/snippet}
+
 <section>
   {#if reading?.theory}
-    {#if currentParams().from}
-      <BackToGuide />
-    {:else}
-      <p class="back"><a href="#/path">← Back to your learning path</a></p>
-    {/if}
+    {@render back()}
     <h1>{reading.title}</h1>
     {#if reading.theory.lesson}
       {#key reading.id}
@@ -57,10 +75,18 @@
       {/if}
       {#if reading.theory.links.length}
         <p class="hint">Try it out:</p>
-        <LinkChips links={reading.theory.links} href={(l: GuideLink) => guideHref(l, 'path')} />
+        <LinkChips links={reading.theory.links} href={(l: GuideLink) => guideHref(l, source)} />
       {/if}
-      {#if learningPath.active?.id !== reading.id}
-        <p><button class="ghost" onclick={() => start(reading)}>Mark this as what I'm working on</button></p>
+      {#if saved}
+        <p class="body" role="status">✓ Marked as read.</p>
+        {@render back()}
+      {:else if !inPathBar}
+        <p class="hint">
+          {reading.reviewable
+            ? 'Finished reading? Say how well you know it, and your learning path will bring it back then.'
+            : 'Finished reading?'}
+        </p>
+        <PathRatingButtons item={reading} doneLabel="Mark as read" onrated={() => (saved = true)} />
       {/if}
     </div>
   {:else}

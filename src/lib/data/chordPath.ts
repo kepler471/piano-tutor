@@ -11,7 +11,7 @@ import { guideHref, type ExternalResource, type GuideLink, type TheorySection } 
  * src/tests/chordPath.test.ts.
  *
  * The `practice` and `check` lists hold only completable material (lessons
- * and quizzes — things that earn a ✓ from practice history); browse/reference
+ * and quizzes — things that can earn a ✓ from practice history); browse/reference
  * links live inside theory sections.
  */
 

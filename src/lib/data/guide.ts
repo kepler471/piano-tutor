@@ -87,8 +87,8 @@ export interface GuideStage {
   moveOnWhen: string[]
 }
 
-/** Curricula that link out to practice material and want a breadcrumb back. */
-export type GuideSource = 'guide' | 'chord-path' | 'path'
+/** Curricula and lists that link out to material and want a breadcrumb back. */
+export type GuideSource = 'guide' | 'chord-path' | 'path' | 'theory'
 
 /**
  * Hash href for a guide link, e.g. '#/practice?lesson=scale-C-major&from=guide'.

@@ -91,6 +91,8 @@ describe('navigation', () => {
     ['piano open the learning path', '/path'],
     ['piano open the guide', '/guide'],
     ['piano show me the learning guide', '/guide'],
+    ['piano open theory', '/theory'],
+    ['piano show me the music theory page', '/theory'],
     ['piano ear training', '/ear'],
     ['piano open songs', '/songs'],
     ['piano rhythm trainer', '/rhythm'],
