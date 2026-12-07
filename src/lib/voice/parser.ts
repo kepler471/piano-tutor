@@ -189,6 +189,8 @@ const NAV_TARGETS: [string, Intent & { kind: 'navigate' }][] = [
   ['learning path', { kind: 'navigate', route: '/path' }],
   ['guide', { kind: 'navigate', route: '/guide' }],
   ['learning guide', { kind: 'navigate', route: '/guide' }],
+  ['theory', { kind: 'navigate', route: '/theory' }],
+  ['music theory', { kind: 'navigate', route: '/theory' }],
   ['chord path', { kind: 'navigate', route: '/chord-path' }],
   ['scales', { kind: 'navigate', route: '/scales' }],
   ['chords', { kind: 'navigate', route: '/chords' }],
@@ -415,7 +417,7 @@ export function buildGrammar(lessons: { title: string; method: string }[]): stri
     hey okay ok
     go to open show me the a an of screen page
     home scales chords circle fifths practice free play tuner note detector
-    guide learning stage stages unit units path ear training rhythm songs quizzes
+    guide learning music theory stage stages unit units path ear training rhythm songs quizzes
     start stop turn off on cancel quiet be help what can i say you do commands
     metronome tempo speed at set slower faster slow down up
     record recording clear copy notes score

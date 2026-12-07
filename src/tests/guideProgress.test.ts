@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { GUIDE_STAGES, type GuideLink } from '../lib/data/guide'
 import { leastPracticedPattern, RHYTHM_PATTERNS } from '../lib/data/rhythms'
-import { guideItemStats, guideLinkMatcher } from '../lib/practice/guideProgress'
+import { LEARNING_PATH, pathItemForLink } from '../lib/data/learningPath'
+import { guideItemStats, guideLinkMatcher, linkBadge } from '../lib/practice/guideProgress'
 import { makeSightReading } from '../lib/sightread/generator'
 
 const NOW = new Date('2026-07-09T18:00:00Z')
@@ -93,6 +94,34 @@ describe('guideItemStats', () => {
 
   it('returns null for reference-only links', () => {
     expect(guideItemStats({ kind: 'route', route: '/circle', label: 'Circle' }, [], NOW)).toBeNull()
+  })
+})
+
+describe('linkBadge', () => {
+  const none = { count: 0, lastAt: null, recent: false }
+  const at = (daysAgo: number) => rec('', daysAgo).at
+
+  it('needs a recorded run or a rating', () => {
+    expect(linkBadge(none, undefined, NOW)).toBeNull()
+    expect(linkBadge(null, { snoozedUntil: at(0) }, NOW)).toBeNull()
+    expect(linkBadge(none, { retired: true }, NOW)).toBeNull()
+  })
+
+  it('a rating is enough without any recorded run', () => {
+    expect(linkBadge(none, { last: 1, doneAt: at(1) }, NOW)).toEqual({ count: 0, lastAt: at(1), recent: true })
+  })
+
+  it('uses whichever was later', () => {
+    const run = { count: 2, lastAt: at(20), recent: false }
+    expect(linkBadge(run, undefined, NOW)).toEqual(run)
+    expect(linkBadge(run, { last: 3, doneAt: at(2) }, NOW)).toEqual({ count: 2, lastAt: at(2), recent: true })
+    expect(linkBadge(run, { last: 3, doneAt: at(30) }, NOW)).toEqual(run)
+  })
+
+  it('finds the path item for every practice link, and only the exact scale that was rated', () => {
+    for (const item of LEARNING_PATH) if (item.link) expect(pathItemForLink(item.link)).toBe(item)
+    const scale = LEARNING_PATH.flatMap((i) => (i.link?.kind === 'scale' ? [i.link] : []))[0]
+    expect(pathItemForLink({ ...scale, root: scale.root === 'B' ? 'C' : 'B' })).toBeUndefined()
   })
 })
 

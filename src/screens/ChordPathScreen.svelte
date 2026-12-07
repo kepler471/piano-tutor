@@ -10,6 +10,7 @@
 <script lang="ts">
   import GlossText from '../components/GlossText.svelte'
   import LinkChips from '../components/LinkChips.svelte'
+  import ReadMark from '../components/ReadMark.svelte'
   import { chordPathHref } from '../lib/data/chordPath'
   import { SCOPE_PHRASES } from '../lib/voice/phrases'
   import { registerVoiceCommands } from '../lib/voice/voice.svelte'
@@ -53,7 +54,7 @@
     Everything about chords, in order: what they are, how they connect, why progressions work,
     and how to accompany real songs from chord symbols. Each unit pairs a little theory with
     drills you can play right now — work top to bottom, and use the check quizzes as your gate
-    to the next unit. A green ✓ marks material you've already practiced.
+    to the next unit. A green ✓ marks what you've practiced, rated or read.
   </p>
   <p class="hint">
     The units build on each other more strictly than the learning guide's stages do — inversions
@@ -76,7 +77,7 @@
 
           {#each unit.theory as section (section.title)}
             <div class="theory">
-              <h3>{section.title}</h3>
+              <h3>{section.title} <ReadMark owner={unit.id} {section} /></h3>
               <p><GlossText text={section.body} /></p>
               {#if section.links.length}
                 <LinkChips links={section.links} href={chordPathHref} />

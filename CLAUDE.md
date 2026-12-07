@@ -163,7 +163,7 @@ WASM — dynamically imported, fully offline against vendored model files).
   **The guide must cover the whole app**: the same test fails if any lesson, catalog song, quiz
   level, rhythm/sight level, scale type, chord quality or screen has no place in a stage. New
   content goes in a stage's core lists, or in `guideMore.ts` ("More at this stage").
-  Deliberately static data — GuideScreen derives "practiced ✓" badges from history via
+  Deliberately static data — the ✓ badges come from history and the player's path ratings via
   `practice/guideProgress.ts`; never add tracking to the guide data itself.
 - Learning path (`/path`, plus the "Next up" card on Home) — suggests one activity at a time.
   `src/lib/data/learningPath.ts` derives the items from the guide stages and chord-path theory
@@ -181,6 +181,10 @@ WASM — dynamically imported, fully offline against vendored model files).
   theory texts these are `reviewable`; a review shows the questions first. Music is one string in the
   notation defined in `music.ts`, which yields the score, the playback and the notes to play
   (repeats and endings are followed; `left` adds a second hand, for listening only).
+  `/theory` (`TheoryScreen.svelte`) lists every theory page, derived from `LEARNING_PATH`. Theory
+  pages are rated on the page itself unless `PathBar` is already asking; opening one from the guide or
+  `/theory` doesn't make it the active path item. `ReadMark.svelte` shows the same mark in the guide and
+  chord path.
   Authoring rules (`src/tests/theoryLessons.test.ts`): 800+ words of reading, `[1]` references must
   match `sources`, and `sources` lists only pages actually read while writing. Never rename a section
   title: its path id is persisted.

@@ -10,6 +10,7 @@
 <script lang="ts">
   import GlossText from '../components/GlossText.svelte'
   import LinkChips from '../components/LinkChips.svelte'
+  import ReadMark from '../components/ReadMark.svelte'
   import { guideHref, theoryLessonLink, type GuideLink, type GuideStage } from '../lib/data/guide'
   import { SCOPE_PHRASES } from '../lib/voice/phrases'
   import { registerVoiceCommands } from '../lib/voice/voice.svelte'
@@ -65,8 +66,8 @@
   <p class="hint">
     A path from your first notes to intermediate playing, using everything in this app —
     and pointing to the outside learning worth adding along the way. There is nothing to unlock:
-    read a stage, practice from it, and move on when it feels secure. A green ✓ marks material
-    you've already practiced. Would you rather be told what to do next?
+    read a stage, practice from it, and move on when it feels secure. A green ✓ marks what
+    you've practiced, rated or read. Would you rather be told what to do next?
     <a href="#/path">Open the learning path →</a>
   </p>
   <p class="hint">
@@ -117,7 +118,7 @@
 
           {#each stage.theory as section (section.title)}
             <div class="theory">
-              <h3>{section.title}</h3>
+              <h3>{section.title} <ReadMark owner={stage.id} {section} /></h3>
               <p><GlossText text={section.body} /></p>
               {#if section.lesson}
                 {@const full = theoryLessonLink(stage.id, section)}
