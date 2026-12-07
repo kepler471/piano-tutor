@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { Component } from 'svelte'
+  import { SCREENS, screenRoute, type ScreenRoute } from './lib/screens'
   import { currentRoute, navigate } from './router.svelte'
   import PathBar from './components/PathBar.svelte'
   import VoiceButton from './components/VoiceButton.svelte'
@@ -18,29 +20,30 @@
   import Tuner from './screens/Tuner.svelte'
   import Settings from './screens/Settings.svelte'
 
-  const links = [
-    { route: '/', label: 'Home' },
-    { route: '/path', label: 'Learning Path' },
-    { route: '/guide', label: 'Guide' },
-    { route: '/chord-path', label: 'Chord Path' },
-    { route: '/scales', label: 'Scales' },
-    { route: '/chords', label: 'Chords' },
-    { route: '/circle', label: 'Circle of 5ths' },
-    { route: '/practice', label: 'Practice' },
-    { route: '/quizzes', label: 'Quizzes' },
-    { route: '/rhythm', label: 'Rhythm' },
-    { route: '/songs', label: 'Songs' },
-    { route: '/play', label: 'Free Play' },
-    { route: '/tuner', label: 'Note Detector' },
-    { route: '/settings', label: '⚙︎' },
-  ]
+  const components: Record<ScreenRoute, Component> = {
+    '/': Home,
+    '/path': LearningPathScreen,
+    '/guide': GuideScreen,
+    '/chord-path': ChordPathScreen,
+    '/scales': ScalesLibrary,
+    '/chords': ChordsLibrary,
+    '/circle': CircleOfFifths,
+    '/practice': Practice,
+    '/quizzes': Quizzes,
+    '/rhythm': RhythmTrainer,
+    '/songs': Songs,
+    '/play': FreePlay,
+    '/tuner': Tuner,
+    '/settings': Settings,
+  }
 
   const route = $derived(currentRoute())
+  const Screen = $derived(components[screenRoute(route) ?? '/'])
 </script>
 
 <nav>
   <span class="brand">🎹 Piano Tutor</span>
-  {#each links as l (l.route)}
+  {#each SCREENS as l (l.route)}
     <button class="nav-link" class:active={route === l.route} onclick={() => navigate(l.route)}>
       {l.label}
     </button>
@@ -49,35 +52,7 @@
 </nav>
 
 <main>
-  {#if route === '/path'}
-    <LearningPathScreen />
-  {:else if route === '/guide'}
-    <GuideScreen />
-  {:else if route === '/chord-path'}
-    <ChordPathScreen />
-  {:else if route === '/scales'}
-    <ScalesLibrary />
-  {:else if route === '/chords'}
-    <ChordsLibrary />
-  {:else if route === '/circle'}
-    <CircleOfFifths />
-  {:else if route === '/practice'}
-    <Practice />
-  {:else if route === '/quizzes' || route === '/ear'}
-    <Quizzes />
-  {:else if route === '/rhythm'}
-    <RhythmTrainer />
-  {:else if route === '/songs'}
-    <Songs />
-  {:else if route === '/play'}
-    <FreePlay />
-  {:else if route === '/tuner'}
-    <Tuner />
-  {:else if route === '/settings'}
-    <Settings />
-  {:else}
-    <Home />
-  {/if}
+  <Screen />
 </main>
 
 <PathBar />
