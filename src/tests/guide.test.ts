@@ -7,6 +7,7 @@ import { RHYTHM_PATTERNS } from '../lib/data/rhythms'
 import { SONG_CATALOG } from '../lib/data/songs/catalog'
 import { QUIZ_LEVEL_COUNTS } from '../lib/quiz/modes'
 import { parseRoute } from '../lib/routing'
+import { SCREENS, screenRoute } from '../lib/screens'
 import { SIGHT_LEVELS } from '../lib/sightread/generator'
 import { CHORD_QUALITIES, getChord } from '../lib/theory/chords'
 import { getScale, SCALE_TYPES } from '../lib/theory/scales'
@@ -16,23 +17,6 @@ import { getScale, SCALE_TYPES } from '../lib/theory/scales'
  * real content, so guide authoring mistakes fail CI instead of producing
  * dead links in the app.
  */
-
-const KNOWN_ROUTES = new Set([
-  '/',
-  '/guide',
-  '/chord-path',
-  '/scales',
-  '/chords',
-  '/circle',
-  '/practice',
-  '/ear',
-  '/quizzes',
-  '/rhythm',
-  '/songs',
-  '/play',
-  '/tuner',
-  '/settings',
-])
 
 const allLinks: { stageId: string; link: GuideLink }[] = GUIDE_STAGES.flatMap((stage) => {
   const links = [
@@ -110,7 +94,7 @@ describe('guide link integrity', () => {
     for (const { stageId, link } of allLinks) {
       if (link.kind !== 'route') continue
       const path = link.route.split('?')[0]
-      expect(KNOWN_ROUTES.has(path), `${stageId}: route ${link.route}`).toBe(true)
+      expect(screenRoute(path), `${stageId}: route ${link.route}`).toBeDefined()
     }
   })
 
@@ -119,7 +103,7 @@ describe('guide link integrity', () => {
       const href = guideHref(link)
       expect(href.startsWith('#/'), `${stageId}: ${href}`).toBe(true)
       const { path } = parseRoute(href)
-      expect(KNOWN_ROUTES.has(path), `${stageId}: ${href} → ${path}`).toBe(true)
+      expect(screenRoute(path), `${stageId}: ${href} → ${path}`).toBeDefined()
     }
   })
 
@@ -147,7 +131,6 @@ describe('the guide and learning path cover the whole app', () => {
     'sight-reading levels': Object.keys(SIGHT_LEVELS).map((l) => `sight:${l}`),
     'scale types': SCALE_TYPES.map((t) => `scale:${t.id}`),
     'chord qualities': CHORD_QUALITIES.map((q) => `chord:${q.id}`),
-    screens: ['/chord-path', '/circle', '/play', '/tuner', '/settings'].map((path) => `route:${path}`),
   }
   const onPath = new Set(LEARNING_PATH.map((i) => i.id))
 
@@ -156,6 +139,12 @@ describe('the guide and learning path cover the whole app', () => {
       expect(ids.filter((id) => !onPath.has(id))).toEqual([])
     })
   }
+
+  it('reaches every screen (or the screen opts out in lib/screens.ts)', () => {
+    const reached = new Set(LEARNING_PATH.map((i) => screenRoute(parseRoute(pathItemHref(i)).path)))
+    const missing = SCREENS.filter((s) => !('inGuide' in s) && !reached.has(s.route))
+    expect(missing.map((s) => s.route)).toEqual([])
+  })
 
   it('includes every theory section of the guide and the chord path', () => {
     const sections = new Set(LEARNING_PATH.flatMap((i) => i.theory ?? []))
@@ -175,7 +164,7 @@ describe('the guide and learning path cover the whole app', () => {
   it('every path item opens a real screen and carries from=path', () => {
     for (const item of LEARNING_PATH) {
       const { path, params } = parseRoute(pathItemHref(item))
-      expect(path === '/path' || KNOWN_ROUTES.has(path), item.id).toBe(true)
+      expect(screenRoute(path), item.id).toBeDefined()
       expect(params.from, item.id).toBe('path')
       if (item.theory) expect(params.read).toBe(item.id)
     }

@@ -6,6 +6,7 @@ import { SONG_CATALOG } from '../lib/data/songs/catalog'
 import { guideLinkMatcher } from '../lib/practice/guideProgress'
 import { QUIZ_LEVEL_COUNTS } from '../lib/quiz/modes'
 import { parseRoute } from '../lib/routing'
+import { screenRoute } from '../lib/screens'
 import { getChord } from '../lib/theory/chords'
 import { getScale } from '../lib/theory/scales'
 
@@ -14,22 +15,6 @@ import { getScale } from '../lib/theory/scales'
  * link must resolve to real content, and everything under Practice / Check
  * must be completable (badge-able), so authoring mistakes fail CI.
  */
-
-const KNOWN_ROUTES = new Set([
-  '/',
-  '/guide',
-  '/chord-path',
-  '/scales',
-  '/chords',
-  '/circle',
-  '/practice',
-  '/ear',
-  '/quizzes',
-  '/rhythm',
-  '/songs',
-  '/play',
-  '/tuner',
-])
 
 const allLinks: { unitId: string; link: GuideLink }[] = CHORD_UNITS.flatMap((unit) => {
   const links = [...unit.practice, ...unit.check, ...unit.theory.flatMap((t) => t.links)]
@@ -79,7 +64,7 @@ describe('chord path link integrity', () => {
     for (const { unitId, link } of allLinks) {
       if (link.kind !== 'route') continue
       const path = link.route.split('?')[0]
-      expect(KNOWN_ROUTES.has(path), `${unitId}: route ${link.route}`).toBe(true)
+      expect(screenRoute(path), `${unitId}: route ${link.route}`).toBeDefined()
     }
   })
 
@@ -88,7 +73,7 @@ describe('chord path link integrity', () => {
       const href = chordPathHref(link)
       expect(href.startsWith('#/'), `${unitId}: ${href}`).toBe(true)
       const { path, params } = parseRoute(href)
-      expect(KNOWN_ROUTES.has(path), `${unitId}: ${href} → ${path}`).toBe(true)
+      expect(screenRoute(path), `${unitId}: ${href} → ${path}`).toBeDefined()
       expect(params.from, `${unitId}: ${href}`).toBe('chord-path')
     }
   })

@@ -41,6 +41,8 @@ WASM — dynamically imported, fully offline against vendored model files).
 ## Architecture
 
 - `src/router.svelte.ts` — hand-rolled hash router; screens in `src/screens/`.
+  `src/lib/screens.ts` lists every screen (nav order): App.svelte must map each route to a component,
+  and each screen must be reachable from the learning path unless marked `inGuide: false`.
 - `src/lib/theory/` — scales/chords computed via tonal (36 scales, 7 chord qualities × 12 roots ×
   inversions). All spellings computed; **fingerings are hand-authored** in `src/lib/data/`
   (standard ABRSM/Hanon charts) because they are pedagogical conventions, not derivable.
