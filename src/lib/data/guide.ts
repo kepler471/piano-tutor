@@ -3,6 +3,8 @@ import type { ChordQualityId, ScaleTypeId } from '../theory/types'
 import type { QuizModeId } from '../quiz/modes'
 import { buildHash } from '../routing'
 import { GUIDE_MORE } from './guideMore'
+import * as lessons from './theoryLessons'
+import type { TheoryLesson } from './theoryLessons/types'
 
 /**
  * The learning guide: a staged map from first notes to early intermediate
@@ -34,9 +36,30 @@ export interface ExternalResource {
 
 export interface TheorySection {
   title: string
+  /** The whole explanation, or a summary when there is a full lesson. */
   body: string
   links: GuideLink[]
+  lesson?: TheoryLesson
 }
+
+/**
+ * Learning-path id of a theory section. Persisted in saved progress, so
+ * renaming a section title loses what the player did with it.
+ */
+export function theoryItemId(owner: string, title: string): string {
+  const slug = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+  return `theory:${owner}:${slug}`
+}
+
+/** Where a full lesson is read. */
+export const theoryLessonLink = (owner: string, section: TheorySection): GuideLink => ({
+  kind: 'route',
+  route: `/path?read=${encodeURIComponent(theoryItemId(owner, section.title))}`,
+  label: `Open the full lesson (about ${section.lesson?.minutes ?? 5} min)`,
+})
 
 export interface GuideLinkGroup {
   label: string
@@ -258,6 +281,8 @@ export const GUIDE_STAGES: GuideStage[] = [
           quiz('rhythm-dictation', 1, 'Quiz: hear a rhythm, pick its notation'),
         ],
       },
+      lessons.HALF_STEPS,
+      lessons.TOUCH,
     ],
     more: GUIDE_MORE['stage-1'],
     weeklyPlan: {
@@ -328,6 +353,7 @@ export const GUIDE_STAGES: GuideStage[] = [
     rhythm: [rhythm(2, 'Rhythm — level 2 (eighth notes, rests, off-beats)')],
     sight: [sight(2, 'Sight-reading — level 2 (G, D and F positions, skips)')],
     theory: [
+      lessons.MAJOR_SCALE,
       {
         title: 'Key signatures: your first sharps and flats',
         body:
@@ -361,6 +387,9 @@ export const GUIDE_STAGES: GuideStage[] = [
           sight(2, 'Read by interval in sight-reading'),
         ],
       },
+      lessons.EIGHTHS,
+      lessons.TEMPO_ROADMAP,
+      lessons.SLURS,
     ],
     more: GUIDE_MORE['stage-2'],
     weeklyPlan: {
@@ -449,6 +478,7 @@ export const GUIDE_STAGES: GuideStage[] = [
     ],
     sight: [sight(3, 'Sight-reading — level 3 (bass clef, accidentals)')],
     theory: [
+      lessons.INTERVALS,
       {
         title: 'Relative minors: two keys, one signature',
         body:
@@ -480,6 +510,9 @@ export const GUIDE_STAGES: GuideStage[] = [
           { kind: 'route', route: '/chord-path', label: 'Go deeper: the Chord Path course' },
         ],
       },
+      lessons.DOTTED,
+      lessons.PERIODS,
+      lessons.PEDAL,
     ],
     more: GUIDE_MORE['stage-3'],
     weeklyPlan: {
@@ -621,6 +654,10 @@ export const GUIDE_STAGES: GuideStage[] = [
           { kind: 'scale', root: 'A', type: 'minor pentatonic', label: 'A minor pentatonic in the scale library' },
         ],
       },
+      lessons.SIX_EIGHT,
+      lessons.NON_CHORD_TONES,
+      lessons.TEXTURE,
+      lessons.BINARY_TERNARY,
     ],
     more: GUIDE_MORE['stage-4'],
     weeklyPlan: {
@@ -756,6 +793,10 @@ export const GUIDE_STAGES: GuideStage[] = [
           quiz('scale-type', 6, 'Quiz: name the scale type by ear — all eleven'),
         ],
       },
+      lessons.SWING,
+      lessons.SUSPENDED,
+      lessons.SECONDARY_DOMINANTS,
+      lessons.LONGER_FORMS,
     ],
     more: GUIDE_MORE['stage-5'],
     weeklyPlan: {
@@ -846,6 +887,9 @@ export const GUIDE_STAGES: GuideStage[] = [
           quiz('chord-function', 6, 'Quiz: chord functions in both modes'),
         ],
       },
+      lessons.MODULATION,
+      lessons.BORROWED,
+      lessons.SUBSTITUTIONS,
       {
         title: 'Where to go from here',
         body:

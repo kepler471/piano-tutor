@@ -10,7 +10,7 @@
 <script lang="ts">
   import GlossText from '../components/GlossText.svelte'
   import LinkChips from '../components/LinkChips.svelte'
-  import { guideHref, type GuideLink, type GuideStage } from '../lib/data/guide'
+  import { guideHref, theoryLessonLink, type GuideLink, type GuideStage } from '../lib/data/guide'
   import { SCOPE_PHRASES } from '../lib/voice/phrases'
   import { registerVoiceCommands } from '../lib/voice/voice.svelte'
   import { currentParams } from '../router.svelte'
@@ -119,6 +119,10 @@
             <div class="theory">
               <h3>{section.title}</h3>
               <p><GlossText text={section.body} /></p>
+              {#if section.lesson}
+                {@const full = theoryLessonLink(stage.id, section)}
+                <p><a class="full-lesson" href={guideHref(full)}>{full.label} →</a></p>
+              {/if}
               {#if section.links.length}
                 <LinkChips links={section.links} href={(l: GuideLink) => guideHref(l)} />
               {/if}
@@ -228,6 +232,10 @@
     font-size: 13px;
     font-weight: 600;
     color: #64748b;
+  }
+  .full-lesson {
+    color: #1d4ed8;
+    font-weight: 600;
   }
   .theory p {
     color: #334155;

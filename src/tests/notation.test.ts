@@ -19,6 +19,7 @@ import { getChord } from '../lib/theory/chords'
 import { scaleFingerings } from '../lib/data/scaleFingerings'
 import { chordFingering } from '../lib/data/chordFingerings'
 import { SONG_CATALOG } from '../lib/data/songs/catalog'
+import { printedAccidentals } from '../lib/notation/accidentals'
 import { songSystems } from '../lib/notation/songScore'
 import { allLessons } from '../lib/data/lessons'
 
@@ -189,5 +190,49 @@ describe('rendering (jsdom smoke test)', () => {
       ],
     })
     expect(container.querySelector('svg')).toBeTruthy()
+  })
+})
+
+describe('song accidentals', () => {
+  it('repeats the D sharp in the second full bar of Für Elise', () => {
+    const song = SONG_CATALOG.find((s) => s.id === 'fur-elise')!
+    const { treble } = songSystems(song, { hands: 'both' })[0].model
+    const signs = printedAccidentals(treble, song.keySignature)
+    const bars: string[][] = [[]]
+    treble.forEach((ev, i) => {
+      if (ev.keys[0]?.startsWith('d#')) bars[bars.length - 1].push(signs[i][0] ?? '')
+      if (ev.endsBar) bars.push([])
+    })
+    expect(bars[0]).toEqual(['#'])
+    expect(bars[1]).toEqual(['#'])
+  })
+
+  // Read every score back the way a pianist would: signature, then signs, reset at each barline.
+  it('every catalog song reads back as the notes it plays', () => {
+    for (const song of SONG_CATALOG) {
+      const fromKey = printedAccidentals(
+        [...'cdefgab'].map((l) => ({ keys: [`${l}/4`], endsBar: true })),
+        song.keySignature,
+      ).map((a, i) => ['cdefgab'[i], a[0] === 'n'] as const)
+      const altered = new Set(fromKey.filter(([, natural]) => natural).map(([l]) => l))
+      for (const { model } of songSystems(song, { hands: 'both' })) {
+        for (const events of [model.treble, model.bass]) {
+          const signs = printedAccidentals(events, song.keySignature)
+          let bar = new Map<string, string>()
+          events.forEach((ev, i) => {
+            ev.keys.forEach((key, k) => {
+              const [name, octave] = key.split('/')
+              const place = name[0] + octave
+              const sign = signs[i][k]
+              if (sign) bar.set(place, sign === 'n' ? '' : sign)
+              const read = bar.get(place)
+              if (read !== undefined) expect(read, `${song.id} ${key}`).toBe(name.slice(1))
+              else expect(name.length > 1, `${song.id} ${key}`).toBe(altered.has(name[0]))
+            })
+            if (ev.endsBar) bar = new Map()
+          })
+        }
+      }
+    }
   })
 })

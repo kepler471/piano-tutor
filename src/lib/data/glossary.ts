@@ -663,6 +663,135 @@ const ENTRIES: GlossaryEntry[] = [
       'Playing both hands at once. Always practise hands separately first, then combine slowly — it is a genuinely new skill each time.',
     aliases: ['hands separately', 'hands separate'],
   },
+  // ── Expression, form and later harmony (see theoryLessons/) ───────────
+  {
+    id: 'crescendo',
+    term: 'Crescendo',
+    short: 'Gradually getting louder. Written cresc. or as a hairpin that opens to the right.',
+  },
+  {
+    id: 'diminuendo',
+    term: 'Diminuendo',
+    short: 'Gradually getting quieter. Written dim. or as a hairpin that closes to the right. Also called decrescendo.',
+    aliases: ['decrescendo'],
+  },
+  {
+    id: 'slur',
+    term: 'Slur',
+    short: 'A curved line over notes of different pitches: play them smoothly joined, then lift.',
+    aliases: ['slurs'],
+  },
+  {
+    id: 'sustain pedal',
+    term: 'Sustain pedal',
+    short: 'The right pedal. It lifts the dampers so that notes keep ringing after you release the keys.',
+    aliases: ['damper pedal'],
+  },
+  {
+    id: 'compound time',
+    term: 'Compound time',
+    short: 'Time in which each beat divides into three, such as 6/8 (two beats) or 12/8 (four beats).',
+    aliases: ['compound metre', 'compound meter'],
+  },
+  {
+    id: 'binary form',
+    term: 'Binary form',
+    short: 'A piece in two parts, A and B, each usually repeated. The first part tends to leave home and the second returns.',
+  },
+  {
+    id: 'ternary form',
+    term: 'Ternary form',
+    short: 'A piece in three parts, ABA: a statement, a contrast, and the statement again.',
+  },
+  {
+    id: 'rondo',
+    term: 'Rondo',
+    short: 'A piece whose main tune keeps coming back between contrasting episodes, for example ABACA.',
+    aliases: ['rondos'],
+  },
+  {
+    id: 'sonata form',
+    term: 'Sonata form',
+    short: 'A plan with two themes in different keys (exposition), a development, and a return with both themes in the home key.',
+  },
+  {
+    id: 'suspended chord',
+    term: 'Suspended chord',
+    short: 'A chord whose 3rd is replaced by the 4th (sus4) or the 2nd (sus2). It sounds open until the 3rd returns.',
+    aliases: ['suspended chords', 'sus4', 'sus2'],
+  },
+  {
+    id: 'secondary dominant',
+    term: 'Secondary dominant',
+    short: 'The V7 of a chord other than I. In C major, D7 is the V7 of G.',
+    aliases: ['secondary dominants'],
+  },
+  {
+    id: 'borrowed chord',
+    term: 'Borrowed chord',
+    short: 'A chord taken from the parallel minor (or major), such as F minor in C major. Home stays the same.',
+    aliases: ['borrowed chords', 'mode mixture'],
+  },
+  {
+    id: 'ritardando',
+    term: 'Ritardando',
+    short: 'Gradually slowing down. Often shortened to rit.',
+  },
+  {
+    id: 'accelerando',
+    term: 'Accelerando',
+    short: 'Gradually speeding up. Often shortened to accel.',
+  },
+  {
+    id: 'fermata',
+    term: 'Fermata',
+    short: 'A dot under a curved line: hold the note longer than written, for as long as feels right.',
+    aliases: ['fermatas'],
+  },
+  {
+    id: 'passing note',
+    term: 'Passing note',
+    short: 'A note outside the chord that steps from one chord note to the next in the same direction.',
+    aliases: ['passing notes', 'passing tone', 'passing tones'],
+  },
+  {
+    id: 'neighbour note',
+    term: 'Neighbour note',
+    short: 'A note outside the chord that steps away from a chord note and comes straight back.',
+    aliases: ['neighbour notes', 'neighbor tone'],
+  },
+  {
+    id: 'appoggiatura',
+    term: 'Appoggiatura',
+    short: 'A leaning note: it leaps in on the beat, clashes with the chord, then resolves by step.',
+    aliases: ['appoggiaturas'],
+  },
+  {
+    id: 'polyphony',
+    term: 'Polyphony',
+    short: 'Two or more independent tunes sounding at once, as in a round or a fugue.',
+  },
+  {
+    id: 'homophony',
+    term: 'Homophony',
+    short: 'One main tune, with everything else supporting it.',
+  },
+  {
+    id: 'backbeat',
+    term: 'Backbeat',
+    short: 'An accent on beats 2 and 4, typical of jazz, pop and rock.',
+  },
+  {
+    id: 'turnaround',
+    term: 'Turnaround',
+    short: 'A short chord loop at the end of a tune that leads back to the beginning, such as C–Am7–Dm7–G7.',
+  },
+  {
+    id: 'tritone substitution',
+    term: 'Tritone substitution',
+    short: 'Replacing a dominant 7th with the one a tritone away: D♭7 for G7. Both contain the same tritone.',
+    aliases: ['tritone substitute', 'tritone substitutes'],
+  },
 ]
 
 export const GLOSSARY: ReadonlyMap<string, GlossaryEntry> = new Map(ENTRIES.map((e) => [e.id, e]))

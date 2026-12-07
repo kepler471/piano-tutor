@@ -5,11 +5,14 @@
     selected,
     onselect,
     size = 420,
+    related = [],
   }: {
     /** The selected major key, in MAJOR_ROOTS spelling ('F#', 'Db', …). */
     selected: string
     onselect?: (major: string) => void
     size?: number
+    /** Other major keys to pick out, e.g. the closely related ones. */
+    related?: string[]
   } = $props()
 
   // Fixed internal geometry; the svg scales via width/height.
@@ -84,6 +87,7 @@
     <path
       class="wedge"
       class:selected={w.key.major === selected}
+      class:related={related.includes(w.key.major)}
       d={w.path}
       role="button"
       tabindex="0"
@@ -126,6 +130,12 @@
   }
   .wedge:focus-visible {
     stroke: #3b82f6;
+    stroke-width: 2;
+  }
+  .wedge.related,
+  .wedge.related:hover {
+    fill: #fef3c7;
+    stroke: #d97706;
     stroke-width: 2;
   }
   .wedge.selected,
